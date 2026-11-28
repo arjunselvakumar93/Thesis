@@ -1,8 +1,4 @@
-"""Human-facing projections of internal expression matches.
-
-The parser AST remains the source of spans and structure.  This module only
-turns stable shared-matcher records into compact review cards.
-"""
+"""Human-facing review cards for source-preserving annotation matches."""
 
 import sys
 from dataclasses import dataclass
@@ -246,6 +242,8 @@ def _candidate_identity(candidate):
 
 
 def _compatible_candidates(match, candidates):
+    if match.get("method") in {"regex", "hybrid"}:
+        return tuple(match["regex_candidates"])
     rule = match.get("classification", {})
     pattern = match.get("pattern_type") or rule.get("pattern_type")
     adapter = match.get("adapter_family") or rule.get("grammar_adapter")
@@ -334,6 +332,8 @@ def build_review_scope(match, candidates):
         review_state = "ANNOTATION_READY"
     else:
         review_state = "SEMANTIC_CANDIDATES_AVAILABLE"
+    if match.get("method") in {"regex", "hybrid"}:
+        review_state = "LEXICAL_ANNOTATION_CANDIDATES" if compatible else "LEXICAL_RECOGNITION_ONLY"
     return ReviewItem(
         file=Path(match.get("file") or ""), line=match.get("line", 1),
         column=match.get("column", 1), full_math_region=full_region,
@@ -343,7 +343,8 @@ def build_review_scope(match, candidates):
         arguments=arguments, argument_roles=roles,
         classification=dict(match.get("classification", {})),
         semantic_candidates=compatible,
-        precedence_confidence=_precedence_confidence(match.get("_ast_node_object")),
+        precedence_confidence=("unknown" if match.get("method") == "hybrid"
+                               else _precedence_confidence(match.get("_ast_node_object"))),
         already_semantic=bool(match.get("already_semantic", False)),
         structurally_ready=structurally_ready,
         semantic_status=semantic_status, review_state=review_state,
@@ -364,10 +365,16 @@ def build_review_scopes(matches, candidates, order="innermost", include_structur
                            ("pattern_type", "grammar_adapter", "operator", "separator",
                             "command", "token"))
         key = (str(scope.file), scope.matched_start, scope.matched_end, structural)
+        if match.get("method") in {"regex", "hybrid"}:
+            key += (tuple(map(tuple, match["argument_spans"])), tuple(match["argument_slots"]))
         if key in seen:
             continue
         seen.add(key)
         scopes.append(scope)
+    if scopes and scopes[0].match.get("method") in {"regex", "hybrid"}:
+        return sorted(scopes, key=lambda item: (str(item.file),
+                      tuple(-value for value in item.match["specificity"]),
+                      item.matched_start, item.matched_end))
     reverse_depth = order != "outermost"
     if reverse_depth:
         scopes.sort(key=lambda item: (str(item.file), item.math_region_start,
@@ -390,6 +397,17 @@ def render_review_scope(scope, number=None, total=None, show_ast=False):
             scope.full_math_region, scope.math_region_start + leading,
             scope.matched_start, scope.matched_end, color=True)
     lines = ["=" * 60]
+    if scope.match.get("method") in {"regex", "hybrid"}:
+        lines.extend((("Recognition: hybrid regex matching with lightweight structural analysis (no AST)"
+                       if scope.match["method"] == "hybrid" else "Recognition: regex lexical matching (no AST)"),
+                      f"Compiler profile: {scope.match['compiler_profile']}",
+                      f"Pattern specificity: {scope.match['specificity']}",
+                      f"Annotation-capable: {scope.review_ready}",
+                      f"Ambiguous: {scope.match['ambiguous']}",
+                      "Lexical scope and semantic meaning require human confirmation."))
+        if scope.match["method"] == "hybrid":
+            lines.extend((f"Matcher profile: {scope.match['matching_profile']}",
+                          "Operator precedence and function arity are not established; confirm the complete scope."))
     if number is not None and total is not None:
         lines.append(f"Review {number} of {total}")
     lines.extend((f"File: {scope.file.name}", f"Line: {scope.line}  Column: {scope.column}",
@@ -416,6 +434,10 @@ def render_review_scope(scope, number=None, total=None, show_ast=False):
             macro = candidate.get("macro", candidate.get("semantic_macro"))
             lines.append(f"[{index}] \\{macro}")
             lines.append(f"    module: {candidate.get('module')}")
+            if scope.match.get("method") in {"regex", "hybrid"}:
+                lines.append(f"    repository: {candidate.get('repository')}")
+                lines.append(f"    catalogue: {candidate.get('file')}:{candidate.get('line')}")
+                lines.append(f"    notation: {candidate.get('notation')}")
             source = candidate.get("semantic_source", candidate.get("source"))
             if source:
                 lines.append(f"    source: {source}")
@@ -425,6 +447,10 @@ def render_review_scope(scope, number=None, total=None, show_ast=False):
     else:
         lines.extend(("", "Semantic status:", scope.semantic_status))
         lines.extend(("", "Annotation status:", "Not annotation-ready."))
+    if scope.match.get("method") in {"regex", "hybrid"}:
+        for pattern in scope.match["patterns"]:
+            if pattern["status"] == "recognition-only":
+                lines.append(f"Recognition only: {pattern['provenance']} ({', '.join(pattern['reasons'])})")
     if show_ast and scope.ast_debug:
         lines.extend(("", "Internal AST (debug):", scope.ast_debug))
     return "\n".join(lines)

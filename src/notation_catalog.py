@@ -7,6 +7,7 @@ from copy import deepcopy
 from expression_parser import NotationRegistry
 import argparse
 import json
+import hashlib
 from collections import Counter
 from smglom_notation_extractor import discover_repositories
 from expression_parser import get_equivalent_tex_notations, canonicalize_tex_notation
@@ -438,12 +439,15 @@ def _complete_pattern(body, placeholders):
     return bool(slots) and set(slots) == set(placeholders)
 
 
-def _strip_presentation(text):
+def _strip_presentation(text, command_boundary=False):
     output, index = [], 0
     while index < len(text):
         command = next((value for value in (
             r"\maincomp", r"\comp", r"\mathop", r"\mathbin", r"\mathrel")
-                        if text.startswith(value, index)), None)
+                        if text.startswith(value, index)
+                        and (not command_boundary or index + len(value) == len(text)
+                             or not text[index + len(value)].isascii()
+                             or not text[index + len(value)].isalpha())), None)
         if command is None:
             output.append(text[index])
             index += 1
@@ -455,7 +459,7 @@ def _strip_presentation(text):
                 depth += (text[end] == "{") - (text[end] == "}")
                 end += 1
             if depth == 0:
-                output.append(_strip_presentation(text[index + 1:end - 1]))
+                output.append(_strip_presentation(text[index + 1:end - 1], command_boundary))
                 index = end
     return "".join(output)
 
@@ -691,6 +695,166 @@ def apply_adapter_override(classification, metadata):
 
 
 # Adapt a user-selected SMGloM notation to explicit parser configuration.
+
+
+# Regex-only expression profile: one TeX token or a flat argument, never a
+# recursively balanced expression. Limits are part of the reproducible profile.
+# v1.1 keeps the v1 bounds and fixes lexical operand validation: comments do
+# not supply operands, and alignment/sizing/delimiter tokens are not operands.
+REGEX_PROFILE = "flat-v1.1:argument_units=128,sequence=32,slots=8;lexical-boundary-fixes"
+# A bare command followed by an argument group is not a complete operand in
+# this conservative profile. No command-arity or function parsing is inferred.
+REGEX_TOKEN = r"(?:\\[A-Za-z]+(?![A-Za-z])|\\[^A-Za-z\s]|[^\W_])(?!\s*[\{(\[])"
+REGEX_FLAT = r"(?:\\[A-Za-z]+(?![A-Za-z])|\\[^A-Za-z\s]|[^\\{}()\[\]]){1,128}"
+REGEX_ARGUMENT = r"(?:\{" + REGEX_FLAT + r"\}|" + REGEX_TOKEN + ")"
+REGEX_LEXEME = re.compile(r"\\[A-Za-z]+|\\[\s\S]|[^\W_]+|[^\s]", re.UNICODE)
+REGEX_ARGUMENT_BOUNDARY = re.compile(r"\\\\|&|\\(?:left|right|begin|end)|\\[{}()\[\]]")
+REGEX_SPACE = r"(?:\s|\\[,;! ])*"
+
+
+def _regex_literal(text):
+    """Escape literal TeX tokens, protecting complete control-word names."""
+    text = re.sub(r"\\[,;! ]", " ", text)
+    tokens = re.findall(r"\\[A-Za-z]+|\\[\s\S]|[^\s]", text)
+    return REGEX_SPACE.join(
+        re.escape(token) + (r"(?![A-Za-z])" if re.fullmatch(r"\\[A-Za-z]+", token) else "")
+        for token in tokens)
+
+
+def compile_regex_catalog(entries):
+    """Compile resolved notation, independently of AST readiness flags.
+
+    Metadata templates may use the existing group reader and presentation
+    handling. Expression matching must use only the resulting regexes.
+    Flat arguments exclude nested braces, parentheses and square brackets.
+    No missing argument, semantic default, or invisible separator is inferred.
+    """
+    patterns = []
+    for entry in entries:
+        body = entry.get("notation") or ""
+        identity = [entry.get(key) for key in ("repository", "module", "macro", "file", "line")]
+        pattern = {"entry": entry, "template": body, "profile": REGEX_PROFILE,
+                   "pattern_id": hashlib.sha256(json.dumps(
+                       [identity, body, REGEX_PROFILE], default=str).encode("utf-8")).hexdigest(),
+                   "regex": None, "status": "unsupported", "reasons": [],
+                   "specificity": {}, "score": (), "slots": [], "sequence": False}
+        patterns.append(pattern)
+        reason = ""
+        sequence = body.startswith(r"\argsep")
+        separator = ""
+        if sequence:
+            argument, position = read_group(body, skip_whitespace(body, len(r"\argsep")))
+            separator, position = read_group(body, skip_whitespace(body, position))
+            if argument != "#1" or separator is None or body[position:].strip():
+                reason = "unsupported_sequence_template"
+            else:
+                separator = _strip_presentation(separator, command_boundary=True)
+                if not separator.strip():
+                    reason = "invisible_sequence_separator"
+                elif "#" in separator or "{" in separator or "}" in separator:
+                    reason = "nonliteral_sequence_separator"
+        elif r"\argsep" in body:
+            reason = "embedded_sequence_template"
+        if not body.strip():
+            reason = "empty_notation"
+        elif re.search(r"\\(?:begin|end|if[a-zA-Z]*|else|fi)(?![A-Za-z])", body):
+            reason = "environment_or_conditional_template"
+        if reason:
+            pattern["reasons"] = [reason]
+            continue
+        visible = _strip_presentation(body, command_boundary=True) if not sequence else separator
+        parts = template_parts(visible)
+        slots = sorted({part["slot"] for part in parts if part["kind"] == "argument"})
+        if sequence:
+            slots = [1]
+        if len(slots) > 8 or any(slot < 1 or slot > 8 for slot in slots):
+            pattern["reasons"] = ["slot_limit"]
+            continue
+        if any(a["kind"] == b["kind"] == "argument" for a, b in zip(parts, parts[1:])):
+            pattern["reasons"] = ["adjacent_argument_slots"]
+            continue
+        chunks, seen, boundaries, alternatives = [], set(), 0, 0
+        match_parts = []
+        if sequence:
+            sep_regex = _regex_literal(separator)
+            chunks = [r"(?P<sequence>" + REGEX_ARGUMENT + "(?:" + REGEX_SPACE
+                      + sep_regex + REGEX_SPACE + REGEX_ARGUMENT + "){1,31})"]
+            pattern["sequence_item_regex"] = (r"(?:\A|" + sep_regex + ")" + REGEX_SPACE
+                                                + r"(?P<item>" + REGEX_ARGUMENT + ")")
+            pattern["separator_regex"] = sep_regex
+            alternatives = 1
+        else:
+            # Braced placeholders are complete TeX arguments. Bare slots are
+            # single tokens unless the template explicitly encloses them.
+            for index, part in enumerate(parts):
+                if part["kind"] == "fixed":
+                    text = part["text"]
+                    if index and parts[index - 1]["kind"] == "argument" and text.startswith("}"):
+                        previous = parts[index - 2]["text"] if index >= 2 else ""
+                        if previous.endswith("{") and not previous.endswith(r"\{"):
+                            text = text[1:]
+                    if index + 1 < len(parts) and parts[index + 1]["kind"] == "argument" and text.endswith("{"):
+                        following = parts[index + 2]["text"] if index + 2 < len(parts) else ""
+                        if following.startswith("}") and not text.endswith(r"\{"):
+                            text = text[:-1]
+                    literal = _regex_literal(text)
+                    chunks.append(literal)
+                    if literal:
+                        match_parts.append({"kind": "literal", "regex": literal})
+                    continue
+                slot = part["slot"]
+                left = parts[index - 1]["text"] if index else ""
+                right = parts[index + 1]["text"] if index + 1 < len(parts) else ""
+                braced = left.endswith("{") and not left.endswith(r"\{") and right.startswith("}")
+                delimited = any(left.endswith(a) and right.startswith(b) for a, b in (
+                    ("[", "]"), ("(", ")"), ("|", r"\right|"), (r"\{", r"\}")))
+                boundaries += braced or delimited
+                alternatives += braced
+                capture = REGEX_ARGUMENT if braced else REGEX_FLAT if delimited else REGEX_TOKEN
+                match_parts.append({"kind": "argument", "slot": slot,
+                                    "argument_kind": "tex" if braced else "delimited" if delimited else "token"})
+                chunks.append(r"(?P=slot" + str(slot) + ")" if slot in seen
+                              else r"(?P<slot" + str(slot) + ">" + capture + ")")
+                seen.add(slot)
+        expression = REGEX_SPACE.join(chunk for chunk in chunks if chunk)
+        if not expression or re.compile(expression).match(""):
+            pattern["reasons"] = ["no_visible_pattern"]
+            continue
+        # Token spans additionally exclude starts/ends in a longer TeX token.
+        re.compile(expression)
+        fixed_tokens = sum(len(re.findall(r"\\[A-Za-z]+|\\[\s\S]|[^\s]", part["text"]))
+                           for part in parts if part["kind"] == "fixed")
+        repetitions = sum(part["kind"] == "argument" for part in parts) - len(slots)
+        features = {"unconstrained_slots": 0, "literal_tokens": fixed_tokens,
+                    "explicit_boundaries": int(boundaries), "repeated_constraints": max(0, repetitions),
+                    "variable_choices": int(alternatives)}
+        score = (0, fixed_tokens, int(boundaries), max(0, repetitions), -int(alternatives))
+        reasons = ["flat_lexical_scope_only", "nesting_unsupported", "no_precedence_validation"]
+        signature = entry.get("args")
+        try:
+            required = set(range(1, _arity(signature) + 1)) if signature is not None else set()
+        except ValueError:
+            required = None
+        status = "annotation-capable"
+        if not entry.get("macro") or not entry.get("resolved", True):
+            status = "recognition-only"
+            reasons.append("unresolved_semantic_identity")
+        if required is None:
+            status = "recognition-only"
+            reasons.append("unknown_argument_signature")
+        elif set(slots) != required:
+            status = "recognition-only"
+            reasons.append("missing_semantic_arguments")
+        if sequence and signature != "a":
+            status = "recognition-only"
+            reasons.append("unsupported_sequence_signature")
+        if fixed_tokens == 0:
+            status = "recognition-only"
+            reasons.append("no_fixed_notation_anchor")
+        pattern.update(regex=expression, status=status, reasons=reasons, slots=slots,
+                       sequence=sequence, specificity=features, score=score, match_parts=match_parts)
+    # Stable catalogue order breaks exact ties; semantic names never affect priority.
+    return sorted(patterns, key=lambda item: item["score"], reverse=True)
 
 
 def _arity(signature):
@@ -1187,12 +1351,29 @@ def main(argv=None):
     cli.add_argument("--adapter-report", action="store_true")
     cli.add_argument("--adapter-summary", action="store_true")
     cli.add_argument("--adapter")
+    cli.add_argument("--regex-report", action="store_true",
+                     help="Diagnose the independent flat regex baseline; no review or application")
+    cli.add_argument("--paper", type=Path)
+    cli.add_argument("--output", type=Path, help="Write a regex diagnostic JSON report")
     readiness = cli.add_mutually_exclusive_group()
     readiness.add_argument("--ready", action="store_true")
     readiness.add_argument("--not-ready", action="store_true")
     args = cli.parse_args(argv)
     config = json.loads(args.config.read_text(encoding="utf-8-sig")) if args.config else None
     entries = build_catalog(scan_available_smglom(args.reference, quiet=True), config)
+    if args.regex_report:
+        if args.paper is None:
+            cli.error("--regex-report requires --paper")
+        from expression_document import regex_diagnostic_report
+        report = regex_diagnostic_report(entries, args.paper)
+        if args.output:
+            args.output.write_text(json.dumps(report, default=str, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps({key: value for key, value in report.items()
+                          if key not in {"patterns", "examples", "unmatched_examples", "restricted_examples"}}, indent=2))
+        if not args.output:
+            print(json.dumps({key: report[key] for key in ("examples", "unmatched_examples", "restricted_examples")},
+                             default=str, indent=2))
+        return 0
     matches = search_catalog(entries, args.search)
     if args.adapter:
         matches = [entry for entry in matches

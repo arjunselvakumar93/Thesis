@@ -1,0 +1,1849 @@
+{
+  "status": "observational development evaluation; human verification required",
+  "python": "3.10.11",
+  "platform": "Windows-10-10.0.22631-SP0",
+  "methodology": [
+    "Identical source bytes, extracted regions, real catalogue and AST configuration; no history or gold-guided ranking.",
+    "One warm-up per method/document, five rotated measured runs; loading and compilation excluded from matching.",
+    "AST includes parsing and production candidate eligibility; regex/hybrid all-hypothesis counts also include recognition-only patterns. Primary comparison uses annotation-capable spans.",
+    "Review-eligible coverage is measured separately, outside matching timings. Regex/hybrid use the shared adapter's region-level semantic-markup protection; AST retains its node-level production eligibility. Their raw/review stages must not be conflated.",
+    "Matching includes normalization to common measurement records; hashing is outside timed sections.",
+    "Peak memory is one separate tracemalloc run per method/document, incremental Python allocations, not total process/native memory.",
+    "Exact source-slice assertions check internal consistency, not structural accuracy. AST evaluation arguments are normalized by the existing evaluator.",
+    "No document is established unseen; no independently verified or exhaustive target scopes/identities are available. No accuracy metric is computed."
+  ],
+  "profiles": {
+    "regex": "flat-v1.1:argument_units=128,sequence=32,slots=8;lexical-boundary-fixes",
+    "hybrid": "hybrid-v1.1:explicit-groups;argument_chars=4096,sequence=32;no-head-group-or-script-cuts-or-precedence-inference"
+  },
+  "configuration_sha256": "60300c7f98b5659b2b4541d2618ef00e33543aeb9a934a53215105628a3ddbe4",
+  "catalogue_sha256": "46e9c4edde2eea12458cdb86d6e7e48ba1ba9f81e50b26a9c04ff0956474c4e9",
+  "catalogue": {
+    "entries": 287,
+    "regex_hybrid_statuses": {
+      "recognition-only": 37,
+      "annotation-capable": 235,
+      "unsupported": 15
+    },
+    "unsupported_reasons": {
+      "invisible_sequence_separator": 6,
+      "environment_or_conditional_template": 1,
+      "unsupported_sequence_template": 3,
+      "nonliteral_sequence_separator": 3,
+      "embedded_sequence_template": 2
+    },
+    "ast_grammar_supported": 284,
+    "ast_annotation_candidates": 259
+  },
+  "setup_seconds": {
+    "catalogue_loading": {
+      "runs": 5,
+      "seconds": [
+        0.04190099984407425,
+        0.04230610001832247,
+        0.04047419968992472,
+        0.04006650019437075,
+        0.042742499615997076
+      ],
+      "median": 0.04190099984407425,
+      "minimum": 0.04006650019437075,
+      "maximum": 0.042742499615997076
+    },
+    "regex_compilation": {
+      "runs": 5,
+      "seconds": [
+        0.01677360013127327,
+        0.015439599752426147,
+        0.016588499769568443,
+        0.01537399971857667,
+        0.014996400102972984
+      ],
+      "median": 0.015439599752426147,
+      "minimum": 0.014996400102972984,
+      "maximum": 0.01677360013127327
+    },
+    "ast_configuration_and_candidate_preparation": {
+      "runs": 5,
+      "seconds": [
+        0.004079299978911877,
+        0.0035307002253830433,
+        0.004067900124937296,
+        0.0034179999493062496,
+        0.0037706997245550156
+      ],
+      "median": 0.0037706997245550156,
+      "minimum": 0.0034179999493062496,
+      "maximum": 0.004079299978911877
+    }
+  },
+  "legacy_labels": [
+    {
+      "file": "gold_v1.json",
+      "rows": 20,
+      "argument_labels": 20,
+      "exact_spans": 0,
+      "reviewer_metadata": 0
+    },
+    {
+      "file": "gold_general_v2.json",
+      "rows": 30,
+      "argument_labels": 0,
+      "exact_spans": 0,
+      "reviewer_metadata": 0
+    },
+    {
+      "file": "gold_integrals_v2.json",
+      "rows": 8,
+      "argument_labels": 0,
+      "exact_spans": 0,
+      "reviewer_metadata": 0
+    }
+  ],
+  "verified_accuracy_metrics": null,
+  "semantic_ranking_accuracy": null,
+  "unseen_generalization": null,
+  "aggregate_annotation_capable": {
+    "regex": {
+      "regions": 339,
+      "unique_spans": 1222,
+      "candidate_span_associations": 3700,
+      "candidate_binding_associations": 3700,
+      "ambiguous_scopes": 790
+    },
+    "hybrid": {
+      "regions": 340,
+      "unique_spans": 1204,
+      "candidate_span_associations": 3459,
+      "candidate_binding_associations": 3459,
+      "ambiguous_scopes": 763
+    },
+    "ast": {
+      "regions": 327,
+      "unique_spans": 888,
+      "candidate_span_associations": 4109,
+      "candidate_binding_associations": 4109,
+      "ambiguous_scopes": 726
+    }
+  },
+  "aggregate_review_eligible": {
+    "regex": {
+      "regions": 334,
+      "unique_spans": 1216,
+      "candidate_span_associations": 3685,
+      "candidate_binding_associations": 3685,
+      "ambiguous_scopes": 784
+    },
+    "hybrid": {
+      "regions": 335,
+      "unique_spans": 1198,
+      "candidate_span_associations": 3444,
+      "candidate_binding_associations": 3444,
+      "ambiguous_scopes": 757
+    },
+    "ast": {
+      "regions": 327,
+      "unique_spans": 888,
+      "candidate_span_associations": 4109,
+      "candidate_binding_associations": 4109,
+      "ambiguous_scopes": 726
+    }
+  },
+  "documents": [
+    {
+      "file": "evaluation/frozen_papers/1910.06709/quadratic-20121216.tex",
+      "sha256": "674c78aa2c3fa7d1c35074816a221bdee4f5c1a183d07e3f0fd9107146b1efb7",
+      "math_regions": 70,
+      "partition": "development; previously inspected or regression-tested",
+      "methods": {
+        "regex": {
+          "matching_seconds": {
+            "runs": 5,
+            "seconds": [
+              0.06662000017240644,
+              0.06971330009400845,
+              0.06456100009381771,
+              0.06455889996141195,
+              0.06526779988780618
+            ],
+            "median": 0.06526779988780618,
+            "minimum": 0.06455889996141195,
+            "maximum": 0.06971330009400845
+          },
+          "ast_parsing_seconds": null,
+          "all_reported_hypotheses": {
+            "regions": 69,
+            "unique_spans": 292,
+            "candidate_span_associations": 721,
+            "candidate_binding_associations": 721,
+            "ambiguous_scopes": 98,
+            "candidate_count_distribution": {
+              "1": 194,
+              "2": 8,
+              "3": 4,
+              "5": 17,
+              "6": 69
+            }
+          },
+          "annotation_capable": {
+            "regions": 47,
+            "unique_spans": 114,
+            "candidate_span_associations": 532,
+            "candidate_binding_associations": 532,
+            "ambiguous_scopes": 91,
+            "candidate_count_distribution": {
+              "1": 23,
+              "2": 5,
+              "5": 17,
+              "6": 69
+            }
+          },
+          "review_eligible": {
+            "regions": 47,
+            "unique_spans": 114,
+            "candidate_span_associations": 532,
+            "candidate_binding_associations": 532,
+            "ambiguous_scopes": 91,
+            "candidate_count_distribution": {
+              "1": 23,
+              "2": 5,
+              "5": 17,
+              "6": 69
+            }
+          },
+          "parse_failures": [],
+          "argument_span_errors": 0,
+          "python_traced_peak_bytes": 1355067,
+          "output_sha256": "89e97eebe8e65563b524510aac86be8fc5855353ea2e8caa5a87c095b5dcba96"
+        },
+        "hybrid": {
+          "matching_seconds": {
+            "runs": 5,
+            "seconds": [
+              0.09953720029443502,
+              0.09130900027230382,
+              0.08965029986575246,
+              0.08958940021693707,
+              0.0952432001940906
+            ],
+            "median": 0.09130900027230382,
+            "minimum": 0.08958940021693707,
+            "maximum": 0.09953720029443502
+          },
+          "ast_parsing_seconds": null,
+          "all_reported_hypotheses": {
+            "regions": 69,
+            "unique_spans": 359,
+            "candidate_span_associations": 770,
+            "candidate_binding_associations": 770,
+            "ambiguous_scopes": 97,
+            "candidate_count_distribution": {
+              "1": 262,
+              "2": 11,
+              "3": 4,
+              "5": 18,
+              "6": 64
+            }
+          },
+          "annotation_capable": {
+            "regions": 47,
+            "unique_spans": 117,
+            "candidate_span_associations": 517,
+            "candidate_binding_associations": 517,
+            "ambiguous_scopes": 90,
+            "candidate_count_distribution": {
+              "1": 27,
+              "2": 8,
+              "5": 18,
+              "6": 64
+            }
+          },
+          "review_eligible": {
+            "regions": 47,
+            "unique_spans": 117,
+            "candidate_span_associations": 517,
+            "candidate_binding_associations": 517,
+            "ambiguous_scopes": 90,
+            "candidate_count_distribution": {
+              "1": 27,
+              "2": 8,
+              "5": 18,
+              "6": 64
+            }
+          },
+          "parse_failures": [],
+          "argument_span_errors": 0,
+          "python_traced_peak_bytes": 1583320,
+          "output_sha256": "a268b4505a01ee7581ef8ba95e038c48a15103513dd8ef603143ded3d6e5fdc0"
+        },
+        "ast": {
+          "matching_seconds": {
+            "runs": 5,
+            "seconds": [
+              0.48957879981026053,
+              0.4815659001469612,
+              0.4856190998107195,
+              0.4787019002251327,
+              0.48075190000236034
+            ],
+            "median": 0.4815659001469612,
+            "minimum": 0.4787019002251327,
+            "maximum": 0.48957879981026053
+          },
+          "ast_parsing_seconds": {
+            "runs": 5,
+            "seconds": [
+              0.022240299731492996,
+              0.022826099768280983,
+              0.02126210043206811,
+              0.02130440017208457,
+              0.021272599697113037
+            ],
+            "median": 0.02130440017208457,
+            "minimum": 0.02126210043206811,
+            "maximum": 0.022826099768280983
+          },
+          "all_reported_hypotheses": {
+            "regions": 47,
+            "unique_spans": 153,
+            "candidate_span_associations": 780,
+            "candidate_binding_associations": 780,
+            "ambiguous_scopes": 129,
+            "candidate_count_distribution": {
+              "1": 24,
+              "5": 18,
+              "6": 111
+            }
+          },
+          "annotation_capable": {
+            "regions": 47,
+            "unique_spans": 153,
+            "candidate_span_associations": 780,
+            "candidate_binding_associations": 780,
+            "ambiguous_scopes": 129,
+            "candidate_count_distribution": {
+              "1": 24,
+              "5": 18,
+              "6": 111
+            }
+          },
+          "review_eligible": {
+            "regions": 47,
+            "unique_spans": 153,
+            "candidate_span_associations": 780,
+            "candidate_binding_associations": 780,
+            "ambiguous_scopes": 129,
+            "candidate_count_distribution": {
+              "1": 24,
+              "5": 18,
+              "6": 111
+            }
+          },
+          "parse_failures": [],
+          "argument_span_errors": null,
+          "python_traced_peak_bytes": 527362,
+          "output_sha256": "587265ddb4028ee957c32d357da02528e5968f26f80524735732bf16482a6a25"
+        }
+      }
+    },
+    {
+      "file": "tests/fixtures/general_math_expressions.tex",
+      "sha256": "a557a75ae5beae0a2c45783850f11ae119d417aa1179fe2bcf3ddc56d7bd3c3a",
+      "math_regions": 63,
+      "partition": "development; previously inspected or regression-tested",
+      "methods": {
+        "regex": {
+          "matching_seconds": {
+            "runs": 5,
+            "seconds": [
+              0.05345000000670552,
+              0.05464769992977381,
+              0.09968499979004264,
+              0.07773429993540049,
+              0.059317400213330984
+            ],
+            "median": 0.059317400213330984,
+            "minimum": 0.05345000000670552,
+            "maximum": 0.09968499979004264
+          },
+          "ast_parsing_seconds": null,
+          "all_reported_hypotheses": {
+            "regions": 62,
+            "unique_spans": 332,
+            "candidate_span_associations": 832,
+            "candidate_binding_associations": 832,
+            "ambiguous_scopes": 125,
+            "candidate_count_distribution": {
+              "1": 207,
+              "2": 23,
+              "3": 2,
+              "4": 10,
+              "5": 7,
+              "6": 83
+            }
+          },
+          "annotation_capable": {
+            "regions": 49,
+            "unique_spans": 134,
+            "candidate_span_associations": 614,
+            "candidate_binding_associations": 614,
+            "ambiguous_scopes": 107,
+            "candidate_count_distribution": {
+              "1": 27,
+              "2": 7,
+              "4": 10,
+              "5": 7,
+              "6": 83
+            }
+          },
+          "review_eligible": {
+            "regions": 44,
+            "unique_spans": 128,
+            "candidate_span_associations": 599,
+            "candidate_binding_associations": 599,
+            "ambiguous_scopes": 101,
+            "candidate_count_distribution": {
+              "1": 27,
+              "2": 2,
+              "4": 10,
+              "5": 6,
+              "6": 83
+            }
+          },
+          "parse_failures": [],
+          "argument_span_errors": 0,
+          "python_traced_peak_bytes": 1518561,
+          "output_sha256": "bf2a4802596d75e27b48653ad30f1a2a168a068687d26c7736d3ff1f4e8b1e96"
+        },
+        "hybrid": {
+          "matching_seconds": {
+            "runs": 5,
+            "seconds": [
+              0.08902980014681816,
+              0.0712453001178801,
+              0.1817126995883882,
+              0.10901900008320808,
+              0.08633670024573803
+            ],
+            "median": 0.08902980014681816,
+            "minimum": 0.0712453001178801,
+            "maximum": 0.1817126995883882
+          },
+          "ast_parsing_seconds": null,
+          "all_reported_hypotheses": {
+            "regions": 62,
+            "unique_spans": 375,
+            "candidate_span_associations": 831,
+            "candidate_binding_associations": 831,
+            "ambiguous_scopes": 118,
+            "candidate_count_distribution": {
+              "1": 257,
+              "2": 25,
+              "3": 2,
+              "4": 10,
+              "5": 8,
+              "6": 73
+            }
+          },
+          "annotation_capable": {
+            "regions": 49,
+            "unique_spans": 132,
+            "candidate_span_associations": 568,
+            "candidate_binding_associations": 568,
+            "ambiguous_scopes": 100,
+            "candidate_count_distribution": {
+              "1": 32,
+              "2": 9,
+              "4": 10,
+              "5": 8,
+              "6": 73
+            }
+          },
+          "review_eligible": {
+            "regions": 44,
+            "unique_spans": 126,
+            "candidate_span_associations": 553,
+            "candidate_binding_associations": 553,
+            "ambiguous_scopes": 94,
+            "candidate_count_distribution": {
+              "1": 32,
+              "2": 4,
+              "4": 10,
+              "5": 7,
+              "6": 73
+            }
+          },
+          "parse_failures": [],
+          "argument_span_errors": 0,
+          "python_traced_peak_bytes": 1664106,
+          "output_sha256": "735d8196136d559600c130f2f0e61e7706e82369e160cce4895f630d3896bf82"
+        },
+        "ast": {
+          "matching_seconds": {
+            "runs": 5,
+            "seconds": [
+              0.5284444000571966,
+              0.5261825998313725,
+              0.5297988001257181,
+              0.539255699608475,
+              0.533470599912107
+            ],
+            "median": 0.5297988001257181,
+            "minimum": 0.5261825998313725,
+            "maximum": 0.539255699608475
+          },
+          "ast_parsing_seconds": {
+            "runs": 5,
+            "seconds": [
+              0.007728399708867073,
+              0.007732899859547615,
+              0.008971500210464,
+              0.016104199923574924,
+              0.014761200174689293
+            ],
+            "median": 0.008971500210464,
+            "minimum": 0.007728399708867073,
+            "maximum": 0.016104199923574924
+          },
+          "all_reported_hypotheses": {
+            "regions": 49,
+            "unique_spans": 121,
+            "candidate_span_associations": 643,
+            "candidate_binding_associations": 643,
+            "ambiguous_scopes": 106,
+            "candidate_count_distribution": {
+              "1": 15,
+              "4": 6,
+              "5": 8,
+              "6": 89,
+              "10": 3
+            }
+          },
+          "annotation_capable": {
+            "regions": 49,
+            "unique_spans": 121,
+            "candidate_span_associations": 643,
+            "candidate_binding_associations": 643,
+            "ambiguous_scopes": 106,
+            "candidate_count_distribution": {
+              "1": 15,
+              "4": 6,
+              "5": 8,
+              "6": 89,
+              "10": 3
+            }
+          },
+          "review_eligible": {
+            "regions": 49,
+            "unique_spans": 121,
+            "candidate_span_associations": 643,
+            "candidate_binding_associations": 643,
+            "ambiguous_scopes": 106,
+            "candidate_count_distribution": {
+              "1": 15,
+              "4": 6,
+              "5": 8,
+              "6": 89,
+              "10": 3
+            }
+          },
+          "parse_failures": [],
+          "argument_span_errors": null,
+          "python_traced_peak_bytes": 460630,
+          "output_sha256": "dbe3c38427388ad618e8a2622105306d30d033c3db5faedcefd75e871cb71dbc"
+        }
+      }
+    },
+    {
+      "file": "tests/fixtures/integral_expressions.tex",
+      "sha256": "f2af9585d8f4942567e30b3662ccf75b8645fd43f50d251894cc43bd927f36a0",
+      "math_regions": 8,
+      "partition": "development; previously inspected or regression-tested",
+      "methods": {
+        "regex": {
+          "matching_seconds": {
+            "runs": 5,
+            "seconds": [
+              0.012202099896967411,
+              0.011593000032007694,
+              0.011930100154131651,
+              0.012519400101155043,
+              0.012193100061267614
+            ],
+            "median": 0.012193100061267614,
+            "minimum": 0.011593000032007694,
+            "maximum": 0.012519400101155043
+          },
+          "ast_parsing_seconds": null,
+          "all_reported_hypotheses": {
+            "regions": 8,
+            "unique_spans": 72,
+            "candidate_span_associations": 187,
+            "candidate_binding_associations": 187,
+            "ambiguous_scopes": 36,
+            "candidate_count_distribution": {
+              "1": 36,
+              "2": 7,
+              "3": 7,
+              "4": 8,
+              "6": 14
+            }
+          },
+          "annotation_capable": {
+            "regions": 7,
+            "unique_spans": 37,
+            "candidate_span_associations": 138,
+            "candidate_binding_associations": 138,
+            "ambiguous_scopes": 29,
+            "candidate_count_distribution": {
+              "1": 8,
+              "2": 7,
+              "4": 8,
+              "6": 14
+            }
+          },
+          "review_eligible": {
+            "regions": 7,
+            "unique_spans": 37,
+            "candidate_span_associations": 138,
+            "candidate_binding_associations": 138,
+            "ambiguous_scopes": 29,
+            "candidate_count_distribution": {
+              "1": 8,
+              "2": 7,
+              "4": 8,
+              "6": 14
+            }
+          },
+          "parse_failures": [],
+          "argument_span_errors": 0,
+          "python_traced_peak_bytes": 359759,
+          "output_sha256": "394716a8caf3c5968c95334fae673f8e88735491bd85b1f34f15937e9eca807c"
+        },
+        "hybrid": {
+          "matching_seconds": {
+            "runs": 5,
+            "seconds": [
+              0.023576500359922647,
+              0.018290100153535604,
+              0.02633420005440712,
+              0.022221399936825037,
+              0.023418099619448185
+            ],
+            "median": 0.023418099619448185,
+            "minimum": 0.018290100153535604,
+            "maximum": 0.02633420005440712
+          },
+          "ast_parsing_seconds": null,
+          "all_reported_hypotheses": {
+            "regions": 8,
+            "unique_spans": 61,
+            "candidate_span_associations": 139,
+            "candidate_binding_associations": 139,
+            "ambiguous_scopes": 29,
+            "candidate_count_distribution": {
+              "1": 32,
+              "2": 7,
+              "3": 7,
+              "4": 8,
+              "5": 2,
+              "6": 5
+            }
+          },
+          "annotation_capable": {
+            "regions": 7,
+            "unique_spans": 30,
+            "candidate_span_associations": 94,
+            "candidate_binding_associations": 94,
+            "ambiguous_scopes": 22,
+            "candidate_count_distribution": {
+              "1": 8,
+              "2": 7,
+              "4": 8,
+              "5": 2,
+              "6": 5
+            }
+          },
+          "review_eligible": {
+            "regions": 7,
+            "unique_spans": 30,
+            "candidate_span_associations": 94,
+            "candidate_binding_associations": 94,
+            "ambiguous_scopes": 22,
+            "candidate_count_distribution": {
+              "1": 8,
+              "2": 7,
+              "4": 8,
+              "5": 2,
+              "6": 5
+            }
+          },
+          "parse_failures": [],
+          "argument_span_errors": 0,
+          "python_traced_peak_bytes": 292174,
+          "output_sha256": "695dd7432453f72fb577c65447d2279fee9bfc69271e11197271f3856331cf1d"
+        },
+        "ast": {
+          "matching_seconds": {
+            "runs": 5,
+            "seconds": [
+              0.0558894001878798,
+              0.06266489997506142,
+              0.06467479979619384,
+              0.06501699984073639,
+              0.052178299985826015
+            ],
+            "median": 0.06266489997506142,
+            "minimum": 0.052178299985826015,
+            "maximum": 0.06501699984073639
+          },
+          "ast_parsing_seconds": {
+            "runs": 5,
+            "seconds": [
+              0.0024015000090003014,
+              0.0017546997405588627,
+              0.0017738002352416515,
+              0.0024432996287941933,
+              0.0017552003264427185
+            ],
+            "median": 0.0017738002352416515,
+            "minimum": 0.0017546997405588627,
+            "maximum": 0.0024432996287941933
+          },
+          "all_reported_hypotheses": {
+            "regions": 4,
+            "unique_spans": 9,
+            "candidate_span_associations": 52,
+            "candidate_binding_associations": 52,
+            "ambiguous_scopes": 9,
+            "candidate_count_distribution": {
+              "5": 2,
+              "6": 7
+            }
+          },
+          "annotation_capable": {
+            "regions": 4,
+            "unique_spans": 9,
+            "candidate_span_associations": 52,
+            "candidate_binding_associations": 52,
+            "ambiguous_scopes": 9,
+            "candidate_count_distribution": {
+              "5": 2,
+              "6": 7
+            }
+          },
+          "review_eligible": {
+            "regions": 4,
+            "unique_spans": 9,
+            "candidate_span_associations": 52,
+            "candidate_binding_associations": 52,
+            "ambiguous_scopes": 9,
+            "candidate_count_distribution": {
+              "5": 2,
+              "6": 7
+            }
+          },
+          "parse_failures": [],
+          "argument_span_errors": null,
+          "python_traced_peak_bytes": 152088,
+          "output_sha256": "9abd500fa01496fee8120801d9422061e7dca712f8dd1a7b9cdecf834caf5f13"
+        }
+      }
+    },
+    {
+      "file": "papers/1910.06709/zufallsvariablen.de.tex",
+      "sha256": "64c976e9437915f67f3c375def82b56d4778c018c860fabd837e216de83a2f82",
+      "math_regions": 316,
+      "partition": "development; previously inspected or regression-tested",
+      "methods": {
+        "regex": {
+          "matching_seconds": {
+            "runs": 5,
+            "seconds": [
+              0.4216300002299249,
+              0.4265291001647711,
+              0.4963723002001643,
+              0.45138429990038276,
+              0.4360595000907779
+            ],
+            "median": 0.4360595000907779,
+            "minimum": 0.4216300002299249,
+            "maximum": 0.4963723002001643
+          },
+          "ast_parsing_seconds": null,
+          "all_reported_hypotheses": {
+            "regions": 314,
+            "unique_spans": 1832,
+            "candidate_span_associations": 3260,
+            "candidate_binding_associations": 3260,
+            "ambiguous_scopes": 699,
+            "candidate_count_distribution": {
+              "1": 1133,
+              "2": 410,
+              "3": 31,
+              "4": 139,
+              "5": 56,
+              "6": 63
+            }
+          },
+          "annotation_capable": {
+            "regions": 202,
+            "unique_spans": 831,
+            "candidate_span_associations": 2020,
+            "candidate_binding_associations": 2020,
+            "ambiguous_scopes": 491,
+            "candidate_count_distribution": {
+              "1": 340,
+              "2": 233,
+              "4": 139,
+              "5": 56,
+              "6": 63
+            }
+          },
+          "review_eligible": {
+            "regions": 202,
+            "unique_spans": 831,
+            "candidate_span_associations": 2020,
+            "candidate_binding_associations": 2020,
+            "ambiguous_scopes": 491,
+            "candidate_count_distribution": {
+              "1": 340,
+              "2": 233,
+              "4": 139,
+              "5": 56,
+              "6": 63
+            }
+          },
+          "parse_failures": [],
+          "argument_span_errors": 0,
+          "python_traced_peak_bytes": 7042956,
+          "output_sha256": "735f9f19f7ae02fd25139698184d77f3a2e78dafd5d4b53d4caba2e4ba994f74"
+        },
+        "hybrid": {
+          "matching_seconds": {
+            "runs": 5,
+            "seconds": [
+              0.5463974997401237,
+              0.5889771999791265,
+              0.5760617000050843,
+              0.5666720001026988,
+              0.5482383999042213
+            ],
+            "median": 0.5666720001026988,
+            "minimum": 0.5463974997401237,
+            "maximum": 0.5889771999791265
+          },
+          "ast_parsing_seconds": null,
+          "all_reported_hypotheses": {
+            "regions": 314,
+            "unique_spans": 2038,
+            "candidate_span_associations": 3472,
+            "candidate_binding_associations": 3472,
+            "ambiguous_scopes": 761,
+            "candidate_count_distribution": {
+              "1": 1277,
+              "2": 482,
+              "3": 33,
+              "4": 139,
+              "5": 66,
+              "6": 41
+            }
+          },
+          "annotation_capable": {
+            "regions": 203,
+            "unique_spans": 832,
+            "candidate_span_associations": 1964,
+            "candidate_binding_associations": 1964,
+            "ambiguous_scopes": 492,
+            "candidate_count_distribution": {
+              "1": 340,
+              "2": 246,
+              "4": 139,
+              "5": 66,
+              "6": 41
+            }
+          },
+          "review_eligible": {
+            "regions": 203,
+            "unique_spans": 832,
+            "candidate_span_associations": 1964,
+            "candidate_binding_associations": 1964,
+            "ambiguous_scopes": 492,
+            "candidate_count_distribution": {
+              "1": 340,
+              "2": 246,
+              "4": 139,
+              "5": 66,
+              "6": 41
+            }
+          },
+          "parse_failures": [],
+          "argument_span_errors": 0,
+          "python_traced_peak_bytes": 8042378,
+          "output_sha256": "2ee4e9096a7ef6fc91f69f77375dbaee2f330532e0fcbd6641aaea0abb82e91d"
+        },
+        "ast": {
+          "matching_seconds": {
+            "runs": 5,
+            "seconds": [
+              2.652729499619454,
+              2.6828704001381993,
+              2.7813432002440095,
+              2.5728561002761126,
+              2.6582408999092877
+            ],
+            "median": 2.6582408999092877,
+            "minimum": 2.5728561002761126,
+            "maximum": 2.7813432002440095
+          },
+          "ast_parsing_seconds": {
+            "runs": 5,
+            "seconds": [
+              0.07050009956583381,
+              0.08392699994146824,
+              0.08685640012845397,
+              0.07444579992443323,
+              0.072051000315696
+            ],
+            "median": 0.07444579992443323,
+            "minimum": 0.07050009956583381,
+            "maximum": 0.08685640012845397
+          },
+          "all_reported_hypotheses": {
+            "regions": 190,
+            "unique_spans": 530,
+            "candidate_span_associations": 2239,
+            "candidate_binding_associations": 2239,
+            "ambiguous_scopes": 414,
+            "candidate_count_distribution": {
+              "1": 116,
+              "2": 5,
+              "4": 139,
+              "5": 64,
+              "6": 205,
+              "7": 1
+            }
+          },
+          "annotation_capable": {
+            "regions": 190,
+            "unique_spans": 530,
+            "candidate_span_associations": 2239,
+            "candidate_binding_associations": 2239,
+            "ambiguous_scopes": 414,
+            "candidate_count_distribution": {
+              "1": 116,
+              "2": 5,
+              "4": 139,
+              "5": 64,
+              "6": 205,
+              "7": 1
+            }
+          },
+          "review_eligible": {
+            "regions": 190,
+            "unique_spans": 530,
+            "candidate_span_associations": 2239,
+            "candidate_binding_associations": 2239,
+            "ambiguous_scopes": 414,
+            "candidate_count_distribution": {
+              "1": 116,
+              "2": 5,
+              "4": 139,
+              "5": 64,
+              "6": 205,
+              "7": 1
+            }
+          },
+          "parse_failures": [
+            {
+              "region": 21,
+              "error": "Non-associative operators require explicit grouping"
+            },
+            {
+              "region": 43,
+              "error": "Expected operand at offset 9"
+            },
+            {
+              "region": 44,
+              "error": "Expected operand at offset 0"
+            },
+            {
+              "region": 47,
+              "error": "Expected operand at offset 2"
+            },
+            {
+              "region": 48,
+              "error": "Expected operand at offset 0"
+            },
+            {
+              "region": 51,
+              "error": "Expected operand at offset 4"
+            },
+            {
+              "region": 52,
+              "error": "Expected operand at offset 4"
+            },
+            {
+              "region": 67,
+              "error": "Expected operand at offset 96"
+            },
+            {
+              "region": 72,
+              "error": "Expected operand at offset 2"
+            },
+            {
+              "region": 73,
+              "error": "Expected operand at offset 2"
+            },
+            {
+              "region": 98,
+              "error": "Non-associative operators require explicit grouping"
+            },
+            {
+              "region": 100,
+              "error": "Expected operand at offset 57"
+            },
+            {
+              "region": 105,
+              "error": "Non-associative operators require explicit grouping"
+            },
+            {
+              "region": 174,
+              "error": "Expected operand at offset 52"
+            },
+            {
+              "region": 193,
+              "error": "Expected operand at offset 45"
+            },
+            {
+              "region": 260,
+              "error": "Expected operand at offset 76"
+            },
+            {
+              "region": 285,
+              "error": "Non-associative operators require explicit grouping"
+            },
+            {
+              "region": 294,
+              "error": "Expected operand at offset 2"
+            },
+            {
+              "region": 295,
+              "error": "Non-associative operators require explicit grouping"
+            },
+            {
+              "region": 297,
+              "error": "Non-associative operators require explicit grouping"
+            }
+          ],
+          "argument_span_errors": null,
+          "python_traced_peak_bytes": 1721789,
+          "output_sha256": "776b6aaa27c91a6e80c00c62b87da63e7aa3e011d9883eaded1114b029d63921"
+        }
+      }
+    },
+    {
+      "file": "tests/fixtures/generalization_stress.tex",
+      "sha256": "a9c26d6c189d5c606fbadf4e74dd2bf426c3d8eaed7b53d952ed09ddf2ccef08",
+      "math_regions": 52,
+      "partition": "development; previously inspected or regression-tested",
+      "methods": {
+        "regex": {
+          "matching_seconds": {
+            "runs": 5,
+            "seconds": [
+              0.057704000268131495,
+              0.04899619985371828,
+              0.05579180037602782,
+              0.062061899807304144,
+              0.044119799975305796
+            ],
+            "median": 0.05579180037602782,
+            "minimum": 0.044119799975305796,
+            "maximum": 0.062061899807304144
+          },
+          "ast_parsing_seconds": null,
+          "all_reported_hypotheses": {
+            "regions": 52,
+            "unique_spans": 269,
+            "candidate_span_associations": 585,
+            "candidate_binding_associations": 585,
+            "ambiguous_scopes": 95,
+            "candidate_count_distribution": {
+              "1": 174,
+              "2": 23,
+              "3": 3,
+              "4": 24,
+              "5": 10,
+              "6": 35
+            }
+          },
+          "annotation_capable": {
+            "regions": 34,
+            "unique_spans": 106,
+            "candidate_span_associations": 396,
+            "candidate_binding_associations": 396,
+            "ambiguous_scopes": 72,
+            "candidate_count_distribution": {
+              "1": 34,
+              "2": 3,
+              "4": 24,
+              "5": 10,
+              "6": 35
+            }
+          },
+          "review_eligible": {
+            "regions": 34,
+            "unique_spans": 106,
+            "candidate_span_associations": 396,
+            "candidate_binding_associations": 396,
+            "ambiguous_scopes": 72,
+            "candidate_count_distribution": {
+              "1": 34,
+              "2": 3,
+              "4": 24,
+              "5": 10,
+              "6": 35
+            }
+          },
+          "parse_failures": [],
+          "argument_span_errors": 0,
+          "python_traced_peak_bytes": 1145941,
+          "output_sha256": "6460c7d6452a4292f1b0e12ba947da9c133cb89fbb894773bb967b98770709b4"
+        },
+        "hybrid": {
+          "matching_seconds": {
+            "runs": 5,
+            "seconds": [
+              0.06392179988324642,
+              0.05786379985511303,
+              0.058561400044709444,
+              0.06059890007600188,
+              0.06598189985379577
+            ],
+            "median": 0.06059890007600188,
+            "minimum": 0.05786379985511303,
+            "maximum": 0.06598189985379577
+          },
+          "ast_parsing_seconds": null,
+          "all_reported_hypotheses": {
+            "regions": 52,
+            "unique_spans": 288,
+            "candidate_span_associations": 537,
+            "candidate_binding_associations": 537,
+            "ambiguous_scopes": 82,
+            "candidate_count_distribution": {
+              "1": 206,
+              "2": 23,
+              "3": 3,
+              "4": 24,
+              "5": 12,
+              "6": 20
+            }
+          },
+          "annotation_capable": {
+            "regions": 34,
+            "unique_spans": 93,
+            "candidate_span_associations": 316,
+            "candidate_binding_associations": 316,
+            "ambiguous_scopes": 59,
+            "candidate_count_distribution": {
+              "1": 34,
+              "2": 3,
+              "4": 24,
+              "5": 12,
+              "6": 20
+            }
+          },
+          "review_eligible": {
+            "regions": 34,
+            "unique_spans": 93,
+            "candidate_span_associations": 316,
+            "candidate_binding_associations": 316,
+            "ambiguous_scopes": 59,
+            "candidate_count_distribution": {
+              "1": 34,
+              "2": 3,
+              "4": 24,
+              "5": 12,
+              "6": 20
+            }
+          },
+          "parse_failures": [],
+          "argument_span_errors": 0,
+          "python_traced_peak_bytes": 1194249,
+          "output_sha256": "a65aa47484e33cb7de8d26ac92442426e8e5e32fb4ad652d09fdf398eda9432e"
+        },
+        "ast": {
+          "matching_seconds": {
+            "runs": 5,
+            "seconds": [
+              0.431863300036639,
+              0.42989549972116947,
+              0.44289859989658,
+              0.396293300203979,
+              0.39246119977906346
+            ],
+            "median": 0.42989549972116947,
+            "minimum": 0.39246119977906346,
+            "maximum": 0.44289859989658
+          },
+          "ast_parsing_seconds": {
+            "runs": 5,
+            "seconds": [
+              0.005877200048416853,
+              0.009921299759298563,
+              0.009796100202947855,
+              0.006033400073647499,
+              0.00617410009726882
+            ],
+            "median": 0.00617410009726882,
+            "minimum": 0.005877200048416853,
+            "maximum": 0.009921299759298563
+          },
+          "all_reported_hypotheses": {
+            "regions": 37,
+            "unique_spans": 75,
+            "candidate_span_associations": 395,
+            "candidate_binding_associations": 395,
+            "ambiguous_scopes": 68,
+            "candidate_count_distribution": {
+              "1": 7,
+              "4": 10,
+              "5": 12,
+              "6": 43,
+              "10": 3
+            }
+          },
+          "annotation_capable": {
+            "regions": 37,
+            "unique_spans": 75,
+            "candidate_span_associations": 395,
+            "candidate_binding_associations": 395,
+            "ambiguous_scopes": 68,
+            "candidate_count_distribution": {
+              "1": 7,
+              "4": 10,
+              "5": 12,
+              "6": 43,
+              "10": 3
+            }
+          },
+          "review_eligible": {
+            "regions": 37,
+            "unique_spans": 75,
+            "candidate_span_associations": 395,
+            "candidate_binding_associations": 395,
+            "ambiguous_scopes": 68,
+            "candidate_count_distribution": {
+              "1": 7,
+              "4": 10,
+              "5": 12,
+              "6": 43,
+              "10": 3
+            }
+          },
+          "parse_failures": [],
+          "argument_span_errors": null,
+          "python_traced_peak_bytes": 413912,
+          "output_sha256": "ccfb86bd0b47398fae1663d897911552bca9d313e6183cec1851f6be60b38192"
+        }
+      }
+    }
+  ],
+  "examples": {
+    "regex_scope_in_ast_failed_region": {
+      "file": "papers/1910.06709/zufallsvariablen.de.tex",
+      "region": 21,
+      "region_expression": "\\omega=(2,2)\\in\\Omega",
+      "span": [
+        3368,
+        3373
+      ],
+      "source": "(2,2)",
+      "preceding_character": "=",
+      "following_character": "\\",
+      "methods": {
+        "regex": {
+          "identities": [
+            [
+              "arithmetics",
+              "Dedekind-cut",
+              "dedecut"
+            ]
+          ],
+          "arguments": [
+            [
+              "2",
+              "2"
+            ]
+          ]
+        },
+        "hybrid": {
+          "identities": [
+            [
+              "arithmetics",
+              "Dedekind-cut",
+              "dedecut"
+            ]
+          ],
+          "arguments": [
+            [
+              "2",
+              "2"
+            ]
+          ]
+        }
+      },
+      "region_candidate_methods": [
+        "regex",
+        "hybrid"
+      ],
+      "full_region": false,
+      "ast_parse_failed": true
+    },
+    "ast_full_scope_missed_by_regex": {
+      "file": "evaluation/frozen_papers/1910.06709/quadratic-20121216.tex",
+      "region": 11,
+      "region_expression": "-\\frac{B}{2}",
+      "span": [
+        4920,
+        4932
+      ],
+      "source": "-\\frac{B}{2}",
+      "preceding_character": "$",
+      "following_character": "$",
+      "methods": {
+        "ast": {
+          "identities": [
+            [
+              "arithmetics",
+              "arithmetics",
+              "auminus"
+            ],
+            [
+              "arithmetics",
+              "comparith",
+              "compuminus"
+            ],
+            [
+              "arithmetics",
+              "intarith",
+              "intuminus"
+            ],
+            [
+              "arithmetics",
+              "integernumbers",
+              "negative"
+            ],
+            [
+              "arithmetics",
+              "ratarith",
+              "ratuminus"
+            ],
+            [
+              "arithmetics",
+              "realarith",
+              "realuminus"
+            ]
+          ],
+          "arguments": [
+            [
+              "\\frac{B}{2}"
+            ]
+          ]
+        }
+      },
+      "region_candidate_methods": [
+        "regex",
+        "hybrid",
+        "ast"
+      ],
+      "full_region": true,
+      "ast_parse_failed": false
+    },
+    "hybrid_nested_scope_missed_by_regex": {
+      "file": "evaluation/frozen_papers/1910.06709/quadratic-20121216.tex",
+      "region": 25,
+      "region_expression": "\n  \\label{eq:formula-monic}\n  -\\frac{B}{2} \\pm \\sqrt{\\frac{B^2}{4} - C}\n",
+      "span": [
+        6438,
+        6462
+      ],
+      "source": "\\sqrt{\\frac{B^2}{4} - C}",
+      "preceding_character": "m",
+      "following_character": "\\",
+      "methods": {
+        "hybrid": {
+          "identities": [
+            [
+              "arithmetics",
+              "arithmetics",
+              "asqrt"
+            ],
+            [
+              "arithmetics",
+              "comparith",
+              "compsqrt"
+            ],
+            [
+              "arithmetics",
+              "intarith",
+              "intsqrt"
+            ],
+            [
+              "arithmetics",
+              "natarith",
+              "natsqrt"
+            ],
+            [
+              "arithmetics",
+              "ratarith",
+              "ratsqrt"
+            ],
+            [
+              "arithmetics",
+              "realarith",
+              "realsqrt"
+            ]
+          ],
+          "arguments": [
+            [
+              "\\frac{B^2}{4} - C"
+            ]
+          ]
+        },
+        "ast": {
+          "identities": [
+            [
+              "arithmetics",
+              "arithmetics",
+              "asqrt"
+            ],
+            [
+              "arithmetics",
+              "comparith",
+              "compsqrt"
+            ],
+            [
+              "arithmetics",
+              "intarith",
+              "intsqrt"
+            ],
+            [
+              "arithmetics",
+              "natarith",
+              "natsqrt"
+            ],
+            [
+              "arithmetics",
+              "ratarith",
+              "ratsqrt"
+            ],
+            [
+              "arithmetics",
+              "realarith",
+              "realsqrt"
+            ]
+          ],
+          "arguments": [
+            [
+              "\\frac{B^2}{4} - C"
+            ]
+          ]
+        }
+      },
+      "region_candidate_methods": [
+        "regex",
+        "hybrid",
+        "ast"
+      ],
+      "full_region": false,
+      "ast_parse_failed": false
+    },
+    "regex_script_boundary_withheld_by_hybrid": {
+      "file": "evaluation/frozen_papers/1910.06709/quadratic-20121216.tex",
+      "region": 31,
+      "region_expression": "\n  1 - z^2 &= 4 \\\\\n  z^2 &= -3.\n",
+      "span": [
+        7573,
+        7578
+      ],
+      "source": "1 - z",
+      "preceding_character": "}",
+      "following_character": "^",
+      "methods": {
+        "regex": {
+          "identities": [
+            [
+              "arithmetics",
+              "arithmetics",
+              "aminus"
+            ],
+            [
+              "arithmetics",
+              "comparith",
+              "compminus"
+            ],
+            [
+              "arithmetics",
+              "intarith",
+              "intminus"
+            ],
+            [
+              "arithmetics",
+              "natarith",
+              "natminus"
+            ],
+            [
+              "arithmetics",
+              "ratarith",
+              "ratminus"
+            ],
+            [
+              "arithmetics",
+              "realarith",
+              "realminus"
+            ]
+          ],
+          "arguments": [
+            [
+              "1",
+              "z"
+            ]
+          ]
+        }
+      },
+      "region_candidate_methods": [
+        "regex",
+        "hybrid",
+        "ast"
+      ],
+      "full_region": false,
+      "ast_parse_failed": false
+    },
+    "ast_full_scope_missed_by_hybrid": {
+      "file": "evaluation/frozen_papers/1910.06709/quadratic-20121216.tex",
+      "region": 11,
+      "region_expression": "-\\frac{B}{2}",
+      "span": [
+        4920,
+        4932
+      ],
+      "source": "-\\frac{B}{2}",
+      "preceding_character": "$",
+      "following_character": "$",
+      "methods": {
+        "ast": {
+          "identities": [
+            [
+              "arithmetics",
+              "arithmetics",
+              "auminus"
+            ],
+            [
+              "arithmetics",
+              "comparith",
+              "compuminus"
+            ],
+            [
+              "arithmetics",
+              "intarith",
+              "intuminus"
+            ],
+            [
+              "arithmetics",
+              "integernumbers",
+              "negative"
+            ],
+            [
+              "arithmetics",
+              "ratarith",
+              "ratuminus"
+            ],
+            [
+              "arithmetics",
+              "realarith",
+              "realuminus"
+            ]
+          ],
+          "arguments": [
+            [
+              "\\frac{B}{2}"
+            ]
+          ]
+        }
+      },
+      "region_candidate_methods": [
+        "regex",
+        "hybrid",
+        "ast"
+      ],
+      "full_region": true,
+      "ast_parse_failed": false
+    },
+    "all_three_ambiguous": {
+      "file": "evaluation/frozen_papers/1910.06709/quadratic-20121216.tex",
+      "region": 1,
+      "region_expression": "\n  \\label{eq:monic}\n  x^2 + Bx + C = (x-R)(x-S),\n",
+      "span": [
+        4049,
+        4052
+      ],
+      "source": "x^2",
+      "preceding_character": "}",
+      "following_character": "+",
+      "methods": {
+        "regex": {
+          "identities": [
+            [
+              "arithmetics",
+              "arithmetics",
+              "power"
+            ],
+            [
+              "arithmetics",
+              "comparith",
+              "comppower"
+            ],
+            [
+              "arithmetics",
+              "intarith",
+              "intpower"
+            ],
+            [
+              "arithmetics",
+              "natarith",
+              "natpower"
+            ],
+            [
+              "arithmetics",
+              "ratarith",
+              "ratpower"
+            ],
+            [
+              "arithmetics",
+              "realarith",
+              "realpower"
+            ]
+          ],
+          "arguments": [
+            [
+              "x",
+              "2"
+            ]
+          ]
+        },
+        "hybrid": {
+          "identities": [
+            [
+              "arithmetics",
+              "arithmetics",
+              "power"
+            ],
+            [
+              "arithmetics",
+              "comparith",
+              "comppower"
+            ],
+            [
+              "arithmetics",
+              "intarith",
+              "intpower"
+            ],
+            [
+              "arithmetics",
+              "natarith",
+              "natpower"
+            ],
+            [
+              "arithmetics",
+              "ratarith",
+              "ratpower"
+            ],
+            [
+              "arithmetics",
+              "realarith",
+              "realpower"
+            ]
+          ],
+          "arguments": [
+            [
+              "x",
+              "2"
+            ]
+          ]
+        },
+        "ast": {
+          "identities": [
+            [
+              "arithmetics",
+              "arithmetics",
+              "power"
+            ],
+            [
+              "arithmetics",
+              "comparith",
+              "comppower"
+            ],
+            [
+              "arithmetics",
+              "intarith",
+              "intpower"
+            ],
+            [
+              "arithmetics",
+              "natarith",
+              "natpower"
+            ],
+            [
+              "arithmetics",
+              "ratarith",
+              "ratpower"
+            ],
+            [
+              "arithmetics",
+              "realarith",
+              "realpower"
+            ]
+          ],
+          "arguments": [
+            [
+              "x",
+              "2"
+            ]
+          ]
+        }
+      },
+      "region_candidate_methods": [
+        "regex",
+        "hybrid",
+        "ast"
+      ],
+      "full_region": false,
+      "ast_parse_failed": false
+    },
+    "no_annotation_candidates_from_any_method": {
+      "file": "evaluation/frozen_papers/1910.06709/quadratic-20121216.tex",
+      "region": 26,
+      "region_expression": "\\Box",
+      "span": [
+        6531,
+        6535
+      ],
+      "source": "\\Box",
+      "preceding_character": "$",
+      "following_character": "$",
+      "methods": {},
+      "region_candidate_methods": [],
+      "full_region": true,
+      "ast_parse_failed": false
+    }
+  },
+  "complexity": {
+    "definition": "Physical lines in eight runtime modules; shared branch bodies are assigned separately. This is source ownership, not algorithmic complexity or a standalone implementation size.",
+    "per_file": {
+      "expression_parser": {
+        "ast": 697,
+        "shared_or_unattributed": 292
+      },
+      "expression_annotation": {
+        "ast": 155,
+        "shared_or_unattributed": 233
+      },
+      "expression_document": {
+        "regex": 30,
+        "hybrid": 112,
+        "regex_hybrid_shared": 118,
+        "ast": 259,
+        "shared_or_unattributed": 236
+      },
+      "notation_catalog": {
+        "ast": 56,
+        "regex_hybrid_shared": 141,
+        "shared_or_unattributed": 1208
+      },
+      "smglom_notation_extractor": {
+        "shared_or_unattributed": 604
+      },
+      "review_scope": {
+        "shared_or_unattributed": 456
+      },
+      "review_workflow": {
+        "shared_or_unattributed": 819
+      },
+      "apply_annotations": {
+        "shared_or_unattributed": 599
+      }
+    },
+    "totals": {
+      "ast": 1167,
+      "shared_or_unattributed": 4447,
+      "regex": 30,
+      "hybrid": 112,
+      "regex_hybrid_shared": 259
+    },
+    "external_python_imports": []
+  },
+  "compilation_tools": {
+    "pdflatex": null,
+    "lualatex": null,
+    "xelatex": null,
+    "latexmk": null,
+    "tectonic": null,
+    "kpsewhich": null,
+    "rustex": null
+  },
+  "preservation": {
+    "existing_files_checked": 120,
+    "all_unchanged": true
+  },
+  "legacy_semantic_names_absent_from_common_catalogue": [
+    "fooIntegral"
+  ],
+  "runtime_source_sha256": {
+    "src/apply_annotations.py": "7ee2859b07772c18d2c7916c39340013c2c38bf672af771a44d1285314789a34",
+    "src/evaluate_corpus.py": "502f7799f72b86588b2e7842a209ce3696e2e85972a88632785ea7b3affe2ea3",
+    "src/evaluate_generalization.py": "822fa650e8a65058aa48be6d2f1a081c87faf2f1b9744421c638956489657464",
+    "src/evaluate_unicode_stress.py": "3c9b36211ac945d2c7791d1bcb99bffdfa505dda16011d8e523eff4a872cb1dc",
+    "src/evaluate_workflow.py": "34a6f7e2376c1c97241398e3ce49bbf67857b43ee9eeaae511e05d5878f7800f",
+    "src/expression_annotation.py": "4b8626e913199d7c09a5699dc34cf2b04ed9501664dd44a66bb13a05c27efce5",
+    "src/expression_document.py": "bd6077d88bb717fe0dd51d1dac25717d75a35872f5682c388504bd41b290b682",
+    "src/expression_parser.py": "b5366413b9463048bdf1d2262f4f22718106051c9130980870c2cf267869b097",
+    "src/inspect_expression.py": "dc0ef226c85af330bfa64ac110138b379cf88aae6248bdb7b1d310305ace0591",
+    "src/notation_catalog.py": "7d9df8e175eb8a008788ebfab36a19c2f27ead87870960173f06a8921266d434",
+    "src/parser_diagnostics.py": "3b8e1ff604118160dcefc5bbcc08803ec3a0013a72998bbd3e1c26838679e4ab",
+    "src/project_status.py": "4a7d3e6194a34d32a336a9f132c002d0bdb420127696ff10f09baf833f389fad",
+    "src/review_scope.py": "6f779e8a33e410b320e4bb67f2d8bb88c3cb2d51f9ebc6608130fa08e5aa4eff",
+    "src/review_workflow.py": "53b43a80aea7540f915b09b69d287533bb5519e5cc95851109e318bf1b56ffc5",
+    "src/smglom_dependencies.py": "66249ac22354145d2e68e5fcdc4bc2ad89c39377c87dd383133abe79f702a99f",
+    "src/smglom_lookup.py": "4b43656e395b036e79a975c0ebc0660cba59468ac777c75e458dec1a351634b5",
+    "src/smglom_notation_extractor.py": "f8330ca2457ca25dd4d7c089c3a42bcc2785ba393cf0e17bcf914ba971d36ede",
+    "src/validate_decisions.py": "0b90c736be5893e0ed6bab30d70de8945df15a4cf1e11896cc26999f98a23137"
+  },
+  "comparison_driver_sha256": "9cffa5456542fc6bee2a0c22e3b3ce138859010eb134ebbac2382e043cc67e58",
+  "human_review": {
+    "file": "evaluation/annotation_review_pending.json",
+    "cases": 16,
+    "verified_targets": 0,
+    "status": "incomplete; not included in any scorer or existing corpus manifest",
+    "instructions": "Review source and SMGloM definitions without model outputs. Complete exact target scopes, argument spans, semantic identity triples and acceptable alternatives, negative/unresolved outcomes, exhaustive-region coverage and reviewer sign-off. Null targets are unknown, not negative labels. This is a targeted development sample, not unseen or statistically representative."
+  },
+  "verification": {
+    "regression_command": "py -3.10 -B -m unittest discover -s tests -v",
+    "tests": 354,
+    "seconds": 24.636,
+    "failures": 0,
+    "errors": 0,
+    "git_diff_check": "passed",
+    "safety": "Passed existing isolated AST/regex/hybrid validation and application tests: explicit acceptance, stale/tampered rejection, same-span/partial conflicts, surrounding-source preservation and non-executable meanings. These are software-conformance tests, not semantic accuracy labels.",
+    "safety_test_sources": [
+      "tests/test_apply_integration.py",
+      "tests/test_decision_validator.py",
+      "tests/test_annotation_application_plan.py",
+      "tests/test_structural_review_fallback.py",
+      "tests/test_regex_annotation.py"
+    ],
+    "compilation": "Unverified: no supported TeX engine/build tool found on PATH; no compilation attempted.",
+    "pre_phase_files_unchanged": 118
+  }
+}

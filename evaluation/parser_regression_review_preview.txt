@@ -1,0 +1,258 @@
+Enter a mathematical notation, semantic macro, or search term (type ? to browse available notations): Scanning arithmetics: C:\Users\91812\Thesis\annotation_workflow\reference\arithmetics\source
+Scanning mv: C:\Users\91812\Thesis\annotation_workflow\reference\mv\source
+Unparsed math region in C:\Users\91812\Thesis\annotation_workflow\papers\1910.06709\zufallsvariablen.de.tex, offset 3360: Non-associative operators require explicit grouping
+Unparsed math region in C:\Users\91812\Thesis\annotation_workflow\papers\1910.06709\zufallsvariablen.de.tex, offset 6099: Unsupported syntax at offset 4: '\\dots'
+Unparsed math region in C:\Users\91812\Thesis\annotation_workflow\papers\1910.06709\zufallsvariablen.de.tex, offset 6958: Expected operand at offset 9
+Unparsed math region in C:\Users\91812\Thesis\annotation_workflow\papers\1910.06709\zufallsvariablen.de.tex, offset 7066: Expected operand at offset 0
+Unparsed math region in C:\Users\91812\Thesis\annotation_workflow\papers\1910.06709\zufallsvariablen.de.tex, offset 7479: Expected operand at offset 2
+Unparsed math region in C:\Users\91812\Thesis\annotation_workflow\papers\1910.06709\zufallsvariablen.de.tex, offset 7499: Expected operand at offset 0
+Unparsed math region in C:\Users\91812\Thesis\annotation_workflow\papers\1910.06709\zufallsvariablen.de.tex, offset 7548: Unsupported syntax at offset 4: '\\dots'
+Unparsed math region in C:\Users\91812\Thesis\annotation_workflow\papers\1910.06709\zufallsvariablen.de.tex, offset 7939: Expected operand at offset 4
+Unparsed math region in C:\Users\91812\Thesis\annotation_workflow\papers\1910.06709\zufallsvariablen.de.tex, offset 7966: Expected operand at offset 4
+Unparsed math region in C:\Users\91812\Thesis\annotation_workflow\papers\1910.06709\zufallsvariablen.de.tex, offset 8826: Unsupported syntax at offset 13: 'P'
+Unparsed math region in C:\Users\91812\Thesis\annotation_workflow\papers\1910.06709\zufallsvariablen.de.tex, offset 9146: Expected operand at offset 5
+Unparsed math region in C:\Users\91812\Thesis\annotation_workflow\papers\1910.06709\zufallsvariablen.de.tex, offset 10007: Expected operand at offset 23
+Unparsed math region in C:\Users\91812\Thesis\annotation_workflow\papers\1910.06709\zufallsvariablen.de.tex, offset 11503: Expected operand at offset 2
+Unparsed math region in C:\Users\91812\Thesis\annotation_workflow\papers\1910.06709\zufallsvariablen.de.tex, offset 11528: Expected operand at offset 2
+Unparsed math region in C:\Users\91812\Thesis\annotation_workflow\papers\1910.06709\zufallsvariablen.de.tex, offset 11997: Unsupported syntax at offset 2: 'B'
+Unparsed math region in C:\Users\91812\Thesis\annotation_workflow\papers\1910.06709\zufallsvariablen.de.tex, offset 12029: Unsupported syntax at offset 9: '\\ldots'
+Unparsed math region in C:\Users\91812\Thesis\annotation_workflow\papers\1910.06709\zufallsvariablen.de.tex, offset 13504: Expected operand at offset 0
+Unparsed math region in C:\Users\91812\Thesis\annotation_workflow\papers\1910.06709\zufallsvariablen.de.tex, offset 14255: Unsupported syntax at offset 2: 'B'
+Unparsed math region in C:\Users\91812\Thesis\annotation_workflow\papers\1910.06709\zufallsvariablen.de.tex, offset 23019: Expected operand at offset 0
+Unparsed math region in C:\Users\91812\Thesis\annotation_workflow\papers\1910.06709\zufallsvariablen.de.tex, offset 24326: Expected operand at offset 0
+Unparsed math region in C:\Users\91812\Thesis\annotation_workflow\papers\1910.06709\zufallsvariablen.de.tex, offset 28566: Unsupported syntax at offset 4: '\\dots'
+Unparsed math region in C:\Users\91812\Thesis\annotation_workflow\papers\1910.06709\zufallsvariablen.de.tex, offset 28651: Expected operand at offset 5
+Unparsed math region in C:\Users\91812\Thesis\annotation_workflow\papers\1910.06709\zufallsvariablen.de.tex, offset 31026: Unsupported syntax at offset 4: '\\dots'
+Unparsed math region in C:\Users\91812\Thesis\annotation_workflow\papers\1910.06709\zufallsvariablen.de.tex, offset 34820: Unsupported syntax at offset 4: '\\dots'
+Unparsed math region in C:\Users\91812\Thesis\annotation_workflow\papers\1910.06709\zufallsvariablen.de.tex, offset 34892: Expected operand at offset 0
+Unparsed math region in C:\Users\91812\Thesis\annotation_workflow\papers\1910.06709\zufallsvariablen.de.tex, offset 37187: Unsupported syntax at offset 2: 'b'
+Unparsed math region in C:\Users\91812\Thesis\annotation_workflow\papers\1910.06709\zufallsvariablen.de.tex, offset 37984: Unsupported syntax at offset 4: '\\dots'
+Unparsed math region in C:\Users\91812\Thesis\annotation_workflow\papers\1910.06709\zufallsvariablen.de.tex, offset 38355: Unsupported syntax at offset 21: 'x'
+Unparsed math region in C:\Users\91812\Thesis\annotation_workflow\papers\1910.06709\zufallsvariablen.de.tex, offset 38917: Non-associative operators require explicit grouping
+Unparsed math region in C:\Users\91812\Thesis\annotation_workflow\papers\1910.06709\zufallsvariablen.de.tex, offset 39559: Expected operand at offset 2
+Unparsed math region in C:\Users\91812\Thesis\annotation_workflow\papers\1910.06709\zufallsvariablen.de.tex, offset 39595: Non-associative operators require explicit grouping
+Unparsed math region in C:\Users\91812\Thesis\annotation_workflow\papers\1910.06709\zufallsvariablen.de.tex, offset 40463: Non-associative operators require explicit grouping
+Unparsed math region in C:\Users\91812\Thesis\annotation_workflow\papers\1910.06709\zufallsvariablen.de.tex, offset 44946: Unsupported syntax at offset 5: 'Y'
+Found 4 review scope(s) in the paper collection.
+============================================================
+Review 1 of 4
+File: zufallsvariablen.de.tex
+Line: 257  Column: 23
+
+Original formula:
+P(\overline A)=1-P(A)
+
+Suggested scope:
+1-P(A)
+
+Highlighted:
+P(\overline A)=[1-P(A)]
+
+Structure:
+subtraction
+
+Review state:
+ANNOTATION_READY
+
+Precedence confidence:
+configuration-dependent
+
+Arguments:
+  left: 1
+  right: P(A)
+
+Semantic candidates:
+[1] \aminus
+    module: arithmetics
+    source: SMGloM
+    evidence: exact_visible_notation, fallback_only
+[2] \compminus
+    module: comparith
+    source: SMGloM
+    evidence: exact_visible_notation, fallback_only
+[3] \intminus
+    module: intarith
+    source: SMGloM
+    evidence: exact_visible_notation, fallback_only
+[4] \natminus
+    module: natarith
+    source: SMGloM
+    evidence: exact_visible_notation, fallback_only
+[5] \ratminus
+    module: ratarith
+    source: SMGloM
+    evidence: exact_visible_notation, fallback_only
+[6] \realminus
+    module: realarith
+    source: SMGloM
+    evidence: exact_visible_notation, fallback_only
+
+Selected semantic macro: \aminus
+Proposed annotation: \aminus{1,P(A)}
+============================================================
+Review 2 of 4
+File: zufallsvariablen.de.tex
+Line: 260  Column: 19
+
+Original formula:
+P(A\cup B)=P(A)+P(B)-P(A\cap B)
+
+Suggested scope:
+P(A)+P(B)-P(A\cap B)
+
+Highlighted:
+P(A\cup B)=[P(A)+P(B)-P(A\cap B)]
+
+Structure:
+subtraction
+
+Review state:
+ANNOTATION_READY
+
+Precedence confidence:
+configuration-dependent
+
+Arguments:
+  left: P(A)+P(B)
+  right: P(A\cap B)
+
+Semantic candidates:
+[1] \aminus
+    module: arithmetics
+    source: SMGloM
+    evidence: exact_visible_notation, fallback_only
+[2] \compminus
+    module: comparith
+    source: SMGloM
+    evidence: exact_visible_notation, fallback_only
+[3] \intminus
+    module: intarith
+    source: SMGloM
+    evidence: exact_visible_notation, fallback_only
+[4] \natminus
+    module: natarith
+    source: SMGloM
+    evidence: exact_visible_notation, fallback_only
+[5] \ratminus
+    module: ratarith
+    source: SMGloM
+    evidence: exact_visible_notation, fallback_only
+[6] \realminus
+    module: realarith
+    source: SMGloM
+    evidence: exact_visible_notation, fallback_only
+
+Selected semantic macro: \aminus
+Proposed annotation: \aminus{P(A)+P(B),P(A\cap B)}
+============================================================
+Review 3 of 4
+File: zufallsvariablen.de.tex
+Line: 541  Column: 87
+
+Original formula:
+j-i
+
+Suggested scope:
+j-i
+
+Highlighted:
+[j-i]
+
+Structure:
+subtraction
+
+Review state:
+ANNOTATION_READY
+
+Precedence confidence:
+configuration-dependent
+
+Arguments:
+  left: j
+  right: i
+
+Semantic candidates:
+[1] \aminus
+    module: arithmetics
+    source: SMGloM
+    evidence: exact_visible_notation, fallback_only
+[2] \compminus
+    module: comparith
+    source: SMGloM
+    evidence: exact_visible_notation, fallback_only
+[3] \intminus
+    module: intarith
+    source: SMGloM
+    evidence: exact_visible_notation, fallback_only
+[4] \natminus
+    module: natarith
+    source: SMGloM
+    evidence: exact_visible_notation, fallback_only
+[5] \ratminus
+    module: ratarith
+    source: SMGloM
+    evidence: exact_visible_notation, fallback_only
+[6] \realminus
+    module: realarith
+    source: SMGloM
+    evidence: exact_visible_notation, fallback_only
+
+Selected semantic macro: \aminus
+Proposed annotation: \aminus{j,i}
+============================================================
+Review 4 of 4
+File: zufallsvariablen.de.tex
+Line: 561  Column: 28
+
+Original formula:
+|j-i|
+
+Suggested scope:
+|j-i|
+
+Highlighted:
+[|j-i|]
+
+Structure:
+subtraction
+
+Review state:
+ANNOTATION_READY
+
+Precedence confidence:
+configuration-dependent
+
+Arguments:
+  left: |j
+  right: i|
+
+Semantic candidates:
+[1] \aminus
+    module: arithmetics
+    source: SMGloM
+    evidence: exact_visible_notation, fallback_only
+[2] \compminus
+    module: comparith
+    source: SMGloM
+    evidence: exact_visible_notation, fallback_only
+[3] \intminus
+    module: intarith
+    source: SMGloM
+    evidence: exact_visible_notation, fallback_only
+[4] \natminus
+    module: natarith
+    source: SMGloM
+    evidence: exact_visible_notation, fallback_only
+[5] \ratminus
+    module: ratarith
+    source: SMGloM
+    evidence: exact_visible_notation, fallback_only
+[6] \realminus
+    module: realarith
+    source: SMGloM
+    evidence: exact_visible_notation, fallback_only
+
+Selected semantic macro: \aminus
+Proposed annotation: \aminus{|j,i|}
+
+Preview mode: no decisions were written.

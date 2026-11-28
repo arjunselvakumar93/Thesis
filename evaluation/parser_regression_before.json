@@ -1,0 +1,271 @@
+{
+  "total_regions": 316,
+  "unparsed": 33,
+  "minus_scopes": 4,
+  "failures": [
+    {
+      "index": 20,
+      "line": 75,
+      "start": 3360,
+      "end": 3381,
+      "expression": "\\omega=(2,2)\\in\\Omega",
+      "error": "Non-associative operators require explicit grouping"
+    },
+    {
+      "index": 35,
+      "line": 139,
+      "start": 6099,
+      "end": 6127,
+      "expression": "A_1,\\dots,A_k\\in\\mathfrak{P}",
+      "error": "Unsupported syntax at offset 4: '\\\\dots'"
+    },
+    {
+      "index": 42,
+      "line": 158,
+      "start": 6958,
+      "end": 6967,
+      "expression": "\\Omega=\\{",
+      "error": "Expected operand at offset 9"
+    },
+    {
+      "index": 43,
+      "line": 159,
+      "start": 7066,
+      "end": 7068,
+      "expression": "\\}",
+      "error": "Expected operand at offset 0"
+    },
+    {
+      "index": 46,
+      "line": 166,
+      "start": 7479,
+      "end": 7481,
+      "expression": "P(",
+      "error": "Expected operand at offset 2"
+    },
+    {
+      "index": 47,
+      "line": 166,
+      "start": 7499,
+      "end": 7502,
+      "expression": ")=1",
+      "error": "Expected operand at offset 0"
+    },
+    {
+      "index": 48,
+      "line": 167,
+      "start": 7548,
+      "end": 7576,
+      "expression": "A_1,\\dots,A_k\\in\\mathfrak{P}",
+      "error": "Unsupported syntax at offset 4: '\\\\dots'"
+    },
+    {
+      "index": 50,
+      "line": 176,
+      "start": 7939,
+      "end": 7943,
+      "expression": "A_1=",
+      "error": "Expected operand at offset 4"
+    },
+    {
+      "index": 51,
+      "line": 176,
+      "start": 7966,
+      "end": 7970,
+      "expression": "A_2=",
+      "error": "Expected operand at offset 4"
+    },
+    {
+      "index": 56,
+      "line": 198,
+      "start": 8826,
+      "end": 8876,
+      "expression": "P(\\omega_1), P(\\omega_2), \\dots, P(\\omega_n)\\geq 0",
+      "error": "Unsupported syntax at offset 13: 'P'"
+    },
+    {
+      "index": 60,
+      "line": 202,
+      "start": 9146,
+      "end": 9183,
+      "expression": "P(A):=\\sum_{\\omega_i\\in A}P(\\omega_i)",
+      "error": "Expected operand at offset 5"
+    },
+    {
+      "index": 66,
+      "line": 217,
+      "start": 10007,
+      "end": 10147,
+      "expression": "\nP(1)+ P(2)+ \\cdots+ P(n) = P(1)+ 2\\cdot P(1)+ \\cdots+ n\\cdot P(1) = 1\\\\\nP(1)\\cdot \\sum_{i=1}^n = 1 \\Leftrightarrow P(1) = \\frac{2}{n(n+1)}\n",
+      "error": "Expected operand at offset 23"
+    },
+    {
+      "index": 71,
+      "line": 243,
+      "start": 11503,
+      "end": 11505,
+      "expression": "A=",
+      "error": "Expected operand at offset 2"
+    },
+    {
+      "index": 72,
+      "line": 243,
+      "start": 11528,
+      "end": 11530,
+      "expression": "B=",
+      "error": "Expected operand at offset 2"
+    },
+    {
+      "index": 75,
+      "line": 253,
+      "start": 11997,
+      "end": 12015,
+      "expression": "A,B\\subseteq\\Omega",
+      "error": "Unsupported syntax at offset 2: 'B'"
+    },
+    {
+      "index": 76,
+      "line": 254,
+      "start": 12029,
+      "end": 12053,
+      "expression": "\\omega_1,\\ldots,\\omega_n",
+      "error": "Unsupported syntax at offset 9: '\\\\ldots'"
+    },
+    {
+      "index": 99,
+      "line": 289,
+      "start": 13504,
+      "end": 13678,
+      "expression": "\nP(A\\cup B)=P(A\\setminus B)+P(B\\setminus A)+P(A\\cap B)\\\\\n=\\left(P(A\\setminus B)+P(A\\cap B)\\right)+\\left(P(B\\setminus A)+P(A\\cap B)\\right)-P(A\\cap B)\\\\\n=P(A)+P(B)-P(A\\cap B).\n",
+      "error": "Expected operand at offset 0"
+    },
+    {
+      "index": 101,
+      "line": 304,
+      "start": 14255,
+      "end": 14273,
+      "expression": "A,B\\subseteq\\Omega",
+      "error": "Unsupported syntax at offset 2: 'B'"
+    },
+    {
+      "index": 173,
+      "line": 467,
+      "start": 23019,
+      "end": 23125,
+      "expression": "\n\\Omega_A=\\{(i,j): i,j\\in\\{1,\\dots,6\\}, i\\leq j\\}\\\\\n=\\{(1,1),(1,2),\\dots,(1,6),(2,2),\\dots,(5,6),(6,6)\\}.\n",
+      "error": "Expected operand at offset 0"
+    },
+    {
+      "index": 192,
+      "line": 494,
+      "start": 24326,
+      "end": 24431,
+      "expression": "\\Omega_B=\\{(i,j):i,j\\in\\{1,\\dots,6\\}\\}\\\\\n    =\\{(1,1),(1,2),\\dots,(1,6),(2,1),(2,2),\\dots,(6,5),(6,6)\\}.\n",
+      "error": "Expected operand at offset 0"
+    },
+    {
+      "index": 228,
+      "line": 573,
+      "start": 28566,
+      "end": 28579,
+      "expression": "x_1,\\dots,x_n",
+      "error": "Unsupported syntax at offset 4: '\\\\dots'"
+    },
+    {
+      "index": 230,
+      "line": 575,
+      "start": 28651,
+      "end": 28690,
+      "expression": "\nE(X):=\\sum_{i=1}^n x_i\\cdot P_X(x_i).\n",
+      "error": "Expected operand at offset 5"
+    },
+    {
+      "index": 242,
+      "line": 621,
+      "start": 31026,
+      "end": 31039,
+      "expression": "X_1,\\dots,X_n",
+      "error": "Unsupported syntax at offset 4: '\\\\dots'"
+    },
+    {
+      "index": 257,
+      "line": 687,
+      "start": 34820,
+      "end": 34833,
+      "expression": "x_1,\\dots,x_n",
+      "error": "Unsupported syntax at offset 4: '\\\\dots'"
+    },
+    {
+      "index": 259,
+      "line": 689,
+      "start": 34892,
+      "end": 34986,
+      "expression": "\nV(X)=E\\left((X-E(X))^2\\right)=\\sum_{i=1}^n(x_i-E(X))^2\\cdot P(\\{X=x_i\\})\\\\\n=E(X^2)-(E(X))^2.\n",
+      "error": "Expected operand at offset 0"
+    },
+    {
+      "index": 272,
+      "line": 733,
+      "start": 37187,
+      "end": 37190,
+      "expression": "a,b",
+      "error": "Unsupported syntax at offset 2: 'b'"
+    },
+    {
+      "index": 279,
+      "line": 752,
+      "start": 37984,
+      "end": 37995,
+      "expression": "i=1,\\dots,n",
+      "error": "Unsupported syntax at offset 4: '\\\\dots'"
+    },
+    {
+      "index": 283,
+      "line": 757,
+      "start": 38355,
+      "end": 38423,
+      "expression": "x_1 \\in X_1(\\Omega), x_2 \\in X_2(\\Omega), \\dots, x_n \\in\nX_n(\\Omega)",
+      "error": "Unsupported syntax at offset 21: 'x'"
+    },
+    {
+      "index": 284,
+      "line": 769,
+      "start": 38917,
+      "end": 38998,
+      "expression": "\\Omega=\\{(r,g,b): r\\in\\{1,2,3,4\\}, g\\in\\{1,2,3,4,5,6\\},\nb\\in\\{1,2,3,4,5,6,7,8\\}\\}",
+      "error": "Non-associative operators require explicit grouping"
+    },
+    {
+      "index": 293,
+      "line": 779,
+      "start": 39559,
+      "end": 39561,
+      "expression": "X=",
+      "error": "Expected operand at offset 2"
+    },
+    {
+      "index": 294,
+      "line": 780,
+      "start": 39595,
+      "end": 39621,
+      "expression": "x=r+g+b\\in\\{3,4,\\dots,18\\}",
+      "error": "Non-associative operators require explicit grouping"
+    },
+    {
+      "index": 296,
+      "line": 798,
+      "start": 40463,
+      "end": 40546,
+      "expression": "P(\\{X=A\\} \\cap \\{Y=\\overline{A}\\})=P(\\emptyset)=0\\neq P_X(A)\\cdot P_Y(\\overline{A})",
+      "error": "Non-associative operators require explicit grouping"
+    },
+    {
+      "index": 315,
+      "line": 868,
+      "start": 44946,
+      "end": 44964,
+      "expression": "X_A, Y_A, X_B, Y_B",
+      "error": "Unsupported syntax at offset 5: 'Y'"
+    }
+  ]
+}

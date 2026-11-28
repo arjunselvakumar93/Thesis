@@ -1,0 +1,2608 @@
+{
+  "purpose": "Lexical quality verification and diagnostic comparison, not semantic accuracy",
+  "paper": "papers\\1910.06709\\zufallsvariablen.de.tex",
+  "source_sha256": "64c976e9437915f67f3c375def82b56d4778c018c860fabd837e216de83a2f82",
+  "decisions_sha256": "a7f12061bee215d5fc452baa370bbd9a95b4db9adbdd3cb333c6965f646b1025",
+  "catalogue_entries": 287,
+  "ast_candidate_entries": 259,
+  "catalogue_snapshot_sha256": "8c24e6200fc17ea50d1e037083f4941bf96225ed4f3208f37562c22ec094cdfb",
+  "methodology": [
+    "Identical original source and 316 extracted regions; asserted equal method boundaries.",
+    "Identical 287-entry real SMGloM catalogue; no synthetic semantic candidates.",
+    "AST uses existing expression-config.example.json grammar; regex uses only declared flat profile.",
+    "AST production eligibility filtering retained; no AST results used to filter regex.",
+    "No live or frozen decision history, semantic ranking, application or ground-truth labels used.",
+    "Candidate count is distinct (absolute span, repository, module, macro); bindings counted separately.",
+    "Ambiguity categories overlap unless marked only; overlapping spans are not duplicate hypotheses.",
+    "An unanchored #1 pattern remains diagnostic-only and cannot become annotation-ready.",
+    "Regex timing includes extraction/matching; AST timing includes extraction/parsing/matching; catalogue loading excluded.",
+    "Argument-set differences compare returned strings exactly, including whitespace/grouping differences."
+  ],
+  "before": {
+    "occurrences": 2206,
+    "pattern_hits": 3391,
+    "top_20_patterns": [
+      {
+        "pattern_id": "14d364de9a2b89c627f2f85b414f1b18c2d8a04986193298cf6f353f5a0b8d65",
+        "occurrences": 1346,
+        "template": "#1",
+        "semantic_identity": {
+          "repository": "mv",
+          "module": "sequence",
+          "macro": "seq",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\mv\\source\\mod\\sequence.en.tex",
+          "line": 10
+        },
+        "score": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "status": "recognition-only"
+      },
+      {
+        "pattern_id": "4b0abb54ba7bd4c87b982394b0dd5fe1391620aa21f3cfc1d2e33e079ba0d76a",
+        "occurrences": 197,
+        "template": "#1\\comp,#2",
+        "semantic_identity": {
+          "repository": "arithmetics",
+          "module": "realpns",
+          "macro": "decrealnum",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\realpns.en.tex",
+          "line": 10
+        },
+        "score": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "status": "annotation-capable"
+      },
+      {
+        "pattern_id": "36114418472c4e77bed4e2f14c5997c0163dc4aa0c6116656957cfefd2a2d76f",
+        "occurrences": 197,
+        "template": "#1\\comp,#2",
+        "semantic_identity": {
+          "repository": "mv",
+          "module": "sequence",
+          "macro": "seqExtend",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\mv\\source\\mod\\sequence.en.tex",
+          "line": 16
+        },
+        "score": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "status": "annotation-capable"
+      },
+      {
+        "pattern_id": "8e3a9d876d64bbc14ef8f37072d06d507afe6977f6217d68a1795a90d49a29e6",
+        "occurrences": 151,
+        "template": "{#1}_{#2}",
+        "semantic_identity": {
+          "repository": "arithmetics",
+          "module": "positional-number-system",
+          "macro": "pnsinbase",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\positional-number-system.en.tex",
+          "line": 12
+        },
+        "score": [
+          0,
+          5,
+          2,
+          0,
+          -2
+        ],
+        "status": "annotation-capable"
+      },
+      {
+        "pattern_id": "2483b11bf9d7cf20767a5bf1eed40a7b7db3cad2ddde7f45fafe3d5f8ab73f23",
+        "occurrences": 151,
+        "template": "{#1}_{#2}",
+        "semantic_identity": {
+          "repository": "mv",
+          "module": "sequence",
+          "macro": "seqsel",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\mv\\source\\mod\\sequence.en.tex",
+          "line": 15
+        },
+        "score": [
+          0,
+          5,
+          2,
+          0,
+          -2
+        ],
+        "status": "annotation-capable"
+      },
+      {
+        "pattern_id": "e8310d146a4ba459173c5983223ff07ae0b451ac420a47c6a633fb0533b160a5",
+        "occurrences": 151,
+        "template": "#1_{#2}",
+        "semantic_identity": {
+          "repository": "arithmetics",
+          "module": "natpns",
+          "macro": "natbasebencoding",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\natpns.en.tex",
+          "line": 7
+        },
+        "score": [
+          0,
+          3,
+          1,
+          0,
+          -1
+        ],
+        "status": "annotation-capable"
+      },
+      {
+        "pattern_id": "5bc82071f00d80c13255c4df91fd0da07c18ee87d91959764748ae637917e0a1",
+        "occurrences": 151,
+        "template": "#1_{#2}",
+        "semantic_identity": {
+          "repository": "arithmetics",
+          "module": "realpns",
+          "macro": "realbaseencoding",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\realpns.en.tex",
+          "line": 8
+        },
+        "score": [
+          0,
+          3,
+          1,
+          0,
+          -1
+        ],
+        "status": "annotation-capable"
+      },
+      {
+        "pattern_id": "96f178e206f5416ffac7b6459bc77a065b1f53abc2e8b4263a9fce06a74fef43",
+        "occurrences": 144,
+        "template": "\\comp1",
+        "semantic_identity": {
+          "repository": "mv",
+          "module": "truthvalues",
+          "macro": "trueval",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\mv\\source\\mod\\truthvalues.en.tex",
+          "line": 10
+        },
+        "score": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "status": "annotation-capable"
+      },
+      {
+        "pattern_id": "e82419224b75b621b61dfe893cd4ea73ba464b6c821f7f24b414a8d7c544a5ed",
+        "occurrences": 66,
+        "template": "\\comp(#1,#2\\comp)",
+        "semantic_identity": {
+          "repository": "arithmetics",
+          "module": "Dedekind-cut",
+          "macro": "dedecut",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\Dedekind-cut.en.tex",
+          "line": 8
+        },
+        "score": [
+          0,
+          3,
+          0,
+          0,
+          0
+        ],
+        "status": "annotation-capable"
+      },
+      {
+        "pattern_id": "a7e76fea227b16a36a9aca94f42321edeed968c1232b8be31764fb53e2dbd88b",
+        "occurrences": 42,
+        "template": "\\frac{#1}{#2}",
+        "semantic_identity": {
+          "repository": "arithmetics",
+          "module": "arithmetics",
+          "macro": "adivide",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\arithmetics.en.tex",
+          "line": 18
+        },
+        "score": [
+          0,
+          5,
+          2,
+          0,
+          -2
+        ],
+        "status": "annotation-capable"
+      },
+      {
+        "pattern_id": "b27bf548da08293bbb180ea77cc2c178f0e1d5c65a241ad9b064ca1b70f49191",
+        "occurrences": 42,
+        "template": "\\frac{#1}{#2}",
+        "semantic_identity": {
+          "repository": "arithmetics",
+          "module": "comparith",
+          "macro": "compdivide",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\comparith.en.tex",
+          "line": 17
+        },
+        "score": [
+          0,
+          5,
+          2,
+          0,
+          -2
+        ],
+        "status": "annotation-capable"
+      },
+      {
+        "pattern_id": "c4c607bc10956bd1f9f5e900c9e6522bdeb21c41b9e8f4596f8c682812302906",
+        "occurrences": 42,
+        "template": "\\frac{#1}{#2}",
+        "semantic_identity": {
+          "repository": "arithmetics",
+          "module": "ratarith",
+          "macro": "ratdivide",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\ratarith.en.tex",
+          "line": 17
+        },
+        "score": [
+          0,
+          5,
+          2,
+          0,
+          -2
+        ],
+        "status": "annotation-capable"
+      },
+      {
+        "pattern_id": "4a788a468a23c3eb3ef113b23adc8d351f33534735b15bf1cd8ee040743e5aed",
+        "occurrences": 42,
+        "template": "\\frac{#1}{#2}",
+        "semantic_identity": {
+          "repository": "arithmetics",
+          "module": "rationalnumbers",
+          "macro": "fraction",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\rationalnumbers.en.tex",
+          "line": 18
+        },
+        "score": [
+          0,
+          5,
+          2,
+          0,
+          -2
+        ],
+        "status": "annotation-capable"
+      },
+      {
+        "pattern_id": "88ef35d4e3be9eaf2208ae92827db6679d0b6d4af3d3e7c4166fe4f676f16d4e",
+        "occurrences": 42,
+        "template": "\\frac{#1}{#2}",
+        "semantic_identity": {
+          "repository": "arithmetics",
+          "module": "realarith",
+          "macro": "realdivide",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\realarith.en.tex",
+          "line": 17
+        },
+        "score": [
+          0,
+          5,
+          2,
+          0,
+          -2
+        ],
+        "status": "annotation-capable"
+      },
+      {
+        "pattern_id": "f7041785bcfd5acd0494009de8ad0d5eab08d95bf5d187a5fb205ed534421762",
+        "occurrences": 39,
+        "template": "\\comp{i}",
+        "semantic_identity": {
+          "repository": "arithmetics",
+          "module": "complexnumbers",
+          "macro": "imagunit",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\complexnumbers.en.tex",
+          "line": 7
+        },
+        "score": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "status": "annotation-capable"
+      },
+      {
+        "pattern_id": "82f8334cafeef03d766d2c8555d66e7112777568c00db38e68405245d11c3214",
+        "occurrences": 31,
+        "template": "\\comp0",
+        "semantic_identity": {
+          "repository": "arithmetics",
+          "module": "naturalnumbers",
+          "macro": "natzero",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\naturalnumbers.en.tex",
+          "line": 13
+        },
+        "score": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "status": "annotation-capable"
+      },
+      {
+        "pattern_id": "3b2a018d989fe9c4d42f980ca27d7ac34ca7096dacf9991184c287dcdd291c90",
+        "occurrences": 31,
+        "template": "\\comp0",
+        "semantic_identity": {
+          "repository": "mv",
+          "module": "truthvalues",
+          "macro": "falseval",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\mv\\source\\mod\\truthvalues.en.tex",
+          "line": 13
+        },
+        "score": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "status": "annotation-capable"
+      },
+      {
+        "pattern_id": "7d49d88f7505ada66c7a78c02041dec970577422193486d577ecff3fd6e33afe",
+        "occurrences": 26,
+        "template": "\\comp{j}",
+        "semantic_identity": {
+          "repository": "arithmetics",
+          "module": "complexnumbers",
+          "macro": "imagunit",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\complexnumbers.en.tex",
+          "line": 8
+        },
+        "score": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "status": "annotation-capable"
+      },
+      {
+        "pattern_id": "df2a8e2b91b60288a65dc4023b877726c843e647dd989485f7662e7e39294d6e",
+        "occurrences": 25,
+        "template": "\\comp({#1}_{#2}\\comp)",
+        "semantic_identity": {
+          "repository": "mv",
+          "module": "sequence",
+          "macro": "sequence",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\mv\\source\\mod\\sequence.en.tex",
+          "line": 9
+        },
+        "score": [
+          0,
+          7,
+          2,
+          0,
+          -2
+        ],
+        "status": "annotation-capable"
+      },
+      {
+        "pattern_id": "576853237899dbf291d47e69a213aa31588f1ea14145b44d90f6ede2210d3a71",
+        "occurrences": 25,
+        "template": "\\argsep{#1}{\\mathbin{\\maincomp+}}",
+        "semantic_identity": {
+          "repository": "arithmetics",
+          "module": "arithmetics",
+          "macro": "aplus",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\arithmetics.en.tex",
+          "line": 10
+        },
+        "score": [
+          0,
+          1,
+          0,
+          0,
+          -1
+        ],
+        "status": "annotation-capable"
+      }
+    ],
+    "generic_occurrences": 1346,
+    "generic_recognition_only": 1346,
+    "generic_ambiguous_hypotheses": 239,
+    "recognition_only_occurrences": 1349,
+    "annotation_capable_occurrences": 857,
+    "ambiguity": {
+      "flagged_hypotheses": 963,
+      "semantic_identities_only": 443,
+      "bindings_only": 477,
+      "both": 43,
+      "multiple_semantic_identity_hypotheses": 486,
+      "identical_generated_regex_multi_identity_hypotheses": 486,
+      "semantic_ambiguity_only_across_different_regexes": 0,
+      "multiple_binding_hypotheses": 520,
+      "overlapping_unique_span_pairs": 1467,
+      "duplicate_hypotheses": 0,
+      "duplicate_pattern_hits": 0
+    },
+    "boundaries": {
+      "zero_length_matches": 0,
+      "source_span_errors": 0,
+      "argument_span_errors": 0,
+      "whole_match_token_boundary_errors": 0,
+      "cross_math_region_matches": 0,
+      "boundary_tokens_in_arguments": 114,
+      "comment_only_arguments": 0,
+      "argument_lexical_token_splits": 0,
+      "argument_split_examples": []
+    },
+    "compilation_statuses": {
+      "recognition-only": 37,
+      "annotation-capable": 235,
+      "unsupported": 15
+    },
+    "profile": "flat-v1:argument_units=128,sequence=32,slots=8"
+  },
+  "after": {
+    "occurrences": 2092,
+    "pattern_hits": 3273,
+    "top_20_patterns": [
+      {
+        "pattern_id": "631dc10948ee15ef4d42fa47990d52a1fe14ae71f8ec9f4f8448f9cc0f1a99f1",
+        "occurrences": 1237,
+        "template": "#1",
+        "semantic_identity": {
+          "repository": "mv",
+          "module": "sequence",
+          "macro": "seq",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\mv\\source\\mod\\sequence.en.tex",
+          "line": 10
+        },
+        "score": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "status": "recognition-only"
+      },
+      {
+        "pattern_id": "b6a814e19165c1638bb61f48b042d9eb7a1cdc5b1e87a5a6cfefe4f2bff86a55",
+        "occurrences": 193,
+        "template": "#1\\comp,#2",
+        "semantic_identity": {
+          "repository": "arithmetics",
+          "module": "realpns",
+          "macro": "decrealnum",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\realpns.en.tex",
+          "line": 10
+        },
+        "score": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "status": "annotation-capable"
+      },
+      {
+        "pattern_id": "35880b214f643bc0281de8d56ea6c4ed4477c2df771a1c4ba640d33401b0fa57",
+        "occurrences": 193,
+        "template": "#1\\comp,#2",
+        "semantic_identity": {
+          "repository": "mv",
+          "module": "sequence",
+          "macro": "seqExtend",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\mv\\source\\mod\\sequence.en.tex",
+          "line": 16
+        },
+        "score": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "status": "annotation-capable"
+      },
+      {
+        "pattern_id": "7aadbfd08e66464d1dd77c9d6444e16e6c147969acd3a1cdabd5c70d462eb514",
+        "occurrences": 151,
+        "template": "{#1}_{#2}",
+        "semantic_identity": {
+          "repository": "arithmetics",
+          "module": "positional-number-system",
+          "macro": "pnsinbase",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\positional-number-system.en.tex",
+          "line": 12
+        },
+        "score": [
+          0,
+          5,
+          2,
+          0,
+          -2
+        ],
+        "status": "annotation-capable"
+      },
+      {
+        "pattern_id": "37a7d51aaf81a2f06c2c81d8cd82ff23ce75a317151bd11ba6d732f1e988234b",
+        "occurrences": 151,
+        "template": "{#1}_{#2}",
+        "semantic_identity": {
+          "repository": "mv",
+          "module": "sequence",
+          "macro": "seqsel",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\mv\\source\\mod\\sequence.en.tex",
+          "line": 15
+        },
+        "score": [
+          0,
+          5,
+          2,
+          0,
+          -2
+        ],
+        "status": "annotation-capable"
+      },
+      {
+        "pattern_id": "dae6d6265ea120cdd2729cc4209014a10244ff19d8af27ad9a4f084b6018a0e0",
+        "occurrences": 151,
+        "template": "#1_{#2}",
+        "semantic_identity": {
+          "repository": "arithmetics",
+          "module": "natpns",
+          "macro": "natbasebencoding",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\natpns.en.tex",
+          "line": 7
+        },
+        "score": [
+          0,
+          3,
+          1,
+          0,
+          -1
+        ],
+        "status": "annotation-capable"
+      },
+      {
+        "pattern_id": "46831c624c90e7810db91264eabd82e5a25a7cbbd93ccc14573f5fd344a10855",
+        "occurrences": 151,
+        "template": "#1_{#2}",
+        "semantic_identity": {
+          "repository": "arithmetics",
+          "module": "realpns",
+          "macro": "realbaseencoding",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\realpns.en.tex",
+          "line": 8
+        },
+        "score": [
+          0,
+          3,
+          1,
+          0,
+          -1
+        ],
+        "status": "annotation-capable"
+      },
+      {
+        "pattern_id": "74f895fe259c45af123d8df3d255721eedf849ed65780612359f67d959049eeb",
+        "occurrences": 144,
+        "template": "\\comp1",
+        "semantic_identity": {
+          "repository": "mv",
+          "module": "truthvalues",
+          "macro": "trueval",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\mv\\source\\mod\\truthvalues.en.tex",
+          "line": 10
+        },
+        "score": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "status": "annotation-capable"
+      },
+      {
+        "pattern_id": "d993f7ac3d56807ac4e0808182ec599051cb4848fd183b71232360f9bbf25cf0",
+        "occurrences": 66,
+        "template": "\\comp(#1,#2\\comp)",
+        "semantic_identity": {
+          "repository": "arithmetics",
+          "module": "Dedekind-cut",
+          "macro": "dedecut",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\Dedekind-cut.en.tex",
+          "line": 8
+        },
+        "score": [
+          0,
+          3,
+          0,
+          0,
+          0
+        ],
+        "status": "annotation-capable"
+      },
+      {
+        "pattern_id": "d3db861061feb23480ea3df13476c9ebdc1c9cada9a6aeabc9d0aa570b0b9b46",
+        "occurrences": 42,
+        "template": "\\frac{#1}{#2}",
+        "semantic_identity": {
+          "repository": "arithmetics",
+          "module": "arithmetics",
+          "macro": "adivide",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\arithmetics.en.tex",
+          "line": 18
+        },
+        "score": [
+          0,
+          5,
+          2,
+          0,
+          -2
+        ],
+        "status": "annotation-capable"
+      },
+      {
+        "pattern_id": "95fb5a97d02e9048afe2b30fda81574cec4631509a9adcd20f59b0499b7bcd1d",
+        "occurrences": 42,
+        "template": "\\frac{#1}{#2}",
+        "semantic_identity": {
+          "repository": "arithmetics",
+          "module": "comparith",
+          "macro": "compdivide",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\comparith.en.tex",
+          "line": 17
+        },
+        "score": [
+          0,
+          5,
+          2,
+          0,
+          -2
+        ],
+        "status": "annotation-capable"
+      },
+      {
+        "pattern_id": "d213c8ac1fe400868fba6a8bfc58f6c8f7a0dd013ea3745e46af56e40309d393",
+        "occurrences": 42,
+        "template": "\\frac{#1}{#2}",
+        "semantic_identity": {
+          "repository": "arithmetics",
+          "module": "ratarith",
+          "macro": "ratdivide",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\ratarith.en.tex",
+          "line": 17
+        },
+        "score": [
+          0,
+          5,
+          2,
+          0,
+          -2
+        ],
+        "status": "annotation-capable"
+      },
+      {
+        "pattern_id": "7297b18acf9d3643cd164dbd3eb45ec1798b76b80a9733a13cd205529e4279a1",
+        "occurrences": 42,
+        "template": "\\frac{#1}{#2}",
+        "semantic_identity": {
+          "repository": "arithmetics",
+          "module": "rationalnumbers",
+          "macro": "fraction",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\rationalnumbers.en.tex",
+          "line": 18
+        },
+        "score": [
+          0,
+          5,
+          2,
+          0,
+          -2
+        ],
+        "status": "annotation-capable"
+      },
+      {
+        "pattern_id": "930040d868d3f33b530c8854b09805271e5dc235b91ecb19efcff542bd69ffe2",
+        "occurrences": 42,
+        "template": "\\frac{#1}{#2}",
+        "semantic_identity": {
+          "repository": "arithmetics",
+          "module": "realarith",
+          "macro": "realdivide",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\realarith.en.tex",
+          "line": 17
+        },
+        "score": [
+          0,
+          5,
+          2,
+          0,
+          -2
+        ],
+        "status": "annotation-capable"
+      },
+      {
+        "pattern_id": "de65fcd741c40b81a1f608a7cffe32485abbc7e3db39bbca145fd8044deb500d",
+        "occurrences": 39,
+        "template": "\\comp{i}",
+        "semantic_identity": {
+          "repository": "arithmetics",
+          "module": "complexnumbers",
+          "macro": "imagunit",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\complexnumbers.en.tex",
+          "line": 7
+        },
+        "score": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "status": "annotation-capable"
+      },
+      {
+        "pattern_id": "81fd756cec247b1e274b18ab0c2174cd834277e1075811f278aa08a2c19cd3c3",
+        "occurrences": 31,
+        "template": "\\comp0",
+        "semantic_identity": {
+          "repository": "arithmetics",
+          "module": "naturalnumbers",
+          "macro": "natzero",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\naturalnumbers.en.tex",
+          "line": 13
+        },
+        "score": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "status": "annotation-capable"
+      },
+      {
+        "pattern_id": "69600921959829d8fd72696d8ccce5c9404fb5bb2c13b28a19ba265d93e809b5",
+        "occurrences": 31,
+        "template": "\\comp0",
+        "semantic_identity": {
+          "repository": "mv",
+          "module": "truthvalues",
+          "macro": "falseval",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\mv\\source\\mod\\truthvalues.en.tex",
+          "line": 13
+        },
+        "score": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "status": "annotation-capable"
+      },
+      {
+        "pattern_id": "229b52753fcdf25adaff831a26296adbdcba3c4685bd32852679b9489c2e3d3a",
+        "occurrences": 26,
+        "template": "\\comp{j}",
+        "semantic_identity": {
+          "repository": "arithmetics",
+          "module": "complexnumbers",
+          "macro": "imagunit",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\complexnumbers.en.tex",
+          "line": 8
+        },
+        "score": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "status": "annotation-capable"
+      },
+      {
+        "pattern_id": "e92628381c7340f021f46bb2484a2f07c288da7c46ad0a1a6338473fa5788961",
+        "occurrences": 25,
+        "template": "\\comp({#1}_{#2}\\comp)",
+        "semantic_identity": {
+          "repository": "mv",
+          "module": "sequence",
+          "macro": "sequence",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\mv\\source\\mod\\sequence.en.tex",
+          "line": 9
+        },
+        "score": [
+          0,
+          7,
+          2,
+          0,
+          -2
+        ],
+        "status": "annotation-capable"
+      },
+      {
+        "pattern_id": "abcf130019b0973cd6094b63a7964b9fb33054175877f30e9674f570ef54d933",
+        "occurrences": 25,
+        "template": "\\argsep{#1}{\\mathbin{\\maincomp+}}",
+        "semantic_identity": {
+          "repository": "arithmetics",
+          "module": "arithmetics",
+          "macro": "aplus",
+          "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\arithmetics.en.tex",
+          "line": 10
+        },
+        "score": [
+          0,
+          1,
+          0,
+          0,
+          -1
+        ],
+        "status": "annotation-capable"
+      }
+    ],
+    "generic_occurrences": 1237,
+    "generic_recognition_only": 1237,
+    "generic_ambiguous_hypotheses": 239,
+    "recognition_only_occurrences": 1240,
+    "annotation_capable_occurrences": 852,
+    "ambiguity": {
+      "flagged_hypotheses": 959,
+      "semantic_identities_only": 439,
+      "bindings_only": 477,
+      "both": 43,
+      "multiple_semantic_identity_hypotheses": 482,
+      "identical_generated_regex_multi_identity_hypotheses": 482,
+      "semantic_ambiguity_only_across_different_regexes": 0,
+      "multiple_binding_hypotheses": 520,
+      "overlapping_unique_span_pairs": 1455,
+      "duplicate_hypotheses": 0,
+      "duplicate_pattern_hits": 0
+    },
+    "boundaries": {
+      "zero_length_matches": 0,
+      "source_span_errors": 0,
+      "argument_span_errors": 0,
+      "whole_match_token_boundary_errors": 0,
+      "cross_math_region_matches": 0,
+      "boundary_tokens_in_arguments": 0,
+      "comment_only_arguments": 0,
+      "argument_lexical_token_splits": 0,
+      "argument_split_examples": []
+    },
+    "compilation_statuses": {
+      "recognition-only": 37,
+      "annotation-capable": 235,
+      "unsupported": 15
+    },
+    "profile": "flat-v1.1:argument_units=128,sequence=32,slots=8;lexical-boundary-fixes"
+  },
+  "comparison": {
+    "regex_all": {
+      "mathematical_regions": 316,
+      "regions_with_candidate_matches": 314,
+      "regions_with_annotation_capable_candidates": 202,
+      "unique_matched_source_spans": 1832,
+      "candidate_span_associations": 3260,
+      "candidate_binding_associations": 3260,
+      "ambiguous_source_scopes": 699,
+      "multiple_semantic_identity_scopes": 699,
+      "multiple_argument_binding_scopes": 260,
+      "runtime_seconds": 0.7611850998364389
+    },
+    "regex_annotation_capable_only": {
+      "mathematical_regions": 316,
+      "regions_with_candidate_matches": 202,
+      "regions_with_annotation_capable_candidates": 202,
+      "unique_matched_source_spans": 831,
+      "candidate_span_associations": 2020,
+      "candidate_binding_associations": 2020,
+      "ambiguous_source_scopes": 491,
+      "multiple_semantic_identity_scopes": 491,
+      "multiple_argument_binding_scopes": 21
+    },
+    "ast": {
+      "mathematical_regions": 316,
+      "regions_with_candidate_matches": 190,
+      "regions_with_annotation_capable_candidates": 190,
+      "unique_matched_source_spans": 530,
+      "candidate_span_associations": 2239,
+      "candidate_binding_associations": 2239,
+      "ambiguous_source_scopes": 414,
+      "multiple_semantic_identity_scopes": 414,
+      "multiple_argument_binding_scopes": 15,
+      "runtime_seconds_including_parsing": 4.388806300237775,
+      "parse_failures": 20,
+      "unsupported_examples": [
+        {
+          "region": 21,
+          "source": "\\omega=(2,2)\\in\\Omega",
+          "error": "Non-associative operators require explicit grouping"
+        },
+        {
+          "region": 43,
+          "source": "\\Omega=\\{",
+          "error": "Expected operand at offset 9"
+        },
+        {
+          "region": 44,
+          "source": "\\}",
+          "error": "Expected operand at offset 0"
+        },
+        {
+          "region": 47,
+          "source": "P(",
+          "error": "Expected operand at offset 2"
+        },
+        {
+          "region": 48,
+          "source": ")=1",
+          "error": "Expected operand at offset 0"
+        },
+        {
+          "region": 51,
+          "source": "A_1=",
+          "error": "Expected operand at offset 4"
+        },
+        {
+          "region": 52,
+          "source": "A_2=",
+          "error": "Expected operand at offset 4"
+        },
+        {
+          "region": 67,
+          "source": "\nP(1)+ P(2)+ \\cdots+ P(n) = P(1)+ 2\\cdot P(1)+ \\cdots+ n\\cdot P(1) = 1\\\\\nP(1)\\cdot \\sum_{i=1}^n = 1 \\Leftrightarrow P(1) = \\frac{2}{n(n+1)}\n",
+          "error": "Expected operand at offset 96"
+        },
+        {
+          "region": 72,
+          "source": "A=",
+          "error": "Expected operand at offset 2"
+        },
+        {
+          "region": 73,
+          "source": "B=",
+          "error": "Expected operand at offset 2"
+        },
+        {
+          "region": 98,
+          "source": "P(B)=P(A)+P(B\\setminus A)\\geq P(A)",
+          "error": "Non-associative operators require explicit grouping"
+        },
+        {
+          "region": 100,
+          "source": "\nP(A\\cup B)=P(A\\setminus B)+P(B\\setminus A)+P(A\\cap B)\\\\\n=\\left(P(A\\setminus B)+P(A\\cap B)\\right)+\\left(P(B\\setminus A)+P(A\\cap B)\\right)-P(A\\cap B)\\\\\n=P(A)+P(B)-P(A\\cap B).\n",
+          "error": "Expected operand at offset 57"
+        },
+        {
+          "region": 105,
+          "source": "P(A\\cap B)\\leq P(A)\\leq P(A\\cup B)",
+          "error": "Non-associative operators require explicit grouping"
+        },
+        {
+          "region": 174,
+          "source": "\n\\Omega_A=\\{(i,j): i,j\\in\\{1,\\dots,6\\}, i\\leq j\\}\\\\\n=\\{(1,1),(1,2),\\dots,(1,6),(2,2),\\dots,(5,6),(6,6)\\}.\n",
+          "error": "Expected operand at offset 52"
+        },
+        {
+          "region": 193,
+          "source": "\\Omega_B=\\{(i,j):i,j\\in\\{1,\\dots,6\\}\\}\\\\\n    =\\{(1,1),(1,2),\\dots,(1,6),(2,1),(2,2),\\dots,(6,5),(6,6)\\}.\n",
+          "error": "Expected operand at offset 45"
+        },
+        {
+          "region": 260,
+          "source": "\nV(X)=E\\left((X-E(X))^2\\right)=\\sum_{i=1}^n(x_i-E(X))^2\\cdot P(\\{X=x_i\\})\\\\\n=E(X^2)-(E(X))^2.\n",
+          "error": "Expected operand at offset 76"
+        },
+        {
+          "region": 285,
+          "source": "\\Omega=\\{(r,g,b): r\\in\\{1,2,3,4\\}, g\\in\\{1,2,3,4,5,6\\},\nb\\in\\{1,2,3,4,5,6,7,8\\}\\}",
+          "error": "Non-associative operators require explicit grouping"
+        },
+        {
+          "region": 294,
+          "source": "X=",
+          "error": "Expected operand at offset 2"
+        },
+        {
+          "region": 295,
+          "source": "x=r+g+b\\in\\{3,4,\\dots,18\\}",
+          "error": "Non-associative operators require explicit grouping"
+        },
+        {
+          "region": 297,
+          "source": "P(\\{X=A\\} \\cap \\{Y=\\overline{A}\\})=P(\\emptyset)=0\\neq P_X(A)\\cdot P_Y(\\overline{A})",
+          "error": "Non-associative operators require explicit grouping"
+        }
+      ]
+    },
+    "common_unique_spans": 246,
+    "regex_only_unique_spans": 1586,
+    "ast_only_unique_spans": 284,
+    "annotation_capable_common_spans": 246,
+    "annotation_capable_regex_only_spans": 585,
+    "annotation_capable_ast_only_spans": 284,
+    "common_spans_with_different_argument_sets": 10,
+    "capable_common_spans_with_different_argument_sets": 5,
+    "capable_common_spans_with_different_candidate_sets": 5,
+    "common_spans_with_different_candidate_sets": 10,
+    "argument_difference_examples": [
+      {
+        "start": 6943,
+        "end": 6944,
+        "source": "1",
+        "regex_arguments": [
+          [],
+          [
+            "1"
+          ]
+        ],
+        "ast_arguments": [
+          []
+        ],
+        "regex_candidates": [
+          [
+            "mv",
+            "sequence",
+            "seq"
+          ],
+          [
+            "mv",
+            "truthvalues",
+            "trueval"
+          ]
+        ],
+        "ast_candidates": [
+          [
+            "mv",
+            "truthvalues",
+            "trueval"
+          ]
+        ]
+      },
+      {
+        "start": 9786,
+        "end": 9787,
+        "source": "1",
+        "regex_arguments": [
+          [],
+          [
+            "1"
+          ]
+        ],
+        "ast_arguments": [
+          []
+        ],
+        "regex_candidates": [
+          [
+            "mv",
+            "sequence",
+            "seq"
+          ],
+          [
+            "mv",
+            "truthvalues",
+            "trueval"
+          ]
+        ],
+        "ast_candidates": [
+          [
+            "mv",
+            "truthvalues",
+            "trueval"
+          ]
+        ]
+      },
+      {
+        "start": 12233,
+        "end": 12244,
+        "source": "\\overline A",
+        "regex_arguments": [
+          [
+            "A"
+          ]
+        ],
+        "ast_arguments": [
+          [
+            "\\overline",
+            "A"
+          ]
+        ],
+        "regex_candidates": [
+          [
+            "arithmetics",
+            "comparith",
+            "compconjugate"
+          ]
+        ],
+        "ast_candidates": [
+          [
+            "arithmetics",
+            "arithmetics",
+            "atimes"
+          ],
+          [
+            "arithmetics",
+            "comparith",
+            "comptimes"
+          ],
+          [
+            "arithmetics",
+            "intarith",
+            "inttimes"
+          ],
+          [
+            "arithmetics",
+            "natarith",
+            "nattimes"
+          ],
+          [
+            "arithmetics",
+            "ratarith",
+            "rattimes"
+          ],
+          [
+            "arithmetics",
+            "realarith",
+            "realtimes"
+          ]
+        ]
+      },
+      {
+        "start": 12547,
+        "end": 12558,
+        "source": "\\overline A",
+        "regex_arguments": [
+          [
+            "A"
+          ]
+        ],
+        "ast_arguments": [
+          [
+            "\\overline",
+            "A"
+          ]
+        ],
+        "regex_candidates": [
+          [
+            "arithmetics",
+            "comparith",
+            "compconjugate"
+          ]
+        ],
+        "ast_candidates": [
+          [
+            "arithmetics",
+            "arithmetics",
+            "atimes"
+          ],
+          [
+            "arithmetics",
+            "comparith",
+            "comptimes"
+          ],
+          [
+            "arithmetics",
+            "intarith",
+            "inttimes"
+          ],
+          [
+            "arithmetics",
+            "natarith",
+            "nattimes"
+          ],
+          [
+            "arithmetics",
+            "ratarith",
+            "rattimes"
+          ],
+          [
+            "arithmetics",
+            "realarith",
+            "realtimes"
+          ]
+        ]
+      },
+      {
+        "start": 13105,
+        "end": 13116,
+        "source": "\\overline A",
+        "regex_arguments": [
+          [
+            "A"
+          ]
+        ],
+        "ast_arguments": [
+          [
+            "\\overline",
+            "A"
+          ]
+        ],
+        "regex_candidates": [
+          [
+            "arithmetics",
+            "comparith",
+            "compconjugate"
+          ]
+        ],
+        "ast_candidates": [
+          [
+            "arithmetics",
+            "arithmetics",
+            "atimes"
+          ],
+          [
+            "arithmetics",
+            "comparith",
+            "comptimes"
+          ],
+          [
+            "arithmetics",
+            "intarith",
+            "inttimes"
+          ],
+          [
+            "arithmetics",
+            "natarith",
+            "nattimes"
+          ],
+          [
+            "arithmetics",
+            "ratarith",
+            "rattimes"
+          ],
+          [
+            "arithmetics",
+            "realarith",
+            "realtimes"
+          ]
+        ]
+      },
+      {
+        "start": 13139,
+        "end": 13150,
+        "source": "\\overline A",
+        "regex_arguments": [
+          [
+            "A"
+          ]
+        ],
+        "ast_arguments": [
+          [
+            "\\overline",
+            "A"
+          ]
+        ],
+        "regex_candidates": [
+          [
+            "arithmetics",
+            "comparith",
+            "compconjugate"
+          ]
+        ],
+        "ast_candidates": [
+          [
+            "arithmetics",
+            "arithmetics",
+            "atimes"
+          ],
+          [
+            "arithmetics",
+            "comparith",
+            "comptimes"
+          ],
+          [
+            "arithmetics",
+            "intarith",
+            "inttimes"
+          ],
+          [
+            "arithmetics",
+            "natarith",
+            "nattimes"
+          ],
+          [
+            "arithmetics",
+            "ratarith",
+            "rattimes"
+          ],
+          [
+            "arithmetics",
+            "realarith",
+            "realtimes"
+          ]
+        ]
+      },
+      {
+        "start": 13188,
+        "end": 13207,
+        "source": "\\overline \\emptyset",
+        "regex_arguments": [
+          [
+            "\\emptyset"
+          ]
+        ],
+        "ast_arguments": [
+          [
+            "\\overline",
+            "\\emptyset"
+          ]
+        ],
+        "regex_candidates": [
+          [
+            "arithmetics",
+            "comparith",
+            "compconjugate"
+          ]
+        ],
+        "ast_candidates": [
+          [
+            "arithmetics",
+            "arithmetics",
+            "atimes"
+          ],
+          [
+            "arithmetics",
+            "comparith",
+            "comptimes"
+          ],
+          [
+            "arithmetics",
+            "intarith",
+            "inttimes"
+          ],
+          [
+            "arithmetics",
+            "natarith",
+            "nattimes"
+          ],
+          [
+            "arithmetics",
+            "ratarith",
+            "rattimes"
+          ],
+          [
+            "arithmetics",
+            "realarith",
+            "realtimes"
+          ]
+        ]
+      },
+      {
+        "start": 17515,
+        "end": 17516,
+        "source": "1",
+        "regex_arguments": [
+          [],
+          [
+            "1"
+          ]
+        ],
+        "ast_arguments": [
+          []
+        ],
+        "regex_candidates": [
+          [
+            "mv",
+            "sequence",
+            "seq"
+          ],
+          [
+            "mv",
+            "truthvalues",
+            "trueval"
+          ]
+        ],
+        "ast_candidates": [
+          [
+            "mv",
+            "truthvalues",
+            "trueval"
+          ]
+        ]
+      },
+      {
+        "start": 20774,
+        "end": 20775,
+        "source": "0",
+        "regex_arguments": [
+          [],
+          [
+            "0"
+          ]
+        ],
+        "ast_arguments": [
+          []
+        ],
+        "regex_candidates": [
+          [
+            "arithmetics",
+            "naturalnumbers",
+            "natzero"
+          ],
+          [
+            "mv",
+            "sequence",
+            "seq"
+          ],
+          [
+            "mv",
+            "truthvalues",
+            "falseval"
+          ]
+        ],
+        "ast_candidates": [
+          [
+            "arithmetics",
+            "naturalnumbers",
+            "natzero"
+          ],
+          [
+            "mv",
+            "truthvalues",
+            "falseval"
+          ]
+        ]
+      },
+      {
+        "start": 20830,
+        "end": 20831,
+        "source": "1",
+        "regex_arguments": [
+          [],
+          [
+            "1"
+          ]
+        ],
+        "ast_arguments": [
+          []
+        ],
+        "regex_candidates": [
+          [
+            "mv",
+            "sequence",
+            "seq"
+          ],
+          [
+            "mv",
+            "truthvalues",
+            "trueval"
+          ]
+        ],
+        "ast_candidates": [
+          [
+            "mv",
+            "truthvalues",
+            "trueval"
+          ]
+        ]
+      }
+    ],
+    "candidate_difference_examples": [
+      {
+        "start": 6943,
+        "end": 6944,
+        "source": "1",
+        "regex_arguments": [
+          [],
+          [
+            "1"
+          ]
+        ],
+        "ast_arguments": [
+          []
+        ],
+        "regex_candidates": [
+          [
+            "mv",
+            "sequence",
+            "seq"
+          ],
+          [
+            "mv",
+            "truthvalues",
+            "trueval"
+          ]
+        ],
+        "ast_candidates": [
+          [
+            "mv",
+            "truthvalues",
+            "trueval"
+          ]
+        ]
+      },
+      {
+        "start": 9786,
+        "end": 9787,
+        "source": "1",
+        "regex_arguments": [
+          [],
+          [
+            "1"
+          ]
+        ],
+        "ast_arguments": [
+          []
+        ],
+        "regex_candidates": [
+          [
+            "mv",
+            "sequence",
+            "seq"
+          ],
+          [
+            "mv",
+            "truthvalues",
+            "trueval"
+          ]
+        ],
+        "ast_candidates": [
+          [
+            "mv",
+            "truthvalues",
+            "trueval"
+          ]
+        ]
+      },
+      {
+        "start": 12233,
+        "end": 12244,
+        "source": "\\overline A",
+        "regex_arguments": [
+          [
+            "A"
+          ]
+        ],
+        "ast_arguments": [
+          [
+            "\\overline",
+            "A"
+          ]
+        ],
+        "regex_candidates": [
+          [
+            "arithmetics",
+            "comparith",
+            "compconjugate"
+          ]
+        ],
+        "ast_candidates": [
+          [
+            "arithmetics",
+            "arithmetics",
+            "atimes"
+          ],
+          [
+            "arithmetics",
+            "comparith",
+            "comptimes"
+          ],
+          [
+            "arithmetics",
+            "intarith",
+            "inttimes"
+          ],
+          [
+            "arithmetics",
+            "natarith",
+            "nattimes"
+          ],
+          [
+            "arithmetics",
+            "ratarith",
+            "rattimes"
+          ],
+          [
+            "arithmetics",
+            "realarith",
+            "realtimes"
+          ]
+        ]
+      },
+      {
+        "start": 12547,
+        "end": 12558,
+        "source": "\\overline A",
+        "regex_arguments": [
+          [
+            "A"
+          ]
+        ],
+        "ast_arguments": [
+          [
+            "\\overline",
+            "A"
+          ]
+        ],
+        "regex_candidates": [
+          [
+            "arithmetics",
+            "comparith",
+            "compconjugate"
+          ]
+        ],
+        "ast_candidates": [
+          [
+            "arithmetics",
+            "arithmetics",
+            "atimes"
+          ],
+          [
+            "arithmetics",
+            "comparith",
+            "comptimes"
+          ],
+          [
+            "arithmetics",
+            "intarith",
+            "inttimes"
+          ],
+          [
+            "arithmetics",
+            "natarith",
+            "nattimes"
+          ],
+          [
+            "arithmetics",
+            "ratarith",
+            "rattimes"
+          ],
+          [
+            "arithmetics",
+            "realarith",
+            "realtimes"
+          ]
+        ]
+      },
+      {
+        "start": 13105,
+        "end": 13116,
+        "source": "\\overline A",
+        "regex_arguments": [
+          [
+            "A"
+          ]
+        ],
+        "ast_arguments": [
+          [
+            "\\overline",
+            "A"
+          ]
+        ],
+        "regex_candidates": [
+          [
+            "arithmetics",
+            "comparith",
+            "compconjugate"
+          ]
+        ],
+        "ast_candidates": [
+          [
+            "arithmetics",
+            "arithmetics",
+            "atimes"
+          ],
+          [
+            "arithmetics",
+            "comparith",
+            "comptimes"
+          ],
+          [
+            "arithmetics",
+            "intarith",
+            "inttimes"
+          ],
+          [
+            "arithmetics",
+            "natarith",
+            "nattimes"
+          ],
+          [
+            "arithmetics",
+            "ratarith",
+            "rattimes"
+          ],
+          [
+            "arithmetics",
+            "realarith",
+            "realtimes"
+          ]
+        ]
+      },
+      {
+        "start": 13139,
+        "end": 13150,
+        "source": "\\overline A",
+        "regex_arguments": [
+          [
+            "A"
+          ]
+        ],
+        "ast_arguments": [
+          [
+            "\\overline",
+            "A"
+          ]
+        ],
+        "regex_candidates": [
+          [
+            "arithmetics",
+            "comparith",
+            "compconjugate"
+          ]
+        ],
+        "ast_candidates": [
+          [
+            "arithmetics",
+            "arithmetics",
+            "atimes"
+          ],
+          [
+            "arithmetics",
+            "comparith",
+            "comptimes"
+          ],
+          [
+            "arithmetics",
+            "intarith",
+            "inttimes"
+          ],
+          [
+            "arithmetics",
+            "natarith",
+            "nattimes"
+          ],
+          [
+            "arithmetics",
+            "ratarith",
+            "rattimes"
+          ],
+          [
+            "arithmetics",
+            "realarith",
+            "realtimes"
+          ]
+        ]
+      },
+      {
+        "start": 13188,
+        "end": 13207,
+        "source": "\\overline \\emptyset",
+        "regex_arguments": [
+          [
+            "\\emptyset"
+          ]
+        ],
+        "ast_arguments": [
+          [
+            "\\overline",
+            "\\emptyset"
+          ]
+        ],
+        "regex_candidates": [
+          [
+            "arithmetics",
+            "comparith",
+            "compconjugate"
+          ]
+        ],
+        "ast_candidates": [
+          [
+            "arithmetics",
+            "arithmetics",
+            "atimes"
+          ],
+          [
+            "arithmetics",
+            "comparith",
+            "comptimes"
+          ],
+          [
+            "arithmetics",
+            "intarith",
+            "inttimes"
+          ],
+          [
+            "arithmetics",
+            "natarith",
+            "nattimes"
+          ],
+          [
+            "arithmetics",
+            "ratarith",
+            "rattimes"
+          ],
+          [
+            "arithmetics",
+            "realarith",
+            "realtimes"
+          ]
+        ]
+      },
+      {
+        "start": 17515,
+        "end": 17516,
+        "source": "1",
+        "regex_arguments": [
+          [],
+          [
+            "1"
+          ]
+        ],
+        "ast_arguments": [
+          []
+        ],
+        "regex_candidates": [
+          [
+            "mv",
+            "sequence",
+            "seq"
+          ],
+          [
+            "mv",
+            "truthvalues",
+            "trueval"
+          ]
+        ],
+        "ast_candidates": [
+          [
+            "mv",
+            "truthvalues",
+            "trueval"
+          ]
+        ]
+      },
+      {
+        "start": 20774,
+        "end": 20775,
+        "source": "0",
+        "regex_arguments": [
+          [],
+          [
+            "0"
+          ]
+        ],
+        "ast_arguments": [
+          []
+        ],
+        "regex_candidates": [
+          [
+            "arithmetics",
+            "naturalnumbers",
+            "natzero"
+          ],
+          [
+            "mv",
+            "sequence",
+            "seq"
+          ],
+          [
+            "mv",
+            "truthvalues",
+            "falseval"
+          ]
+        ],
+        "ast_candidates": [
+          [
+            "arithmetics",
+            "naturalnumbers",
+            "natzero"
+          ],
+          [
+            "mv",
+            "truthvalues",
+            "falseval"
+          ]
+        ]
+      },
+      {
+        "start": 20830,
+        "end": 20831,
+        "source": "1",
+        "regex_arguments": [
+          [],
+          [
+            "1"
+          ]
+        ],
+        "ast_arguments": [
+          []
+        ],
+        "regex_candidates": [
+          [
+            "mv",
+            "sequence",
+            "seq"
+          ],
+          [
+            "mv",
+            "truthvalues",
+            "trueval"
+          ]
+        ],
+        "ast_candidates": [
+          [
+            "mv",
+            "truthvalues",
+            "trueval"
+          ]
+        ]
+      }
+    ],
+    "regex_only_examples": [
+      {
+        "start": 1922,
+        "end": 1928,
+        "source": "\\Omega"
+      },
+      {
+        "start": 2060,
+        "end": 2061,
+        "source": "k"
+      },
+      {
+        "start": 2116,
+        "end": 2117,
+        "source": "k"
+      },
+      {
+        "start": 2176,
+        "end": 2182,
+        "source": "\\omega"
+      },
+      {
+        "start": 2183,
+        "end": 2184,
+        "source": "i"
+      },
+      {
+        "start": 2185,
+        "end": 2188,
+        "source": "\\in"
+      },
+      {
+        "start": 2188,
+        "end": 2194,
+        "source": "\\Omega"
+      },
+      {
+        "start": 2266,
+        "end": 2267,
+        "source": "F"
+      },
+      {
+        "start": 2310,
+        "end": 2316,
+        "source": "\\Omega"
+      },
+      {
+        "start": 2352,
+        "end": 2358,
+        "source": "\\sigma"
+      }
+    ],
+    "ast_only_examples": [
+      {
+        "start": 2176,
+        "end": 2194,
+        "source": "\\omega_i \\in\\Omega"
+      },
+      {
+        "start": 2441,
+        "end": 2463,
+        "source": "F=\\mathfrak{P}(\\Omega)"
+      },
+      {
+        "start": 2588,
+        "end": 2600,
+        "source": "P: F\\to[0,1]"
+      },
+      {
+        "start": 2775,
+        "end": 2787,
+        "source": "(\\Omega,F,P)"
+      },
+      {
+        "start": 2802,
+        "end": 2814,
+        "source": "(\\Omega,F,P)"
+      },
+      {
+        "start": 2908,
+        "end": 2930,
+        "source": "F=\\mathfrak{P}(\\Omega)"
+      },
+      {
+        "start": 3194,
+        "end": 3238,
+        "source": "\\Omega=\\{(1,1), (1,2), (1,3), \\dots,\n(6,6)\\}"
+      },
+      {
+        "start": 3440,
+        "end": 3462,
+        "source": "F=\\mathfrak{P}(\\Omega)"
+      },
+      {
+        "start": 3673,
+        "end": 3685,
+        "source": "P: F\\to[0,1]"
+      },
+      {
+        "start": 3698,
+        "end": 3720,
+        "source": "P(\\omega)=\\frac{1}{36}"
+      }
+    ]
+  },
+  "specificity_verification": {
+    "scores_descending": true,
+    "recompilation_order_identical": true,
+    "first_pattern_is_most_specific_per_hypothesis": true,
+    "scope": "pattern execution order within each math region; no interactive presentation or semantic candidate ranking integrated"
+  },
+  "removed_annotation_capable_examples": [
+    {
+      "file": null,
+      "region": 43,
+      "math_region_start": 6959,
+      "original_expression": "\\Omega=\\{",
+      "start": 6959,
+      "end": 6968,
+      "line": 159,
+      "column": 6,
+      "matched_source": "\\Omega=\\{",
+      "arguments": [
+        "\\Omega",
+        "\\{"
+      ],
+      "argument_spans": [
+        [
+          6959,
+          6965
+        ],
+        [
+          6966,
+          6968
+        ]
+      ],
+      "argument_slots": [
+        1,
+        1
+      ],
+      "semantic_candidates": [
+        {
+          "repository": "mv",
+          "module": "equal",
+          "macro": "eq"
+        }
+      ],
+      "annotation_ready": true,
+      "ambiguous": false,
+      "reasons": [
+        "flat_lexical_scope_only",
+        "nesting_unsupported",
+        "no_precedence_validation"
+      ],
+      "patterns": [
+        {
+          "pattern_id": "88edb6f71a7c8e64825c833bd069289dca82882d626ae2970d1ee16bab6fcbc8",
+          "template": "\\argsep{#1}{\\mathrel{\\maincomp=}}",
+          "regex": "(?P<sequence>(?:\\{(?:\\\\[A-Za-z]+(?![A-Za-z])|\\\\[^A-Za-z\\s]|[^\\\\{}()\\[\\]]){1,128}\\}|(?:\\\\[A-Za-z]+(?![A-Za-z])|\\\\[^A-Za-z\\s]|[^\\W_])(?!\\s*[\\{(\\[]))(?:(?:\\s|\\\\[,;! ])*=(?:\\s|\\\\[,;! ])*(?:\\{(?:\\\\[A-Za-z]+(?![A-Za-z])|\\\\[^A-Za-z\\s]|[^\\\\{}()\\[\\]]){1,128}\\}|(?:\\\\[A-Za-z]+(?![A-Za-z])|\\\\[^A-Za-z\\s]|[^\\W_])(?!\\s*[\\{(\\[]))){1,31})",
+          "status": "annotation-capable",
+          "reasons": [
+            "flat_lexical_scope_only",
+            "nesting_unsupported",
+            "no_precedence_validation"
+          ],
+          "specificity": {
+            "unconstrained_slots": 0,
+            "literal_tokens": 1,
+            "explicit_boundaries": 0,
+            "repeated_constraints": 0,
+            "variable_choices": 1
+          },
+          "score": [
+            0,
+            1,
+            0,
+            0,
+            -1
+          ],
+          "provenance": {
+            "repository": "mv",
+            "module": "equal",
+            "macro": "eq",
+            "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\mv\\source\\mod\\equal.en.tex",
+            "line": 7
+          }
+        }
+      ]
+    },
+    {
+      "file": null,
+      "region": 174,
+      "math_region_start": 23020,
+      "original_expression": "\n\\Omega_A=\\{(i,j): i,j\\in\\{1,\\dots,6\\}, i\\leq j\\}\\\\\n=\\{(1,1),(1,2),\\dots,(1,6),(2,2),\\dots,(5,6),(6,6)\\}.\n",
+      "start": 23056,
+      "end": 23061,
+      "line": 469,
+      "column": 36,
+      "matched_source": "\\}, i",
+      "arguments": [
+        "\\}",
+        "i"
+      ],
+      "argument_spans": [
+        [
+          23056,
+          23058
+        ],
+        [
+          23060,
+          23061
+        ]
+      ],
+      "argument_slots": [
+        1,
+        2
+      ],
+      "semantic_candidates": [
+        {
+          "repository": "arithmetics",
+          "module": "realpns",
+          "macro": "decrealnum"
+        },
+        {
+          "repository": "mv",
+          "module": "sequence",
+          "macro": "seqExtend"
+        }
+      ],
+      "annotation_ready": true,
+      "ambiguous": true,
+      "reasons": [
+        "flat_lexical_scope_only",
+        "nesting_unsupported",
+        "no_precedence_validation",
+        "multiple_semantic_identities"
+      ],
+      "patterns": [
+        {
+          "pattern_id": "4b0abb54ba7bd4c87b982394b0dd5fe1391620aa21f3cfc1d2e33e079ba0d76a",
+          "template": "#1\\comp,#2",
+          "regex": "(?P<slot1>(?:\\\\[A-Za-z]+(?![A-Za-z])|\\\\[^A-Za-z\\s]|[^\\W_])(?!\\s*[\\{(\\[]))(?:\\s|\\\\[,;! ])*,(?:\\s|\\\\[,;! ])*(?P<slot2>(?:\\\\[A-Za-z]+(?![A-Za-z])|\\\\[^A-Za-z\\s]|[^\\W_])(?!\\s*[\\{(\\[]))",
+          "status": "annotation-capable",
+          "reasons": [
+            "flat_lexical_scope_only",
+            "nesting_unsupported",
+            "no_precedence_validation"
+          ],
+          "specificity": {
+            "unconstrained_slots": 0,
+            "literal_tokens": 1,
+            "explicit_boundaries": 0,
+            "repeated_constraints": 0,
+            "variable_choices": 0
+          },
+          "score": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "provenance": {
+            "repository": "arithmetics",
+            "module": "realpns",
+            "macro": "decrealnum",
+            "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\realpns.en.tex",
+            "line": 10
+          }
+        },
+        {
+          "pattern_id": "36114418472c4e77bed4e2f14c5997c0163dc4aa0c6116656957cfefd2a2d76f",
+          "template": "#1\\comp,#2",
+          "regex": "(?P<slot1>(?:\\\\[A-Za-z]+(?![A-Za-z])|\\\\[^A-Za-z\\s]|[^\\W_])(?!\\s*[\\{(\\[]))(?:\\s|\\\\[,;! ])*,(?:\\s|\\\\[,;! ])*(?P<slot2>(?:\\\\[A-Za-z]+(?![A-Za-z])|\\\\[^A-Za-z\\s]|[^\\W_])(?!\\s*[\\{(\\[]))",
+          "status": "annotation-capable",
+          "reasons": [
+            "flat_lexical_scope_only",
+            "nesting_unsupported",
+            "no_precedence_validation"
+          ],
+          "specificity": {
+            "unconstrained_slots": 0,
+            "literal_tokens": 1,
+            "explicit_boundaries": 0,
+            "repeated_constraints": 0,
+            "variable_choices": 0
+          },
+          "score": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "provenance": {
+            "repository": "mv",
+            "module": "sequence",
+            "macro": "seqExtend",
+            "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\mv\\source\\mod\\sequence.en.tex",
+            "line": 16
+          }
+        }
+      ]
+    },
+    {
+      "file": null,
+      "region": 214,
+      "math_region_start": 26663,
+      "original_expression": "\\Omega=\\{(i,j): i,j\\in\\{1,\\dots,6\\}, i\\leq\nj\\}",
+      "start": 26696,
+      "end": 26701,
+      "line": 541,
+      "column": 67,
+      "matched_source": "\\}, i",
+      "arguments": [
+        "\\}",
+        "i"
+      ],
+      "argument_spans": [
+        [
+          26696,
+          26698
+        ],
+        [
+          26700,
+          26701
+        ]
+      ],
+      "argument_slots": [
+        1,
+        2
+      ],
+      "semantic_candidates": [
+        {
+          "repository": "arithmetics",
+          "module": "realpns",
+          "macro": "decrealnum"
+        },
+        {
+          "repository": "mv",
+          "module": "sequence",
+          "macro": "seqExtend"
+        }
+      ],
+      "annotation_ready": true,
+      "ambiguous": true,
+      "reasons": [
+        "flat_lexical_scope_only",
+        "nesting_unsupported",
+        "no_precedence_validation",
+        "multiple_semantic_identities"
+      ],
+      "patterns": [
+        {
+          "pattern_id": "4b0abb54ba7bd4c87b982394b0dd5fe1391620aa21f3cfc1d2e33e079ba0d76a",
+          "template": "#1\\comp,#2",
+          "regex": "(?P<slot1>(?:\\\\[A-Za-z]+(?![A-Za-z])|\\\\[^A-Za-z\\s]|[^\\W_])(?!\\s*[\\{(\\[]))(?:\\s|\\\\[,;! ])*,(?:\\s|\\\\[,;! ])*(?P<slot2>(?:\\\\[A-Za-z]+(?![A-Za-z])|\\\\[^A-Za-z\\s]|[^\\W_])(?!\\s*[\\{(\\[]))",
+          "status": "annotation-capable",
+          "reasons": [
+            "flat_lexical_scope_only",
+            "nesting_unsupported",
+            "no_precedence_validation"
+          ],
+          "specificity": {
+            "unconstrained_slots": 0,
+            "literal_tokens": 1,
+            "explicit_boundaries": 0,
+            "repeated_constraints": 0,
+            "variable_choices": 0
+          },
+          "score": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "provenance": {
+            "repository": "arithmetics",
+            "module": "realpns",
+            "macro": "decrealnum",
+            "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\realpns.en.tex",
+            "line": 10
+          }
+        },
+        {
+          "pattern_id": "36114418472c4e77bed4e2f14c5997c0163dc4aa0c6116656957cfefd2a2d76f",
+          "template": "#1\\comp,#2",
+          "regex": "(?P<slot1>(?:\\\\[A-Za-z]+(?![A-Za-z])|\\\\[^A-Za-z\\s]|[^\\W_])(?!\\s*[\\{(\\[]))(?:\\s|\\\\[,;! ])*,(?:\\s|\\\\[,;! ])*(?P<slot2>(?:\\\\[A-Za-z]+(?![A-Za-z])|\\\\[^A-Za-z\\s]|[^\\W_])(?!\\s*[\\{(\\[]))",
+          "status": "annotation-capable",
+          "reasons": [
+            "flat_lexical_scope_only",
+            "nesting_unsupported",
+            "no_precedence_validation"
+          ],
+          "specificity": {
+            "unconstrained_slots": 0,
+            "literal_tokens": 1,
+            "explicit_boundaries": 0,
+            "repeated_constraints": 0,
+            "variable_choices": 0
+          },
+          "score": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "provenance": {
+            "repository": "mv",
+            "module": "sequence",
+            "macro": "seqExtend",
+            "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\mv\\source\\mod\\sequence.en.tex",
+            "line": 16
+          }
+        }
+      ]
+    },
+    {
+      "file": null,
+      "region": 285,
+      "math_region_start": 38918,
+      "original_expression": "\\Omega=\\{(r,g,b): r\\in\\{1,2,3,4\\}, g\\in\\{1,2,3,4,5,6\\},\nb\\in\\{1,2,3,4,5,6,7,8\\}\\}",
+      "start": 38949,
+      "end": 38954,
+      "line": 770,
+      "column": 50,
+      "matched_source": "\\}, g",
+      "arguments": [
+        "\\}",
+        "g"
+      ],
+      "argument_spans": [
+        [
+          38949,
+          38951
+        ],
+        [
+          38953,
+          38954
+        ]
+      ],
+      "argument_slots": [
+        1,
+        2
+      ],
+      "semantic_candidates": [
+        {
+          "repository": "arithmetics",
+          "module": "realpns",
+          "macro": "decrealnum"
+        },
+        {
+          "repository": "mv",
+          "module": "sequence",
+          "macro": "seqExtend"
+        }
+      ],
+      "annotation_ready": true,
+      "ambiguous": true,
+      "reasons": [
+        "flat_lexical_scope_only",
+        "nesting_unsupported",
+        "no_precedence_validation",
+        "multiple_semantic_identities"
+      ],
+      "patterns": [
+        {
+          "pattern_id": "4b0abb54ba7bd4c87b982394b0dd5fe1391620aa21f3cfc1d2e33e079ba0d76a",
+          "template": "#1\\comp,#2",
+          "regex": "(?P<slot1>(?:\\\\[A-Za-z]+(?![A-Za-z])|\\\\[^A-Za-z\\s]|[^\\W_])(?!\\s*[\\{(\\[]))(?:\\s|\\\\[,;! ])*,(?:\\s|\\\\[,;! ])*(?P<slot2>(?:\\\\[A-Za-z]+(?![A-Za-z])|\\\\[^A-Za-z\\s]|[^\\W_])(?!\\s*[\\{(\\[]))",
+          "status": "annotation-capable",
+          "reasons": [
+            "flat_lexical_scope_only",
+            "nesting_unsupported",
+            "no_precedence_validation"
+          ],
+          "specificity": {
+            "unconstrained_slots": 0,
+            "literal_tokens": 1,
+            "explicit_boundaries": 0,
+            "repeated_constraints": 0,
+            "variable_choices": 0
+          },
+          "score": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "provenance": {
+            "repository": "arithmetics",
+            "module": "realpns",
+            "macro": "decrealnum",
+            "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\realpns.en.tex",
+            "line": 10
+          }
+        },
+        {
+          "pattern_id": "36114418472c4e77bed4e2f14c5997c0163dc4aa0c6116656957cfefd2a2d76f",
+          "template": "#1\\comp,#2",
+          "regex": "(?P<slot1>(?:\\\\[A-Za-z]+(?![A-Za-z])|\\\\[^A-Za-z\\s]|[^\\W_])(?!\\s*[\\{(\\[]))(?:\\s|\\\\[,;! ])*,(?:\\s|\\\\[,;! ])*(?P<slot2>(?:\\\\[A-Za-z]+(?![A-Za-z])|\\\\[^A-Za-z\\s]|[^\\W_])(?!\\s*[\\{(\\[]))",
+          "status": "annotation-capable",
+          "reasons": [
+            "flat_lexical_scope_only",
+            "nesting_unsupported",
+            "no_precedence_validation"
+          ],
+          "specificity": {
+            "unconstrained_slots": 0,
+            "literal_tokens": 1,
+            "explicit_boundaries": 0,
+            "repeated_constraints": 0,
+            "variable_choices": 0
+          },
+          "score": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "provenance": {
+            "repository": "mv",
+            "module": "sequence",
+            "macro": "seqExtend",
+            "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\mv\\source\\mod\\sequence.en.tex",
+            "line": 16
+          }
+        }
+      ]
+    },
+    {
+      "file": null,
+      "region": 285,
+      "math_region_start": 38918,
+      "original_expression": "\\Omega=\\{(r,g,b): r\\in\\{1,2,3,4\\}, g\\in\\{1,2,3,4,5,6\\},\nb\\in\\{1,2,3,4,5,6,7,8\\}\\}",
+      "start": 38970,
+      "end": 38975,
+      "line": 770,
+      "column": 71,
+      "matched_source": "\\},\nb",
+      "arguments": [
+        "\\}",
+        "b"
+      ],
+      "argument_spans": [
+        [
+          38970,
+          38972
+        ],
+        [
+          38974,
+          38975
+        ]
+      ],
+      "argument_slots": [
+        1,
+        2
+      ],
+      "semantic_candidates": [
+        {
+          "repository": "arithmetics",
+          "module": "realpns",
+          "macro": "decrealnum"
+        },
+        {
+          "repository": "mv",
+          "module": "sequence",
+          "macro": "seqExtend"
+        }
+      ],
+      "annotation_ready": true,
+      "ambiguous": true,
+      "reasons": [
+        "flat_lexical_scope_only",
+        "nesting_unsupported",
+        "no_precedence_validation",
+        "multiple_semantic_identities"
+      ],
+      "patterns": [
+        {
+          "pattern_id": "4b0abb54ba7bd4c87b982394b0dd5fe1391620aa21f3cfc1d2e33e079ba0d76a",
+          "template": "#1\\comp,#2",
+          "regex": "(?P<slot1>(?:\\\\[A-Za-z]+(?![A-Za-z])|\\\\[^A-Za-z\\s]|[^\\W_])(?!\\s*[\\{(\\[]))(?:\\s|\\\\[,;! ])*,(?:\\s|\\\\[,;! ])*(?P<slot2>(?:\\\\[A-Za-z]+(?![A-Za-z])|\\\\[^A-Za-z\\s]|[^\\W_])(?!\\s*[\\{(\\[]))",
+          "status": "annotation-capable",
+          "reasons": [
+            "flat_lexical_scope_only",
+            "nesting_unsupported",
+            "no_precedence_validation"
+          ],
+          "specificity": {
+            "unconstrained_slots": 0,
+            "literal_tokens": 1,
+            "explicit_boundaries": 0,
+            "repeated_constraints": 0,
+            "variable_choices": 0
+          },
+          "score": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "provenance": {
+            "repository": "arithmetics",
+            "module": "realpns",
+            "macro": "decrealnum",
+            "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\realpns.en.tex",
+            "line": 10
+          }
+        },
+        {
+          "pattern_id": "36114418472c4e77bed4e2f14c5997c0163dc4aa0c6116656957cfefd2a2d76f",
+          "template": "#1\\comp,#2",
+          "regex": "(?P<slot1>(?:\\\\[A-Za-z]+(?![A-Za-z])|\\\\[^A-Za-z\\s]|[^\\W_])(?!\\s*[\\{(\\[]))(?:\\s|\\\\[,;! ])*,(?:\\s|\\\\[,;! ])*(?P<slot2>(?:\\\\[A-Za-z]+(?![A-Za-z])|\\\\[^A-Za-z\\s]|[^\\W_])(?!\\s*[\\{(\\[]))",
+          "status": "annotation-capable",
+          "reasons": [
+            "flat_lexical_scope_only",
+            "nesting_unsupported",
+            "no_precedence_validation"
+          ],
+          "specificity": {
+            "unconstrained_slots": 0,
+            "literal_tokens": 1,
+            "explicit_boundaries": 0,
+            "repeated_constraints": 0,
+            "variable_choices": 0
+          },
+          "score": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "provenance": {
+            "repository": "mv",
+            "module": "sequence",
+            "macro": "seqExtend",
+            "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\mv\\source\\mod\\sequence.en.tex",
+            "line": 16
+          }
+        }
+      ]
+    }
+  ],
+  "compilation_seconds": 0.2102912999689579,
+  "reproduction_script": "\"\"\"Reproduce the lexical audit and independent AST comparison; no source/decision writes.\"\"\"\nimport sys, json, re, hashlib, tempfile\nfrom pathlib import Path\nfrom collections import Counter, defaultdict\nfrom time import perf_counter\nsys.path.insert(0, str(Path.cwd() / 'src'))\nfrom notation_catalog import build_catalog, compile_regex_catalog, annotation_candidates, build_expression_config, REGEX_LEXEME, REGEX_ARGUMENT_BOUNDARY\nfrom smglom_notation_extractor import scan_available_smglom\nfrom expression_document import find_regex_occurrences, extract_math_regions, parse_math_regions, mask_latex_comments\nfrom expression_parser import NotationRegistry\nfrom evaluate_workflow import _candidate_matches\n\npaper = Path('papers/1910.06709/zufallsvariablen.de.tex')\nquality_path = Path('evaluation/regex_baseline_quality.json')\nsource = paper.read_bytes().decode('utf-8')\nregions = extract_math_regions(source)\nrecords = scan_available_smglom(quiet=True)\nentries = build_catalog(records)\nstarted = perf_counter()\npatterns = compile_regex_catalog(entries)\ncompile_seconds = perf_counter() - started\nstarted = perf_counter()\noccurrences = find_regex_occurrences(source, patterns, paper)\nregex_seconds = perf_counter() - started\n\ndef identity(candidate):\n    return tuple(candidate.get(k) for k in ('repository', 'module', 'macro'))\n\ndef audit(items, compiled):\n    by_id = {p['pattern_id']: p for p in compiled}\n    frequency = Counter()\n    pattern_provenance = {}\n    scopes = defaultdict(list)\n    lexical_bounds = {}\n    for number, region in enumerate(regions, 1):\n        tokens = list(REGEX_LEXEME.finditer(region['text']))\n        lexical_bounds[number] = ({region['start'] + t.start() for t in tokens},\n                                  {region['start'] + t.end() for t in tokens})\n    source_errors = argument_errors = token_errors = cross_region = zero = boundary_operands = comment_empty = 0\n    split_arguments = []\n    fingerprints = []\n    for item in items:\n        a, b = item['start'], item['end']\n        scopes[(a, b)].append(item)\n        fingerprints.append((a, b, tuple(map(tuple, item['argument_spans'])), tuple(item['argument_slots']),\n                             tuple(sorted(identity(c) for c in item['semantic_candidates']))))\n        source_errors += source[a:b] != item['matched_source']\n        zero += a == b\n        region = regions[item['region'] - 1]\n        cross_region += not (region['start'] <= a < b <= region['start'] + len(region['text']))\n        starts, ends = lexical_bounds[item['region']]\n        token_errors += a not in starts or b not in ends\n        for arg, (left, right) in zip(item['arguments'], item['argument_spans']):\n            argument_errors += not (a <= left < right <= b and source[left:right] == arg)\n            masked = mask_latex_comments(arg)\n            comment_empty += not masked.strip()\n            boundary_operands += any(REGEX_ARGUMENT_BOUNDARY.fullmatch(t.group())\n                                     for t in REGEX_LEXEME.finditer(masked))\n            if left not in starts or right not in ends:\n                split_arguments.append({'start': left, 'end': right, 'argument': arg,\n                                        'matched_source': item['matched_source']})\n        for p in item['patterns']:\n            frequency[p['pattern_id']] += 1\n            pattern_provenance[p['pattern_id']] = p['provenance']\n    top = []\n    for pid, count in frequency.most_common(20):\n        p = by_id[pid]\n        top.append({'pattern_id': pid, 'occurrences': count, 'template': p['template'],\n                    'semantic_identity': pattern_provenance[pid], 'score': p['score'], 'status': p['status']})\n    generic = [i for i in items if any(p['specificity']['literal_tokens'] == 0 for p in i['patterns'])]\n    sem = {n for n, i in enumerate(items) if len({identity(c) for c in i['semantic_candidates']}) > 1}\n    shared_regex = {n for n, i in enumerate(items) if any(\n        len({identity(p['provenance']) for p in i['patterns'] if p['regex'] == expression}) > 1\n        for expression in {p['regex'] for p in i['patterns']})}\n    bindings = {n for n, i in enumerate(items) if 'competing_argument_bindings' in i['reasons']}\n    spans = sorted(scopes)\n    overlaps = sum(1 for n, (a, b) in enumerate(spans) for c, d in spans[n+1:]\n                   if a < d and c < b)\n    pattern_duplicates = sum(len(i['patterns']) - len({p['pattern_id'] for p in i['patterns']}) for i in items)\n    return {'occurrences': len(items), 'pattern_hits': sum(frequency.values()), 'top_20_patterns': top,\n            'generic_occurrences': len(generic), 'generic_recognition_only': sum(not i['annotation_ready'] for i in generic),\n            'generic_ambiguous_hypotheses': sum(i['ambiguous'] for i in generic),\n            'recognition_only_occurrences': sum(not i['annotation_ready'] for i in items),\n            'annotation_capable_occurrences': sum(i['annotation_ready'] for i in items),\n            'ambiguity': {'flagged_hypotheses': sum(i['ambiguous'] for i in items),\n                          'semantic_identities_only': len(sem - bindings), 'bindings_only': len(bindings - sem),\n                          'both': len(sem & bindings), 'multiple_semantic_identity_hypotheses': len(sem),\n                          'identical_generated_regex_multi_identity_hypotheses': len(shared_regex),\n                          'semantic_ambiguity_only_across_different_regexes': len(sem - shared_regex),\n                          'multiple_binding_hypotheses': len(bindings), 'overlapping_unique_span_pairs': overlaps,\n                          'duplicate_hypotheses': len(fingerprints) - len(set(fingerprints)),\n                          'duplicate_pattern_hits': pattern_duplicates},\n            'boundaries': {'zero_length_matches': zero, 'source_span_errors': source_errors,\n                           'argument_span_errors': argument_errors, 'whole_match_token_boundary_errors': token_errors,\n                           'cross_math_region_matches': cross_region, 'boundary_tokens_in_arguments': boundary_operands,\n                           'comment_only_arguments': comment_empty, 'argument_lexical_token_splits': len(split_arguments),\n                           'argument_split_examples': split_arguments[:10]},\n            'compilation_statuses': dict(Counter(p['status'] for p in compiled)),\n            'profile': next(p['profile'] for p in compiled)}\n\nbefore_file = Path(tempfile.gettempdir()) / 'regex-quality-before.json'\nif before_file.exists():\n    previous = json.loads(before_file.read_text(encoding='utf-8'))\n    before_audit = audit(previous['occurrences'], previous['patterns'])\nelse:\n    before_audit = json.loads(quality_path.read_text(encoding='utf-8'))['before']\nafter_audit = audit(occurrences, patterns)\n\ndef regex_rows(items, capable_only=False):\n    rows = []\n    for item in items:\n        for p in item['patterns']:\n            if capable_only and p['status'] != 'annotation-capable':\n                continue\n            c = p['provenance']\n            if c.get('macro'):\n                rows.append({'region': item['region'], 'start': item['start'], 'end': item['end'],\n                             'arguments': item['arguments'], 'identity': identity(c),\n                             'annotation_ready': p['status'] == 'annotation-capable'})\n    return rows\n\nraw_config = json.loads(Path('expression-config.example.json').read_text(encoding='utf-8-sig'))\nconfig = build_expression_config(raw_config, records)\nregistry = NotationRegistry.from_config(config)\nast_candidates = annotation_candidates(entries)\nstarted = perf_counter()\nparsed = parse_math_regions(source, registry, paper)\nassert [(r.start, r.end) for r in parsed] == [(r['start'], r['start'] + len(r['text'])) for r in regions]\nast_rows = []\nfor number, region in enumerate(parsed, 1):\n    if region.tree is None:\n        continue\n    for match in _candidate_matches(region, ast_candidates, registry):\n        ast_rows.append({'region': number, 'start': match['source_start'], 'end': match['source_end'],\n                         'arguments': match['arguments'], 'identity': identity(match), 'annotation_ready': True})\nast_seconds = perf_counter() - started\n\nall_regex_rows = regex_rows(occurrences)\ncapable_regex_rows = regex_rows(occurrences, capable_only=True)\ndef scope_map(rows):\n    result = defaultdict(lambda: {'arguments': set(), 'candidates': set()})\n    for row in rows:\n        result[(row['start'], row['end'])]['arguments'].add(tuple(row['arguments']))\n        result[(row['start'], row['end'])]['candidates'].add(row['identity'])\n    return result\n\ndef summary(rows):\n    scopes = scope_map(rows)\n    candidate_keys = {(r['start'], r['end'], r['identity']) for r in rows}\n    return {'mathematical_regions': len(regions), 'regions_with_candidate_matches': len({r['region'] for r in rows}),\n            'regions_with_annotation_capable_candidates': len({r['region'] for r in rows if r['annotation_ready']}),\n            'unique_matched_source_spans': len(scopes), 'candidate_span_associations': len(candidate_keys),\n            'candidate_binding_associations': len({(r['start'],r['end'],tuple(r['arguments']),r['identity']) for r in rows}),\n            'ambiguous_source_scopes': sum(len(v['candidates']) > 1 or len(v['arguments']) > 1 for v in scopes.values()),\n            'multiple_semantic_identity_scopes': sum(len(v['candidates']) > 1 for v in scopes.values()),\n            'multiple_argument_binding_scopes': sum(len(v['arguments']) > 1 for v in scopes.values())}\n\nrxmap, astmap = scope_map(all_regex_rows), scope_map(ast_rows)\ncapmap = scope_map(capable_regex_rows)\ncommon = set(rxmap) & set(astmap)\nargdiff = [span for span in sorted(common) if rxmap[span]['arguments'] != astmap[span]['arguments']]\nsemdiff = [span for span in sorted(common) if rxmap[span]['candidates'] != astmap[span]['candidates']]\ndef example(span):\n    a,b = span\n    return {'start': a, 'end': b, 'source': source[a:b],\n            'regex_arguments': sorted(rxmap[span]['arguments']), 'ast_arguments': sorted(astmap[span]['arguments']),\n            'regex_candidates': sorted(rxmap[span]['candidates']), 'ast_candidates': sorted(astmap[span]['candidates'])}\ncomparison = {'regex_all': {**summary(all_regex_rows), 'runtime_seconds': regex_seconds},\n              'regex_annotation_capable_only': summary(capable_regex_rows),\n              'ast': {**summary(ast_rows), 'runtime_seconds_including_parsing': ast_seconds,\n                      'parse_failures': sum(r.tree is None for r in parsed),\n                      'unsupported_examples': [{'region': n, 'source': source[r.start:r.end], 'error': r.error}\n                                               for n,r in enumerate(parsed,1) if r.tree is None]},\n              'common_unique_spans': len(common), 'regex_only_unique_spans': len(set(rxmap)-set(astmap)),\n              'ast_only_unique_spans': len(set(astmap)-set(rxmap)),\n              'annotation_capable_common_spans': len(set(capmap)&set(astmap)),\n              'annotation_capable_regex_only_spans': len(set(capmap)-set(astmap)),\n              'annotation_capable_ast_only_spans': len(set(astmap)-set(capmap)),\n              'common_spans_with_different_argument_sets': len(argdiff),\n              'capable_common_spans_with_different_argument_sets': sum(capmap[s]['arguments'] != astmap[s]['arguments'] for s in set(capmap)&set(astmap)),\n              'capable_common_spans_with_different_candidate_sets': sum(capmap[s]['candidates'] != astmap[s]['candidates'] for s in set(capmap)&set(astmap)),\n              'common_spans_with_different_candidate_sets': len(semdiff),\n              'argument_difference_examples': [example(s) for s in argdiff[:10]],\n              'candidate_difference_examples': [example(s) for s in semdiff[:10]],\n              'regex_only_examples': [{'start':a,'end':b,'source':source[a:b]} for a,b in sorted(set(rxmap)-set(astmap))[:10]],\n              'ast_only_examples': [{'start':a,'end':b,'source':source[a:b]} for a,b in sorted(set(astmap)-set(rxmap))[:10]]}\n\nremoved_details = []\nif before_file.exists():\n    def occurrence_key(o):\n        return (o['start'],o['end'],tuple(map(tuple,o['argument_spans'])),tuple(o['argument_slots']))\n    current_keys = {occurrence_key(o) for o in occurrences}\n    removed = [o for o in previous['occurrences'] if occurrence_key(o) not in current_keys]\n    removed_details = [o for o in removed if o['annotation_ready']]\nelse:\n    removed_details = json.loads(quality_path.read_text(encoding='utf-8')).get('removed_annotation_capable_examples', [])\n\nquality = {'purpose': 'Lexical quality verification and diagnostic comparison, not semantic accuracy',\n           'paper': str(paper), 'source_sha256': hashlib.sha256(paper.read_bytes()).hexdigest(),\n           'decisions_sha256': hashlib.sha256(Path('decisions/review_results.json').read_bytes()).hexdigest(),\n           'catalogue_entries': len(entries), 'ast_candidate_entries': len(ast_candidates),\n           'catalogue_snapshot_sha256': hashlib.sha256(json.dumps([\n               [e.get(k) for k in ('repository','module','macro','notation','args')] for e in entries],\n               ensure_ascii=False).encode('utf-8')).hexdigest(),\n           'methodology': ['Identical original source and 316 extracted regions; asserted equal method boundaries.',\n                           'Identical 287-entry real SMGloM catalogue; no synthetic semantic candidates.',\n                           'AST uses existing expression-config.example.json grammar; regex uses only declared flat profile.',\n                           'AST production eligibility filtering retained; no AST results used to filter regex.',\n                           'No live or frozen decision history, semantic ranking, application or ground-truth labels used.',\n                           'Candidate count is distinct (absolute span, repository, module, macro); bindings counted separately.',\n                           'Ambiguity categories overlap unless marked only; overlapping spans are not duplicate hypotheses.',\n                           'An unanchored #1 pattern remains diagnostic-only and cannot become annotation-ready.',\n                           'Regex timing includes extraction/matching; AST timing includes extraction/parsing/matching; catalogue loading excluded.',\n                           'Argument-set differences compare returned strings exactly, including whitespace/grouping differences.'],\n           'before': before_audit, 'after': after_audit, 'comparison': comparison,\n           'specificity_verification': {\n               'scores_descending': [p['score'] for p in patterns] == sorted([p['score'] for p in patterns], reverse=True),\n               'recompilation_order_identical': [p['pattern_id'] for p in patterns] == [p['pattern_id'] for p in compile_regex_catalog(entries)],\n               'first_pattern_is_most_specific_per_hypothesis': all(i['patterns'][0]['score'] == max(p['score'] for p in i['patterns']) for i in occurrences),\n               'scope': 'pattern execution order within each math region; no interactive presentation or semantic candidate ranking integrated'},\n           'removed_annotation_capable_examples': removed_details,\n           'compilation_seconds': compile_seconds,\n           'reproduction_script': Path(__file__).read_text(encoding='utf-8-sig')}\nquality_path.write_text(json.dumps(quality, ensure_ascii=False, indent=2) + '\\n',encoding='utf-8')\nprint(json.dumps({k:v for k,v in quality.items() if k in ('source_sha256','decisions_sha256','compilation_seconds')},indent=2))\nprint('BEFORE',json.dumps({k:v for k,v in before_audit.items() if k not in ('top_20_patterns',)},default=str))\nprint('AFTER',json.dumps({k:v for k,v in after_audit.items() if k not in ('top_20_patterns',)},default=str))\nprint('COMPARISON',json.dumps({k:v for k,v in comparison.items() if not k.endswith('examples') and k!='ast'},default=str))\nprint('AST',json.dumps({k:v for k,v in comparison['ast'].items() if k!='unsupported_examples'}))"
+}

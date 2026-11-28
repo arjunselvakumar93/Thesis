@@ -184,6 +184,14 @@ def build_unresolved_decision(match, symbol, papers_dir, configuration, action):
     }
     identity = "\0".join((relative, str(record["start"]), str(record["end"]), symbol, source))
     record["decision_id"] = hashlib.sha256(identity.encode("utf-8")).hexdigest()
+    if match.get("method") in {"regex", "hybrid"}:
+        record.update(method=match["method"], compiler_profile=match["compiler_profile"],
+                      regex_pattern_id=match["patterns"][0]["pattern_id"],
+                      argument_spans=match["argument_spans"], argument_slots=match["argument_slots"])
+        if match["method"] == "hybrid":
+            record["matching_profile"] = match["matching_profile"]
+        record["decision_id"] = hashlib.sha256((match["method"] + "\0" + record["regex_pattern_id"]
+                                               + "\0" + record["decision_id"]).encode()).hexdigest()
     return record
 
 def generate_classified_suggestion(match, candidate):
@@ -195,6 +203,8 @@ def generate_classified_suggestion(match, candidate):
 
     if candidate["classification"].get("grammar_adapter"):
         from notation_catalog import adapter_suggestion
+        if match.get("method") in {"regex", "hybrid"} and candidate.get("args") == "a":
+            arguments = match["argument_surfaces"]
         return adapter_suggestion(candidate["macro"], arguments,
                                   pattern_type == "sequence" or candidate.get("args") == "a")
 
@@ -260,74 +270,115 @@ def build_review_decision(match, selected, classification, papers_dir, decision=
     identity = "\0".join((record["file"], str(record["start"]),
                             str(record["end"]), macro, source_snapshot))
     record["decision_id"] = hashlib.sha256(identity.encode("utf-8")).hexdigest()
+    if match.get("method") in {"regex", "hybrid"}:
+        record.update(method=match["method"], compiler_profile=match["compiler_profile"],
+                      regex_pattern_id=selected["regex_pattern_id"], annotation_ready=True,
+                      argument_spans=match["argument_spans"], argument_slots=match["argument_slots"])
+        if match["method"] == "hybrid":
+            record["matching_profile"] = match["matching_profile"]
+        record["decision_id"] = hashlib.sha256((match["method"] + "\0" + selected["regex_pattern_id"]
+                                               + "\0" + record["decision_id"]).encode()).hexdigest()
     return record
 
 
 def run_generic_review(symbol, candidates, papers_dir=PAPERS_DIR, expression_config=None,
                        parsed_regions=None, preview=False, show_ast=False,
-                       scope_order="innermost", range_selection=None):
+                       scope_order="innermost", range_selection=None, method="ast", decision_file=None):
     """Review classified matches and persist the human's decisions."""
+    if method not in {"ast", "regex", "hybrid"}:
+        raise ValueError("Review method must be ast, regex or hybrid")
     if range_selection is None:
         # Preserve the programmatic API while enabling correction in the
         # actual interactive CLI. Preview selection remains explicitly opt-in.
         range_selection = (__name__ == "__main__"
                            and (not preview or "--select-range" in sys.argv[1:]))
-    # Parse complete regions before offering any semantic choice.
-    if expression_config is None:
-        expression_config = json.loads(
-            (PROJECT_DIR / "expression-config.example.json").read_text(encoding="utf-8-sig"))
-    from notation_catalog import build_expression_config
-    from expression_document import parse_papers
-    expression_config = build_expression_config(expression_config)
-    if parsed_regions is None:
-        parsed_regions = parse_papers(papers_dir, expression_config)
-    for region in parsed_regions:
-        if region.error:
-            print(format_region_failure(region))
-    from expression_annotation import document_context, rank_candidates
-    paths = [Path(papers_dir)] if Path(papers_dir).is_file() else sorted(Path(papers_dir).rglob("*.tex"))
-    source = "\n".join(path.read_text(encoding="utf-8", errors="replace") for path in paths)
-    records = scan_available_smglom(quiet=True)
-    from notation_catalog import build_catalog
-    context = document_context(source, build_catalog(records))
-    history = []
-    occurrence = {"visible_symbol": symbol}
-    if Path(papers_dir).is_file():
-        occurrence["file"] = Path(papers_dir).name
+    if method in {"regex", "hybrid"}:
+        from notation_catalog import build_catalog, compile_regex_catalog
+        from expression_document import find_regex_review_matches
+        from expression_annotation import document_context, rank_candidates
+        from review_scope import build_review_scopes
+        records = scan_available_smglom(quiet=True)
+        catalogue = build_catalog(records, expression_config)
+        patterns = compile_regex_catalog(catalogue)
+        selected_ids = {p["pattern_id"] for p in compile_regex_catalog(candidates)}
+        decision_file = Path(decision_file) if decision_file is not None else DECISION_FILE.with_name(
+            method + "_" + DECISION_FILE.name)
+        accepted = [item for item in load_existing_decisions(decision_file)
+                    if item.get("method") == method and item.get("decision") == "accepted"]
         from apply_annotations import materialize_valid_decisions, validate_decisions
-        accepted = [item for item in load_existing_decisions() if item.get("decision") == "accepted"]
         history = materialize_valid_decisions(validate_decisions(accepted, records, papers_dir))
-    candidates = rank_candidates(candidates, occurrence, context, history)
-    if not candidates:
-        print("No semantic candidates were found.")
-        return run_structural_review(
-            symbol, papers_dir, expression_config, parsed_regions, show_ast,
-            scope_order, preview=preview)
-    # Ranked candidates in one review group share the structural notation.
-    # Semantic selection happens only after the exact source scope is shown.
-    selected = candidates[0]
+        matches = find_regex_review_matches(papers_dir, patterns, selected_ids, method=method)
+        contexts = {}
+        for match in matches:
+            if match["file"] not in contexts:
+                contexts[match["file"]] = document_context(match["document_source"], catalogue)
+            match["regex_candidates"] = rank_candidates(
+                match["regex_candidates"], {"visible_symbol": match["source_expression"],
+                                            "file": match["file"].name},
+                contexts[match["file"]], history)
+        scopes = build_review_scopes(matches, (), include_structural=True)
+        range_selection = False
+        if not scopes:
+            print(f"No anchored {method} review scopes were found.")
+            return 0
+    else:
+        # Parse complete regions before offering any semantic choice.
+        if expression_config is None:
+            expression_config = json.loads(
+                (PROJECT_DIR / "expression-config.example.json").read_text(encoding="utf-8-sig"))
+        from notation_catalog import build_expression_config
+        from expression_document import parse_papers
+        expression_config = build_expression_config(expression_config)
+        if parsed_regions is None:
+            parsed_regions = parse_papers(papers_dir, expression_config)
+        for region in parsed_regions:
+            if region.error:
+                print(format_region_failure(region))
+        from expression_annotation import document_context, rank_candidates
+        paths = [Path(papers_dir)] if Path(papers_dir).is_file() else sorted(Path(papers_dir).rglob("*.tex"))
+        source = "\n".join(path.read_text(encoding="utf-8", errors="replace") for path in paths)
+        records = scan_available_smglom(quiet=True)
+        from notation_catalog import build_catalog
+        context = document_context(source, build_catalog(records))
+        history = []
+        occurrence = {"visible_symbol": symbol}
+        if Path(papers_dir).is_file():
+            occurrence["file"] = Path(papers_dir).name
+            from apply_annotations import materialize_valid_decisions, validate_decisions
+            accepted = [item for item in load_existing_decisions() if item.get("decision") == "accepted"]
+            history = materialize_valid_decisions(validate_decisions(accepted, records, papers_dir))
+        candidates = rank_candidates(candidates, occurrence, context, history)
+        if not candidates:
+            print("No semantic candidates were found.")
+            return run_structural_review(
+                symbol, papers_dir, expression_config, parsed_regions, show_ast,
+                scope_order, preview=preview)
+        # Ranked candidates in one review group share the structural notation.
+        # Semantic selection happens only after the exact source scope is shown.
+        selected = candidates[0]
 
-    classification = dict(selected["classification"], expression_config=expression_config)
-    from expression_document import find_ast_occurrences
-    matches = find_ast_occurrences(
-        parsed_regions, classification, expression_config, selected)
-    if not matches:
-        print("No matching occurrences were found in the papers.")
-        return run_structural_review(
-            symbol, papers_dir, expression_config, parsed_regions, show_ast,
-            scope_order, "Catalogue candidates do not match this parsed structure.", preview)
+        classification = dict(selected["classification"], expression_config=expression_config)
+        from expression_document import find_ast_occurrences
+        matches = find_ast_occurrences(
+            parsed_regions, classification, expression_config, selected)
+        if not matches:
+            print("No matching occurrences were found in the papers.")
+            return run_structural_review(
+                symbol, papers_dir, expression_config, parsed_regions, show_ast,
+                scope_order, "Catalogue candidates do not match this parsed structure.", preview)
 
-    for match in matches:
-        match.setdefault("classification", dict(classification))
-        match.setdefault("argument_roles", list(classification.get("argument_roles", ())))
-    from review_scope import build_review_scopes, render_review_scope
-    scopes = build_review_scopes(matches, candidates, scope_order)
-    if not scopes:
-        print("No review-ready occurrences were found in the papers.")
-        return run_structural_review(
-            symbol, papers_dir, expression_config, parsed_regions, show_ast,
-            scope_order, "No annotation-ready candidate matches this scope.", preview)
+        for match in matches:
+            match.setdefault("classification", dict(classification))
+            match.setdefault("argument_roles", list(classification.get("argument_roles", ())))
+        from review_scope import build_review_scopes
+        scopes = build_review_scopes(matches, candidates, scope_order)
+        if not scopes:
+            print("No review-ready occurrences were found in the papers.")
+            return run_structural_review(
+                symbol, papers_dir, expression_config, parsed_regions, show_ast,
+                scope_order, "No annotation-ready candidate matches this scope.", preview)
 
+    from review_scope import render_review_scope
     print(f"Found {len(scopes)} review scope(s) in the paper collection.")
     decisions = []
     for number, scope in enumerate(scopes, start=1):
@@ -345,6 +396,10 @@ def run_generic_review(symbol, candidates, papers_dir=PAPERS_DIR, expression_con
                 print(scope.highlighted)
                 print(render_review_scope(scope, show_ast=show_ast))
         match = scope.match
+        if method in {"regex", "hybrid"}:
+            classification = dict(match["classification"])
+            if expression_config is not None:
+                classification["expression_config"] = expression_config
         if not scope.semantic_candidates and preview:
             continue
         selected = scope.semantic_candidates[0] if preview else choose_candidate(
@@ -372,11 +427,14 @@ def run_generic_review(symbol, candidates, papers_dir=PAPERS_DIR, expression_con
     if preview:
         print("\nPreview mode: no decisions were written.")
         return len(scopes)
-    total = save_decisions(decisions)
+    total = save_decisions(decisions, decision_file) if decision_file is not None else save_decisions(decisions)
     print(f"Saved {len(decisions)} decision(s). Total stored: {total}")
-    print(f"Decision file: {DECISION_FILE}")
+    print(f"Decision file: {decision_file if decision_file is not None else DECISION_FILE}")
     if any(item["decision"] == "accepted" for item in decisions):
-        print("Run 'py src/apply_annotations.py' to create annotated copies.")
+        command = "py src/apply_annotations.py"
+        if method in {"regex", "hybrid"}:
+            command += f' --decisions "{decision_file}" --papers "{papers_dir}"'
+        print(f"Run '{command}' to create annotated copies.")
     return len(decisions)
 
 
@@ -511,32 +569,38 @@ def ask_for_decision():
         )
 
 
-def load_existing_decisions():
+def load_existing_decisions(decision_file=None):
     """Read the current decision list; refuse to overwrite malformed data."""
-    if not DECISION_FILE.exists():
+    path = Path(decision_file) if decision_file is not None else DECISION_FILE
+    if not path.exists():
         return []
-    data = json.loads(DECISION_FILE.read_text(encoding="utf-8"))
+    data = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(data, list):
         raise ValueError("The decision file must contain a list")
     return data
 
 
 def decision_key(decision):
+    if decision.get("method") in {"regex", "hybrid"}:
+        return (decision["method"], decision.get("matching_profile", decision.get("compiler_profile")), decision.get("regex_pattern_id"),
+                decision.get("file"), decision.get("start"), decision.get("end"),
+                tuple(map(tuple, decision.get("argument_spans", []))))
     if decision.get("start") is None:
         return (decision.get("decision_id"),)
     return (decision.get("file"), decision.get("start"), decision.get("end"),
             decision.get("visible_symbol"))
 
 
-def save_decisions(decisions):
+def save_decisions(decisions, decision_file=None):
     """Replace rereviewed occurrences, retaining all other decisions."""
-    DECISIONS_DIR.mkdir(parents=True, exist_ok=True)
-    merged = {decision_key(item): item for item in load_existing_decisions()}
+    path = Path(decision_file) if decision_file is not None else DECISION_FILE
+    path.parent.mkdir(parents=True, exist_ok=True)
+    merged = {decision_key(item): item for item in load_existing_decisions(decision_file)}
     merged.update({decision_key(item): item for item in decisions})
-    temporary = DECISION_FILE.with_suffix(".tmp")
+    temporary = path.with_suffix(".tmp")
     temporary.write_text(json.dumps(list(merged.values()), indent=2, ensure_ascii=False),
                          encoding="utf-8")
-    temporary.replace(DECISION_FILE)
+    temporary.replace(path)
     return len(merged)
 
 
@@ -548,6 +612,18 @@ def main():
             stream.reconfigure(encoding="utf-8", errors="backslashreplace")
 
     papers_target = PAPERS_DIR
+    method = "ast"
+    if "--method" in sys.argv:
+        index = sys.argv.index("--method")
+        if index + 1 >= len(sys.argv) or sys.argv[index + 1] not in {"ast", "regex", "hybrid"}:
+            raise ValueError("--method requires ast, regex or hybrid")
+        method = sys.argv[index + 1]
+    decision_file = None
+    if "--decisions" in sys.argv:
+        index = sys.argv.index("--decisions")
+        if index + 1 >= len(sys.argv) or method not in {"regex", "hybrid"}:
+            raise ValueError("--decisions requires a file path and --method regex or hybrid")
+        decision_file = Path(sys.argv[index + 1]).resolve()
     preview = "--preview" in sys.argv
     show_ast = "--show-ast" in sys.argv
     scope_order = "innermost"
@@ -586,19 +662,20 @@ def main():
                 raise ValueError("--expression-config requires a JSON file path")
             path = Path(sys.argv[index + 1])
         configuration = json.loads(path.read_text(encoding="utf-8-sig"))
-        from notation_catalog import build_expression_config
-        from expression_document import parse_papers
-        configuration = build_expression_config(configuration)
-        parsed_regions = parse_papers(papers_target, configuration)
-        from parser_diagnostics import coverage_report, display_report
-        from notation_catalog import build_catalog
-        catalogue = build_catalog(scan_available_smglom(quiet=True), configuration)
-        display_report(coverage_report(parsed_regions, catalogue),
-                       "--report-unsupported" in sys.argv)
-        if "--report-unsupported" in sys.argv:
-            return
+        if method == "ast":
+            from notation_catalog import build_expression_config
+            from expression_document import parse_papers
+            configuration = build_expression_config(configuration)
+            parsed_regions = parse_papers(papers_target, configuration)
+            from parser_diagnostics import coverage_report, display_report
+            from notation_catalog import build_catalog
+            catalogue = build_catalog(scan_available_smglom(quiet=True), configuration)
+            display_report(coverage_report(parsed_regions, catalogue),
+                           "--report-unsupported" in sys.argv)
+            if "--report-unsupported" in sys.argv:
+                return
 
-    if parsed_regions is None and paper_option:
+    if parsed_regions is None and paper_option and method == "ast":
         # Parse and report failures even before a notation is selected.
         initial_config = json.loads((PROJECT_DIR / "expression-config.example.json").read_text(
             encoding="utf-8-sig"))
@@ -630,6 +707,13 @@ def main():
         )
 
         return
+
+    if method in {"regex", "hybrid"}:
+        from notation_catalog import build_catalog, search_catalog
+        entries = search_catalog(build_catalog(scan_available_smglom(quiet=True), configuration), symbol)
+        return run_generic_review(symbol, entries, papers_dir=papers_target,
+                                  expression_config=configuration, preview=preview,
+                                  method=method, decision_file=decision_file)
 
     from expression_parser import STRUCTURAL_TOKENS
     if symbol in STRUCTURAL_TOKENS:

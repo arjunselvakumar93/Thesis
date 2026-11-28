@@ -1,0 +1,5264 @@
+{
+  "source": "papers\\1910.06709\\zufallsvariablen.de.tex",
+  "source_sha256": "64c976e9437915f67f3c375def82b56d4778c018c860fabd837e216de83a2f82",
+  "regions": 316,
+  "catalogue_entries": 287,
+  "python": "3.10.11",
+  "platform": "Windows-10-10.0.22631-SP0",
+  "benchmarks": {
+    "regex": {
+      "runs": 5,
+      "warmups": 1,
+      "seconds": [
+        0.8898000996559858,
+        0.7566713998094201,
+        0.7547062998637557,
+        0.773248199839145,
+        0.7734870999120176
+      ],
+      "median": 0.773248199839145,
+      "minimum": 0.7547062998637557,
+      "maximum": 0.8898000996559858
+    },
+    "hybrid_before": {
+      "runs": 5,
+      "warmups": 1,
+      "seconds": [
+        8.23559289984405,
+        8.14202590007335,
+        8.248337800148875,
+        8.238253999967128,
+        8.020509500056505
+      ],
+      "median": 8.23559289984405,
+      "minimum": 8.020509500056505,
+      "maximum": 8.248337800148875
+    },
+    "hybrid_after": {
+      "runs": 5,
+      "warmups": 1,
+      "seconds": [
+        1.1375708999112248,
+        1.1344502000138164,
+        1.0685204002074897,
+        1.2190290000289679,
+        1.2115541999228299
+      ],
+      "median": 1.1375708999112248,
+      "minimum": 1.0685204002074897,
+      "maximum": 1.2190290000289679
+    },
+    "ast": {
+      "runs": 5,
+      "warmups": 1,
+      "seconds": [
+        4.476313800085336,
+        4.661100999917835,
+        4.613216599915177,
+        4.6392854996956885,
+        4.49037400027737
+      ],
+      "median": 4.613216599915177,
+      "minimum": 4.476313800085336,
+      "maximum": 4.661100999917835
+    }
+  },
+  "loading_and_compilation": {
+    "catalogue_scan_and_build": {
+      "runs": 5,
+      "warmups": 1,
+      "seconds": [
+        0.07961599994450808,
+        0.06513659982010722,
+        0.0877895001322031,
+        0.08320589968934655,
+        0.08456470025703311
+      ],
+      "median": 0.08320589968934655,
+      "minimum": 0.06513659982010722,
+      "maximum": 0.0877895001322031
+    },
+    "regex_compilation": {
+      "runs": 5,
+      "warmups": 1,
+      "seconds": [
+        0.03356310026720166,
+        0.028118799906224012,
+        0.030447000171989202,
+        0.034663999918848276,
+        0.030470000114291906
+      ],
+      "median": 0.030470000114291906,
+      "minimum": 0.028118799906224012,
+      "maximum": 0.034663999918848276
+    },
+    "ast_configuration": {
+      "runs": 5,
+      "warmups": 1,
+      "seconds": [
+        0.008641500025987625,
+        0.008721400052309036,
+        0.009429600089788437,
+        0.010778199881315231,
+        0.010447499807924032
+      ],
+      "median": 0.009429600089788437,
+      "minimum": 0.008641500025987625,
+      "maximum": 0.010778199881315231
+    }
+  },
+  "metrics": {
+    "regex": {
+      "all_candidates": {
+        "total_regions": 316,
+        "regions_with_candidates": 314,
+        "regions_with_annotation_capable_candidates": 202,
+        "unique_source_spans": 1832,
+        "candidate_span_associations": 3260,
+        "candidate_binding_associations": 3260,
+        "ambiguous_source_scopes": 699
+      },
+      "annotation_capable_only": {
+        "total_regions": 316,
+        "regions_with_candidates": 202,
+        "regions_with_annotation_capable_candidates": 202,
+        "unique_source_spans": 831,
+        "candidate_span_associations": 2020,
+        "candidate_binding_associations": 2020,
+        "ambiguous_source_scopes": 491
+      },
+      "output_sha256": "507b82b07440e19335747abe09f5101b1cd3884ceba3474dc62076834c896346"
+    },
+    "hybrid_before": {
+      "all_candidates": {
+        "total_regions": 316,
+        "regions_with_candidates": 314,
+        "regions_with_annotation_capable_candidates": 204,
+        "unique_source_spans": 2105,
+        "candidate_span_associations": 3702,
+        "candidate_binding_associations": 3702,
+        "ambiguous_source_scopes": 814
+      },
+      "annotation_capable_only": {
+        "total_regions": 316,
+        "regions_with_candidates": 204,
+        "regions_with_annotation_capable_candidates": 204,
+        "unique_source_spans": 896,
+        "candidate_span_associations": 2191,
+        "candidate_binding_associations": 2191,
+        "ambiguous_source_scopes": 545
+      },
+      "output_sha256": "de636fd679df7101fe0010273a34e3e353b81190af9a3c05fb5f9ab55dc918f4"
+    },
+    "hybrid_after": {
+      "all_candidates": {
+        "total_regions": 316,
+        "regions_with_candidates": 314,
+        "regions_with_annotation_capable_candidates": 203,
+        "unique_source_spans": 2038,
+        "candidate_span_associations": 3472,
+        "candidate_binding_associations": 3472,
+        "ambiguous_source_scopes": 761
+      },
+      "annotation_capable_only": {
+        "total_regions": 316,
+        "regions_with_candidates": 203,
+        "regions_with_annotation_capable_candidates": 203,
+        "unique_source_spans": 832,
+        "candidate_span_associations": 1964,
+        "candidate_binding_associations": 1964,
+        "ambiguous_source_scopes": 492
+      },
+      "output_sha256": "b5959ff6ca86bc8affe6361f0115b79135517e9cf7c1700e7509239e0cc42e64"
+    },
+    "ast": {
+      "all_candidates": {
+        "total_regions": 316,
+        "regions_with_candidates": 190,
+        "regions_with_annotation_capable_candidates": 190,
+        "unique_source_spans": 530,
+        "candidate_span_associations": 2239,
+        "candidate_binding_associations": 2239,
+        "ambiguous_source_scopes": 414
+      },
+      "annotation_capable_only": {
+        "total_regions": 316,
+        "regions_with_candidates": 190,
+        "regions_with_annotation_capable_candidates": 190,
+        "unique_source_spans": 530,
+        "candidate_span_associations": 2239,
+        "candidate_binding_associations": 2239,
+        "ambiguous_source_scopes": 414
+      },
+      "output_sha256": "9eeddedf727dfbdda63a3b96bc8f018b6ea41dc1b1db89e5e2d14f12ab82c26d"
+    }
+  },
+  "profiles": {
+    "before": [
+      {
+        "file": "expression_document.py",
+        "line": 213,
+        "function": "find_hybrid_occurrences",
+        "calls": 1,
+        "self_seconds": 0.0008723,
+        "cumulative_seconds": 13.9186656
+      },
+      {
+        "file": "expression_document.py",
+        "line": 220,
+        "function": "_find_notation_occurrences",
+        "calls": 1,
+        "self_seconds": 0.7123911,
+        "cumulative_seconds": 13.917559700000002
+      },
+      {
+        "file": "expression_document.py",
+        "line": 168,
+        "function": "_hybrid_match",
+        "calls": 877200,
+        "self_seconds": 4.0425489,
+        "cumulative_seconds": 12.8986736
+      },
+      {
+        "file": "expression_document.py",
+        "line": 134,
+        "function": "_hybrid_argument",
+        "calls": 345582,
+        "self_seconds": 2.2029829000000003,
+        "cumulative_seconds": 5.3777537
+      },
+      {
+        "file": "re.py",
+        "line": 249,
+        "function": "compile",
+        "calls": 1883273,
+        "self_seconds": 0.7004783,
+        "cumulative_seconds": 2.2614806
+      },
+      {
+        "file": "re.py",
+        "line": 288,
+        "function": "_compile",
+        "calls": 1914535,
+        "self_seconds": 1.1058502000000001,
+        "cumulative_seconds": 1.5884374
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "function": "<method 'match' of 're.Pattern' objects>",
+        "calls": 1998909,
+        "self_seconds": 1.4680604000000002,
+        "cumulative_seconds": 1.4680604000000002
+      },
+      {
+        "file": "notation_catalog.py",
+        "line": 17,
+        "function": "read_simple_tex_argument",
+        "calls": 315452,
+        "self_seconds": 0.5458101000000001,
+        "cumulative_seconds": 0.9994655000000001
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "function": "<built-in method builtins.any>",
+        "calls": 190257,
+        "self_seconds": 0.1729912,
+        "cumulative_seconds": 0.8994221
+      },
+      {
+        "file": "expression_document.py",
+        "line": 162,
+        "function": "<genexpr>",
+        "calls": 478761,
+        "self_seconds": 0.45468210000000003,
+        "cumulative_seconds": 0.7287454000000001
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "function": "<built-in method builtins.isinstance>",
+        "calls": 1914535,
+        "self_seconds": 0.48258720000000005,
+        "cumulative_seconds": 0.48258720000000005
+      },
+      {
+        "file": "smglom_notation_extractor.py",
+        "line": 96,
+        "function": "skip_whitespace",
+        "calls": 315452,
+        "self_seconds": 0.2495562,
+        "cumulative_seconds": 0.3432083
+      },
+      {
+        "file": "notation_catalog.py",
+        "line": 493,
+        "function": "_balanced",
+        "calls": 194078,
+        "self_seconds": 0.25851270000000004,
+        "cumulative_seconds": 0.27963150000000003
+      },
+      {
+        "file": "re.py",
+        "line": 197,
+        "function": "search",
+        "calls": 31248,
+        "self_seconds": 0.0299418,
+        "cumulative_seconds": 0.2183884
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "function": "<method 'fullmatch' of 're.Pattern' objects>",
+        "calls": 288506,
+        "self_seconds": 0.1991444,
+        "cumulative_seconds": 0.1991444
+      },
+      {
+        "file": "smglom_notation_extractor.py",
+        "line": 59,
+        "function": "read_group",
+        "calls": 30087,
+        "self_seconds": 0.046179200000000004,
+        "cumulative_seconds": 0.1324702
+      },
+      {
+        "file": "expression_document.py",
+        "line": 59,
+        "function": "extract_math_regions",
+        "calls": 1,
+        "self_seconds": 0.057081700000000006,
+        "cumulative_seconds": 0.1053931
+      },
+      {
+        "file": "smglom_notation_extractor.py",
+        "line": 21,
+        "function": "find_matching_delimiter",
+        "calls": 30087,
+        "self_seconds": 0.0762536,
+        "cumulative_seconds": 0.08250840000000001
+      },
+      {
+        "file": "expression_document.py",
+        "line": 111,
+        "function": "_source_location",
+        "calls": 2428,
+        "self_seconds": 0.009691,
+        "cumulative_seconds": 0.06908650000000001
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "function": "<built-in method builtins.sorted>",
+        "calls": 85952,
+        "self_seconds": 0.068458,
+        "cumulative_seconds": 0.068458
+      }
+    ],
+    "optimization_only": [
+      {
+        "file": "expression_document.py",
+        "line": 214,
+        "function": "find_hybrid_occurrences",
+        "calls": 1,
+        "self_seconds": 0.0009549000000000001,
+        "cumulative_seconds": 1.3954745000000002
+      },
+      {
+        "file": "expression_document.py",
+        "line": 221,
+        "function": "_find_notation_occurrences",
+        "calls": 1,
+        "self_seconds": 0.3058687,
+        "cumulative_seconds": 1.3942959000000001
+      },
+      {
+        "file": "expression_document.py",
+        "line": 169,
+        "function": "_hybrid_match",
+        "calls": 37347,
+        "self_seconds": 0.1992423,
+        "cumulative_seconds": 0.5093823000000001
+      },
+      {
+        "file": "re.py",
+        "line": 197,
+        "function": "search",
+        "calls": 89148,
+        "self_seconds": 0.0581993,
+        "cumulative_seconds": 0.2652622
+      },
+      {
+        "file": "re.py",
+        "line": 288,
+        "function": "_compile",
+        "calls": 150451,
+        "self_seconds": 0.1007804,
+        "cumulative_seconds": 0.1986676
+      },
+      {
+        "file": "expression_document.py",
+        "line": 234,
+        "function": "read_argument",
+        "calls": 6846,
+        "self_seconds": 0.0073099,
+        "cumulative_seconds": 0.13959870000000002
+      },
+      {
+        "file": "expression_document.py",
+        "line": 135,
+        "function": "_hybrid_argument",
+        "calls": 6846,
+        "self_seconds": 0.0498036,
+        "cumulative_seconds": 0.1322888
+      },
+      {
+        "file": "expression_document.py",
+        "line": 60,
+        "function": "extract_math_regions",
+        "calls": 1,
+        "self_seconds": 0.0570454,
+        "cumulative_seconds": 0.1036214
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "function": "<built-in method builtins.next>",
+        "calls": 77118,
+        "self_seconds": 0.0206778,
+        "cumulative_seconds": 0.0875983
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "function": "<method 'match' of 're.Pattern' objects>",
+        "calls": 128632,
+        "self_seconds": 0.0818523,
+        "cumulative_seconds": 0.0818523
+      },
+      {
+        "file": "re.py",
+        "line": 249,
+        "function": "compile",
+        "calls": 61289,
+        "self_seconds": 0.0244878,
+        "cumulative_seconds": 0.0807844
+      },
+      {
+        "file": "expression_document.py",
+        "line": 243,
+        "function": "<genexpr>",
+        "calls": 153892,
+        "self_seconds": 0.0780238,
+        "cumulative_seconds": 0.0780238
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "function": "<method 'search' of 're.Pattern' objects>",
+        "calls": 89148,
+        "self_seconds": 0.06470830000000001,
+        "cumulative_seconds": 0.06470830000000001
+      },
+      {
+        "file": "expression_document.py",
+        "line": 112,
+        "function": "_source_location",
+        "calls": 2428,
+        "self_seconds": 0.0076148000000000006,
+        "cumulative_seconds": 0.06378840000000001
+      },
+      {
+        "file": "sre_compile.py",
+        "line": 783,
+        "function": "compile",
+        "calls": 113,
+        "self_seconds": 0.0008926,
+        "cumulative_seconds": 0.0584387
+      },
+      {
+        "file": "notation_catalog.py",
+        "line": 17,
+        "function": "read_simple_tex_argument",
+        "calls": 6223,
+        "self_seconds": 0.012460700000000002,
+        "cumulative_seconds": 0.0227201
+      },
+      {
+        "file": "sre_compile.py",
+        "line": 87,
+        "function": "_compile",
+        "calls": 947,
+        "self_seconds": 0.0068186,
+        "cumulative_seconds": 0.0188403
+      },
+      {
+        "file": "notation_catalog.py",
+        "line": 493,
+        "function": "_balanced",
+        "calls": 7531,
+        "self_seconds": 0.01463,
+        "cumulative_seconds": 0.016237500000000002
+      },
+      {
+        "file": "smglom_notation_extractor.py",
+        "line": 59,
+        "function": "read_group",
+        "calls": 586,
+        "self_seconds": 0.0012298,
+        "cumulative_seconds": 0.0037713000000000004
+      },
+      {
+        "file": "smglom_notation_extractor.py",
+        "line": 21,
+        "function": "find_matching_delimiter",
+        "calls": 586,
+        "self_seconds": 0.0023197,
+        "cumulative_seconds": 0.0024474
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "function": "<built-in method builtins.sorted>",
+        "calls": 316,
+        "self_seconds": 0.0010608,
+        "cumulative_seconds": 0.0010608
+      }
+    ],
+    "final": [
+      {
+        "file": "hybrid-quality-measure.py",
+        "line": 21,
+        "function": "<lambda>",
+        "calls": 1,
+        "self_seconds": 9.3e-06,
+        "cumulative_seconds": 1.8650689
+      },
+      {
+        "file": "expression_document.py",
+        "line": 226,
+        "function": "find_hybrid_occurrences",
+        "calls": 1,
+        "self_seconds": 0.0008162,
+        "cumulative_seconds": 1.8650596000000002
+      },
+      {
+        "file": "expression_document.py",
+        "line": 233,
+        "function": "_find_notation_occurrences",
+        "calls": 1,
+        "self_seconds": 0.3458598,
+        "cumulative_seconds": 1.8639995
+      },
+      {
+        "file": "expression_document.py",
+        "line": 169,
+        "function": "_hybrid_match",
+        "calls": 37347,
+        "self_seconds": 0.2885112,
+        "cumulative_seconds": 0.9569847
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "function": "<method 'match' of 're.Pattern' objects>",
+        "calls": 177860,
+        "self_seconds": 0.22788150000000001,
+        "cumulative_seconds": 0.22788150000000001
+      },
+      {
+        "file": "re.py",
+        "line": 202,
+        "function": "sub",
+        "calls": 36037,
+        "self_seconds": 0.026889000000000003,
+        "cumulative_seconds": 0.2165523
+      },
+      {
+        "file": "re.py",
+        "line": 197,
+        "function": "search",
+        "calls": 89148,
+        "self_seconds": 0.058331100000000004,
+        "cumulative_seconds": 0.21477480000000002
+      },
+      {
+        "file": "re.py",
+        "line": 288,
+        "function": "_compile",
+        "calls": 183743,
+        "self_seconds": 0.13022920000000002,
+        "cumulative_seconds": 0.1799625
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "function": "<method 'sub' of 're.Pattern' objects>",
+        "calls": 36037,
+        "self_seconds": 0.1558845,
+        "cumulative_seconds": 0.1558845
+      },
+      {
+        "file": "expression_document.py",
+        "line": 247,
+        "function": "read_argument",
+        "calls": 6693,
+        "self_seconds": 0.0068069,
+        "cumulative_seconds": 0.14306480000000002
+      },
+      {
+        "file": "expression_document.py",
+        "line": 135,
+        "function": "_hybrid_argument",
+        "calls": 6693,
+        "self_seconds": 0.0544897,
+        "cumulative_seconds": 0.13625790000000002
+      },
+      {
+        "file": "expression_document.py",
+        "line": 60,
+        "function": "extract_math_regions",
+        "calls": 1,
+        "self_seconds": 0.058949900000000006,
+        "cumulative_seconds": 0.10603570000000001
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "function": "<built-in method builtins.next>",
+        "calls": 77118,
+        "self_seconds": 0.0212297,
+        "cumulative_seconds": 0.0981077
+      },
+      {
+        "file": "expression_document.py",
+        "line": 256,
+        "function": "<genexpr>",
+        "calls": 153892,
+        "self_seconds": 0.0880663,
+        "cumulative_seconds": 0.0880663
+      },
+      {
+        "file": "re.py",
+        "line": 249,
+        "function": "compile",
+        "calls": 58544,
+        "self_seconds": 0.0242652,
+        "cumulative_seconds": 0.0766222
+      },
+      {
+        "file": "expression_document.py",
+        "line": 112,
+        "function": "_source_location",
+        "calls": 2361,
+        "self_seconds": 0.007846500000000001,
+        "cumulative_seconds": 0.0621767
+      },
+      {
+        "file": "notation_catalog.py",
+        "line": 17,
+        "function": "read_simple_tex_argument",
+        "calls": 6117,
+        "self_seconds": 0.013280400000000001,
+        "cumulative_seconds": 0.0238814
+      },
+      {
+        "file": "notation_catalog.py",
+        "line": 493,
+        "function": "_balanced",
+        "calls": 7174,
+        "self_seconds": 0.015161800000000001,
+        "cumulative_seconds": 0.0168295
+      },
+      {
+        "file": "smglom_notation_extractor.py",
+        "line": 59,
+        "function": "read_group",
+        "calls": 544,
+        "self_seconds": 0.0013553,
+        "cumulative_seconds": 0.0040842000000000005
+      },
+      {
+        "file": "smglom_notation_extractor.py",
+        "line": 21,
+        "function": "find_matching_delimiter",
+        "calls": 544,
+        "self_seconds": 0.0025344,
+        "cumulative_seconds": 0.0026464
+      },
+      {
+        "file": "~",
+        "line": 0,
+        "function": "<built-in method builtins.sorted>",
+        "calls": 316,
+        "self_seconds": 0.0013302000000000001,
+        "cumulative_seconds": 0.0013302000000000001
+      }
+    ]
+  },
+  "repeated_argument_calls_before": {
+    "total": 345582,
+    "unique": 5159,
+    "maximum_repeat": 2323
+  },
+  "preservation": {
+    "regex_complete_output_equal": true,
+    "ast_complete_output_equal": true,
+    "catalogue_compiler_metadata_equal": true,
+    "optimization_only_hybrid_complete_output_equal": true,
+    "unchanged_common_hybrid_hypotheses": 2361,
+    "removed_hybrid_hypotheses": 67,
+    "added_hybrid_hypotheses": 0,
+    "original_papers_decisions_outputs_and_diagnostics_hashes_equal": true,
+    "preserved_existing_files": 50
+  },
+  "hybrid_profiles": {
+    "before": "hybrid-v1:explicit-groups;argument_chars=4096,sequence=32;no-head-group-cuts-or-precedence-inference",
+    "after": "hybrid-v1.1:explicit-groups;argument_chars=4096,sequence=32;no-head-group-or-script-cuts-or-precedence-inference"
+  },
+  "audit": {
+    "scope": "Every previously additional annotation-capable span, manually inspected in its full mathematical region; no independent semantic ground truth.",
+    "category_counts": {
+      "questionable_lexical_match": 37,
+      "improved_argument_boundaries": 7,
+      "confirmed_boundary_defect": 8,
+      "complete_nested_argument_match": 10,
+      "competing_scope_hypothesis": 3
+    },
+    "region_definitions": {
+      "19": {
+        "start": 3194,
+        "expression": "\\Omega=\\{(1,1), (1,2), (1,3), \\dots,\n(6,6)\\}"
+      },
+      "21": {
+        "start": 3361,
+        "expression": "\\omega=(2,2)\\in\\Omega"
+      },
+      "24": {
+        "start": 3537,
+        "expression": "\\{(1,3), (2,2), (3,1)\\}"
+      },
+      "27": {
+        "start": 3732,
+        "expression": "P(\\{(1,3), (2,2), (3,1)\\})=\\frac{1}{12}"
+      },
+      "29": {
+        "start": 4431,
+        "expression": "\\Omega=\\{(f,f),(f,w),(w,f),(w,w)\\}"
+      },
+      "38": {
+        "start": 6296,
+        "expression": "(\\Omega,\\mathfrak{P}(\\Omega), P)"
+      },
+      "67": {
+        "start": 10008,
+        "expression": "\nP(1)+ P(2)+ \\cdots+ P(n) = P(1)+ 2\\cdot P(1)+ \\cdots+ n\\cdot P(1) = 1\\\\\nP(1)\\cdot \\sum_{i=1}^n = 1 \\Leftrightarrow P(1) = \\frac{2}{n(n+1)}\n"
+      },
+      "99": {
+        "start": 13332,
+        "expression": "\nA=(A\\setminus B)\\cup (A\\cap B)\\\\\nB=(B\\setminus A)\\cup (A\\cap B)\\\\\nA\\cup B=(A\\setminus B)\\cup (B\\setminus A)\\cup (A\\cap B)\n"
+      },
+      "107": {
+        "start": 14760,
+        "expression": "P(\\{\\omega\\})=\\frac{1}{\\card[text]{\\Omega}}"
+      },
+      "111": {
+        "start": 14936,
+        "expression": "P(A)=\\frac{\\card[text]{A}}{\\card[text]{\\Omega}}"
+      },
+      "127": {
+        "start": 16830,
+        "expression": "\\Omega=\\{(f,f),(f,w),(w,f),(w,w)\\}"
+      },
+      "138": {
+        "start": 17177,
+        "expression": "X^{-1}(1)=\\{(f,w), (w,f)\\}"
+      },
+      "152": {
+        "start": 18022,
+        "expression": "\\frac{2}{n(n+1)}"
+      },
+      "153": {
+        "start": 18041,
+        "expression": "\\frac{4}{n(n+1)}"
+      },
+      "154": {
+        "start": 18066,
+        "expression": "\\frac{2n}{n(n+1)}"
+      },
+      "156": {
+        "start": 19127,
+        "expression": "\\Omega=\\{(0,0,0),(0,0,1),(0,1,0),(0,1,1),(1,0,0),(1,0,1),(1,1,0),(1,1,1)\\}"
+      },
+      "158": {
+        "start": 19346,
+        "expression": "\\omega=(i,j,k)"
+      },
+      "174": {
+        "start": 23020,
+        "expression": "\n\\Omega_A=\\{(i,j): i,j\\in\\{1,\\dots,6\\}, i\\leq j\\}\\\\\n=\\{(1,1),(1,2),\\dots,(1,6),(2,2),\\dots,(5,6),(6,6)\\}.\n"
+      },
+      "193": {
+        "start": 24327,
+        "expression": "\\Omega_B=\\{(i,j):i,j\\in\\{1,\\dots,6\\}\\}\\\\\n    =\\{(1,1),(1,2),\\dots,(1,6),(2,1),(2,2),\\dots,(6,5),(6,6)\\}.\n"
+      },
+      "216": {
+        "start": 26768,
+        "expression": "\\omega=(i,j)"
+      },
+      "222": {
+        "start": 27887,
+        "expression": "\\omega=(i,j)"
+      },
+      "239": {
+        "start": 30571,
+        "expression": "P_X(k)=\\frac{2k}{n(n+1)}"
+      },
+      "241": {
+        "start": 30692,
+        "expression": "\\sum_{k=1}^{n}k^2 = \\frac{n(n+1)(2n+1)}{6}"
+      },
+      "260": {
+        "start": 34893,
+        "expression": "\nV(X)=E\\left((X-E(X))^2\\right)=\\sum_{i=1}^n(x_i-E(X))^2\\cdot P(\\{X=x_i\\})\\\\\n=E(X^2)-(E(X))^2.\n"
+      },
+      "267": {
+        "start": 36624,
+        "expression": "P_X(k)=\\frac{2k}{n(n+1)}"
+      },
+      "269": {
+        "start": 36730,
+        "expression": "\\sum_{k=1}^{n}k^3 = (\\frac{n(n+1)}{2})^2"
+      },
+      "283": {
+        "start": 38195,
+        "expression": "\nP(\\{X_1=x_1\\} \\cap \\{X_2=x_2\\} \\cap \\dots \\cap \\{X_n=x_n\\})=P_{X_1}(x_1)\\cdot P_{X_2}(x_2) \\cdot \\dots \\cdot P_{X_n}(x_n)\n"
+      },
+      "289": {
+        "start": 39180,
+        "expression": "\nP(\\{R=r\\} \\cap \\{G=g\\} \\cap \\{B=b\\})=P(\\{(r,g,b)\\})=\\frac{1}{192}\\\\\nP_{R}(r)\\cdot P_{G}(g) \\cdot P_{B}(b)=\\frac{1}{4}\\cdot \\frac{1}{6}\\cdot \\frac{1}{8}=\\frac{1}{192}\n"
+      },
+      "296": {
+        "start": 39692,
+        "expression": "\nP(\\{R=1\\} \\cap \\{X=18\\})=P(\\emptyset)=0\\\\\nP_{R}(1)\\cdot P_{X}(18)=\\frac{1}{4}\\cdot \\frac{1}{192}=\\frac{1}{768}\n"
+      },
+      "36": {
+        "start": 6100,
+        "expression": "A_1,\\dots,A_k\\in\\mathfrak{P}"
+      },
+      "49": {
+        "start": 7549,
+        "expression": "A_1,\\dots,A_k\\in\\mathfrak{P}"
+      },
+      "77": {
+        "start": 12030,
+        "expression": "\\omega_1,\\ldots,\\omega_n"
+      },
+      "79": {
+        "start": 12152,
+        "expression": "P(\\{\\omega_1,\\dots,\\omega_n\\})=P(\\{\\omega_1\\})+\\cdots+P(\\{\\omega_n\\})"
+      },
+      "179": {
+        "start": 23483,
+        "expression": "\\card[text]{X_A^{-1}}"
+      },
+      "198": {
+        "start": 24786,
+        "expression": "\\card[text]{X_B^{-1}}"
+      },
+      "229": {
+        "start": 28567,
+        "expression": "x_1,\\dots,x_n"
+      },
+      "231": {
+        "start": 28652,
+        "expression": "\nE(X):=\\sum_{i=1}^n x_i\\cdot P_X(x_i).\n"
+      },
+      "243": {
+        "start": 31027,
+        "expression": "X_1,\\dots,X_n"
+      },
+      "248": {
+        "start": 31261,
+        "expression": "\nE(X_1+\\dots+X_n)=E(X_1)+\\dots+E(X_n).\n"
+      },
+      "258": {
+        "start": 34821,
+        "expression": "x_1,\\dots,x_n"
+      },
+      "284": {
+        "start": 38356,
+        "expression": "x_1 \\in X_1(\\Omega), x_2 \\in X_2(\\Omega), \\dots, x_n \\in\nX_n(\\Omega)"
+      },
+      "306": {
+        "start": 42832,
+        "expression": "X_i, X_j, X_k, \\dots:\\Omega\\to\\mathbb{R}"
+      },
+      "307": {
+        "start": 42909,
+        "expression": "E(X_i\\cdot X_j\\cdot X_j\\cdot \\dots)=E(X_i)\\cdot E(X_j)\\cdot E(X_k)\\cdot\n\\dots"
+      },
+      "308": {
+        "start": 42996,
+        "expression": "V(X_i + X_j + X_k + \\dots)=V(X_i)+V(X_j)+V(X_k)+\\dots"
+      },
+      "310": {
+        "start": 44506,
+        "expression": "(w_1, w_2, w_3, w_4)"
+      },
+      "311": {
+        "start": 44562,
+        "expression": "X_A=w_1 + w_2 + w_3 + w_4"
+      },
+      "312": {
+        "start": 44618,
+        "expression": "Y_A=w_1\n\\cdot  w_2 \\cdot w_3 \\cdot w_4"
+      },
+      "314": {
+        "start": 44810,
+        "expression": "X_B=4\\cdot w"
+      },
+      "315": {
+        "start": 44849,
+        "expression": "Y_B=w^4"
+      },
+      "316": {
+        "start": 44947,
+        "expression": "X_A, Y_A, X_B, Y_B"
+      }
+    },
+    "notation_definitions": {
+      "n1": {
+        "pattern_id": "b6a814e19165c1638bb61f48b042d9eb7a1cdc5b1e87a5a6cfefe4f2bff86a55",
+        "template": "#1\\comp,#2",
+        "identity": {
+          "repository": "arithmetics",
+          "module": "realpns",
+          "macro": "decrealnum"
+        },
+        "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\realpns.en.tex",
+        "line": 10
+      },
+      "n2": {
+        "pattern_id": "35880b214f643bc0281de8d56ea6c4ed4477c2df771a1c4ba640d33401b0fa57",
+        "template": "#1\\comp,#2",
+        "identity": {
+          "repository": "mv",
+          "module": "sequence",
+          "macro": "seqExtend"
+        },
+        "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\mv\\source\\mod\\sequence.en.tex",
+        "line": 16
+      },
+      "n3": {
+        "pattern_id": "c76fe7d10607260d6b7a250ad0fb77f712395a5a3854c0d1a78b9455d0400828",
+        "template": "\\argsep{#1}{\\mathrel{\\maincomp=}}",
+        "identity": {
+          "repository": "mv",
+          "module": "equal",
+          "macro": "eq"
+        },
+        "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\mv\\source\\mod\\equal.en.tex",
+        "line": 7
+      },
+      "n4": {
+        "pattern_id": "d3db861061feb23480ea3df13476c9ebdc1c9cada9a6aeabc9d0aa570b0b9b46",
+        "template": "\\frac{#1}{#2}",
+        "identity": {
+          "repository": "arithmetics",
+          "module": "arithmetics",
+          "macro": "adivide"
+        },
+        "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\arithmetics.en.tex",
+        "line": 18
+      },
+      "n5": {
+        "pattern_id": "95fb5a97d02e9048afe2b30fda81574cec4631509a9adcd20f59b0499b7bcd1d",
+        "template": "\\frac{#1}{#2}",
+        "identity": {
+          "repository": "arithmetics",
+          "module": "comparith",
+          "macro": "compdivide"
+        },
+        "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\comparith.en.tex",
+        "line": 17
+      },
+      "n6": {
+        "pattern_id": "d213c8ac1fe400868fba6a8bfc58f6c8f7a0dd013ea3745e46af56e40309d393",
+        "template": "\\frac{#1}{#2}",
+        "identity": {
+          "repository": "arithmetics",
+          "module": "ratarith",
+          "macro": "ratdivide"
+        },
+        "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\ratarith.en.tex",
+        "line": 17
+      },
+      "n7": {
+        "pattern_id": "7297b18acf9d3643cd164dbd3eb45ec1798b76b80a9733a13cd205529e4279a1",
+        "template": "\\frac{#1}{#2}",
+        "identity": {
+          "repository": "arithmetics",
+          "module": "rationalnumbers",
+          "macro": "fraction"
+        },
+        "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\rationalnumbers.en.tex",
+        "line": 18
+      },
+      "n8": {
+        "pattern_id": "930040d868d3f33b530c8854b09805271e5dc235b91ecb19efcff542bd69ffe2",
+        "template": "\\frac{#1}{#2}",
+        "identity": {
+          "repository": "arithmetics",
+          "module": "realarith",
+          "macro": "realdivide"
+        },
+        "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\realarith.en.tex",
+        "line": 17
+      },
+      "n9": {
+        "pattern_id": "746840624622e208b83c87ebf1e1a19938f4efa4bd4f531aa18d1c59891767b6",
+        "template": "#1^{#2}",
+        "identity": {
+          "repository": "arithmetics",
+          "module": "realarith",
+          "macro": "realpower"
+        },
+        "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\realarith.en.tex",
+        "line": 20
+      },
+      "n10": {
+        "pattern_id": "a27bf5c68fc70e86fe9626d5d330906913b63005d9c9362e9f35d37ace563b7d",
+        "template": "\\maincomp-#1",
+        "identity": {
+          "repository": "arithmetics",
+          "module": "comparith",
+          "macro": "compuminus"
+        },
+        "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\comparith.en.tex",
+        "line": 11
+      },
+      "n11": {
+        "pattern_id": "d059b284cb6edef2bd13e39b3deca8542a9dfb3c84bd990ca292353cb569fec3",
+        "template": "\\maincomp{-}#1",
+        "identity": {
+          "repository": "arithmetics",
+          "module": "intarith",
+          "macro": "intuminus"
+        },
+        "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\intarith.en.tex",
+        "line": 12
+      },
+      "n12": {
+        "pattern_id": "11ecc36d4c55e0914361fc8ceefce7b613a1aeeb1704ed8b2e84660bdf13b1a0",
+        "template": "\\maincomp-#1",
+        "identity": {
+          "repository": "arithmetics",
+          "module": "integernumbers",
+          "macro": "negative"
+        },
+        "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\integernumbers.en.tex",
+        "line": 10
+      },
+      "n13": {
+        "pattern_id": "1f2761ee1933ac1cf620e564a7428852cd64b7ba2d5da4f0e114d36684359c18",
+        "template": "\\maincomp-#1",
+        "identity": {
+          "repository": "arithmetics",
+          "module": "realarith",
+          "macro": "realuminus"
+        },
+        "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\realarith.en.tex",
+        "line": 9
+      },
+      "n14": {
+        "pattern_id": "ec6ba3f6d9584210acc33a74d339d6d8f1338b1ec18cb476c79b3faa93f4d030",
+        "template": "\\argsep{#1}{\\mathbin{\\maincomp\\cdot}}",
+        "identity": {
+          "repository": "arithmetics",
+          "module": "arithmetics",
+          "macro": "atimes"
+        },
+        "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\arithmetics.en.tex",
+        "line": 15
+      },
+      "n15": {
+        "pattern_id": "de33b3da9408a06909f042a74a377608f5c40c6cf8c50448e5300fdfab073796",
+        "template": "\\argsep{#1}{\\mathbin{\\maincomp\\cdot}}",
+        "identity": {
+          "repository": "arithmetics",
+          "module": "comparith",
+          "macro": "comptimes"
+        },
+        "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\comparith.en.tex",
+        "line": 14
+      },
+      "n16": {
+        "pattern_id": "2d724ee4c43c40b47af711306bc26aad67d4ae96f053bb696e731528ece0e117",
+        "template": "\\argsep{#1}{\\mathbin{\\maincomp\\cdot}}",
+        "identity": {
+          "repository": "arithmetics",
+          "module": "intarith",
+          "macro": "inttimes"
+        },
+        "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\intarith.en.tex",
+        "line": 17
+      },
+      "n17": {
+        "pattern_id": "b1965c2f76bbdfd1447ae126bcd81f70588e97b0e68a88cb458b2e64069e70f7",
+        "template": "\\argsep{#1}{\\mathbin{\\maincomp\\cdot}}",
+        "identity": {
+          "repository": "arithmetics",
+          "module": "natarith",
+          "macro": "nattimes"
+        },
+        "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\natarith.en.tex",
+        "line": 13
+      },
+      "n18": {
+        "pattern_id": "a2954204141800f8aa77a1df1eb86ce6afbf95ecba9b5b85c53d2f601f15dcb0",
+        "template": "\\argsep{#1}{\\mathbin{\\maincomp\\cdot}}",
+        "identity": {
+          "repository": "arithmetics",
+          "module": "ratarith",
+          "macro": "rattimes"
+        },
+        "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\ratarith.en.tex",
+        "line": 14
+      },
+      "n19": {
+        "pattern_id": "8ab2c4bc64f37817d418d4edf6463a63c5b1d55a0e1050bdcba64d3de070c86a",
+        "template": "\\argsep{#1}{\\mathbin{\\maincomp\\cdot}}",
+        "identity": {
+          "repository": "arithmetics",
+          "module": "realarith",
+          "macro": "realtimes"
+        },
+        "file": "C:\\Users\\91812\\Thesis\\annotation_workflow\\reference\\arithmetics\\source\\mod\\realarith.en.tex",
+        "line": 14
+      }
+    },
+    "spans": [
+      {
+        "region": "19",
+        "span": [
+          3203,
+          3215
+        ],
+        "source": "(1,1), (1,2)",
+        "arguments": [
+          "(1,1)",
+          "(1,2)"
+        ],
+        "argument_spans": [
+          [
+            3203,
+            3208
+          ],
+          [
+            3210,
+            3215
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "19",
+        "span": [
+          3210,
+          3222
+        ],
+        "source": "(1,2), (1,3)",
+        "arguments": [
+          "(1,2)",
+          "(1,3)"
+        ],
+        "argument_spans": [
+          [
+            3210,
+            3215
+          ],
+          [
+            3217,
+            3222
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "19",
+        "span": [
+          3217,
+          3229
+        ],
+        "source": "(1,3), \\dots",
+        "arguments": [
+          "(1,3)",
+          "\\dots"
+        ],
+        "argument_spans": [
+          [
+            3217,
+            3222
+          ],
+          [
+            3224,
+            3229
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "19",
+        "span": [
+          3224,
+          3236
+        ],
+        "source": "\\dots,\n(6,6)",
+        "arguments": [
+          "\\dots",
+          "(6,6)"
+        ],
+        "argument_spans": [
+          [
+            3224,
+            3229
+          ],
+          [
+            3231,
+            3236
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "21",
+        "span": [
+          3361,
+          3373
+        ],
+        "source": "\\omega=(2,2)",
+        "arguments": [
+          "\\omega",
+          "(2,2)"
+        ],
+        "argument_spans": [
+          [
+            3361,
+            3367
+          ],
+          [
+            3368,
+            3373
+          ]
+        ],
+        "notations": [
+          "n3"
+        ],
+        "category": "improved_argument_boundaries",
+        "retained": true,
+        "assessment": "a2"
+      },
+      {
+        "region": "24",
+        "span": [
+          3539,
+          3551
+        ],
+        "source": "(1,3), (2,2)",
+        "arguments": [
+          "(1,3)",
+          "(2,2)"
+        ],
+        "argument_spans": [
+          [
+            3539,
+            3544
+          ],
+          [
+            3546,
+            3551
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "24",
+        "span": [
+          3546,
+          3558
+        ],
+        "source": "(2,2), (3,1)",
+        "arguments": [
+          "(2,2)",
+          "(3,1)"
+        ],
+        "argument_spans": [
+          [
+            3546,
+            3551
+          ],
+          [
+            3553,
+            3558
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "27",
+        "span": [
+          3736,
+          3748
+        ],
+        "source": "(1,3), (2,2)",
+        "arguments": [
+          "(1,3)",
+          "(2,2)"
+        ],
+        "argument_spans": [
+          [
+            3736,
+            3741
+          ],
+          [
+            3743,
+            3748
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "27",
+        "span": [
+          3743,
+          3755
+        ],
+        "source": "(2,2), (3,1)",
+        "arguments": [
+          "(2,2)",
+          "(3,1)"
+        ],
+        "argument_spans": [
+          [
+            3743,
+            3748
+          ],
+          [
+            3750,
+            3755
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "29",
+        "span": [
+          4440,
+          4451
+        ],
+        "source": "(f,f),(f,w)",
+        "arguments": [
+          "(f,f)",
+          "(f,w)"
+        ],
+        "argument_spans": [
+          [
+            4440,
+            4445
+          ],
+          [
+            4446,
+            4451
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "29",
+        "span": [
+          4446,
+          4457
+        ],
+        "source": "(f,w),(w,f)",
+        "arguments": [
+          "(f,w)",
+          "(w,f)"
+        ],
+        "argument_spans": [
+          [
+            4446,
+            4451
+          ],
+          [
+            4452,
+            4457
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "29",
+        "span": [
+          4452,
+          4463
+        ],
+        "source": "(w,f),(w,w)",
+        "arguments": [
+          "(w,f)",
+          "(w,w)"
+        ],
+        "argument_spans": [
+          [
+            4452,
+            4457
+          ],
+          [
+            4458,
+            4463
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "38",
+        "span": [
+          6316,
+          6327
+        ],
+        "source": "(\\Omega), P",
+        "arguments": [
+          "(\\Omega)",
+          "P"
+        ],
+        "argument_spans": [
+          [
+            6316,
+            6324
+          ],
+          [
+            6326,
+            6327
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "confirmed_boundary_defect",
+        "retained": false,
+        "assessment": "a3"
+      },
+      {
+        "region": "67",
+        "span": [
+          10131,
+          10147
+        ],
+        "source": "\\frac{2}{n(n+1)}",
+        "arguments": [
+          "2",
+          "n(n+1)"
+        ],
+        "argument_spans": [
+          [
+            10137,
+            10138
+          ],
+          [
+            10140,
+            10146
+          ]
+        ],
+        "notations": [
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8"
+        ],
+        "category": "complete_nested_argument_match",
+        "retained": true,
+        "assessment": "a4"
+      },
+      {
+        "region": "99",
+        "span": [
+          13333,
+          13349
+        ],
+        "source": "A=(A\\setminus B)",
+        "arguments": [
+          "A",
+          "(A\\setminus B)"
+        ],
+        "argument_spans": [
+          [
+            13333,
+            13334
+          ],
+          [
+            13335,
+            13349
+          ]
+        ],
+        "notations": [
+          "n3"
+        ],
+        "category": "competing_scope_hypothesis",
+        "retained": true,
+        "assessment": "a5"
+      },
+      {
+        "region": "99",
+        "span": [
+          13366,
+          13382
+        ],
+        "source": "B=(B\\setminus A)",
+        "arguments": [
+          "B",
+          "(B\\setminus A)"
+        ],
+        "argument_spans": [
+          [
+            13366,
+            13367
+          ],
+          [
+            13368,
+            13382
+          ]
+        ],
+        "notations": [
+          "n3"
+        ],
+        "category": "competing_scope_hypothesis",
+        "retained": true,
+        "assessment": "a5"
+      },
+      {
+        "region": "99",
+        "span": [
+          13405,
+          13421
+        ],
+        "source": "B=(A\\setminus B)",
+        "arguments": [
+          "B",
+          "(A\\setminus B)"
+        ],
+        "argument_spans": [
+          [
+            13405,
+            13406
+          ],
+          [
+            13407,
+            13421
+          ]
+        ],
+        "notations": [
+          "n3"
+        ],
+        "category": "competing_scope_hypothesis",
+        "retained": true,
+        "assessment": "a6"
+      },
+      {
+        "region": "107",
+        "span": [
+          14774,
+          14803
+        ],
+        "source": "\\frac{1}{\\card[text]{\\Omega}}",
+        "arguments": [
+          "1",
+          "\\card[text]{\\Omega}"
+        ],
+        "argument_spans": [
+          [
+            14780,
+            14781
+          ],
+          [
+            14783,
+            14802
+          ]
+        ],
+        "notations": [
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8"
+        ],
+        "category": "complete_nested_argument_match",
+        "retained": true,
+        "assessment": "a4"
+      },
+      {
+        "region": "111",
+        "span": [
+          14941,
+          14983
+        ],
+        "source": "\\frac{\\card[text]{A}}{\\card[text]{\\Omega}}",
+        "arguments": [
+          "\\card[text]{A}",
+          "\\card[text]{\\Omega}"
+        ],
+        "argument_spans": [
+          [
+            14947,
+            14961
+          ],
+          [
+            14963,
+            14982
+          ]
+        ],
+        "notations": [
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8"
+        ],
+        "category": "complete_nested_argument_match",
+        "retained": true,
+        "assessment": "a4"
+      },
+      {
+        "region": "127",
+        "span": [
+          16839,
+          16850
+        ],
+        "source": "(f,f),(f,w)",
+        "arguments": [
+          "(f,f)",
+          "(f,w)"
+        ],
+        "argument_spans": [
+          [
+            16839,
+            16844
+          ],
+          [
+            16845,
+            16850
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "127",
+        "span": [
+          16845,
+          16856
+        ],
+        "source": "(f,w),(w,f)",
+        "arguments": [
+          "(f,w)",
+          "(w,f)"
+        ],
+        "argument_spans": [
+          [
+            16845,
+            16850
+          ],
+          [
+            16851,
+            16856
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "127",
+        "span": [
+          16851,
+          16862
+        ],
+        "source": "(w,f),(w,w)",
+        "arguments": [
+          "(w,f)",
+          "(w,w)"
+        ],
+        "argument_spans": [
+          [
+            16851,
+            16856
+          ],
+          [
+            16857,
+            16862
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "138",
+        "span": [
+          17189,
+          17201
+        ],
+        "source": "(f,w), (w,f)",
+        "arguments": [
+          "(f,w)",
+          "(w,f)"
+        ],
+        "argument_spans": [
+          [
+            17189,
+            17194
+          ],
+          [
+            17196,
+            17201
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "152",
+        "span": [
+          18022,
+          18038
+        ],
+        "source": "\\frac{2}{n(n+1)}",
+        "arguments": [
+          "2",
+          "n(n+1)"
+        ],
+        "argument_spans": [
+          [
+            18028,
+            18029
+          ],
+          [
+            18031,
+            18037
+          ]
+        ],
+        "notations": [
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8"
+        ],
+        "category": "complete_nested_argument_match",
+        "retained": true,
+        "assessment": "a4"
+      },
+      {
+        "region": "153",
+        "span": [
+          18041,
+          18057
+        ],
+        "source": "\\frac{4}{n(n+1)}",
+        "arguments": [
+          "4",
+          "n(n+1)"
+        ],
+        "argument_spans": [
+          [
+            18047,
+            18048
+          ],
+          [
+            18050,
+            18056
+          ]
+        ],
+        "notations": [
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8"
+        ],
+        "category": "complete_nested_argument_match",
+        "retained": true,
+        "assessment": "a4"
+      },
+      {
+        "region": "154",
+        "span": [
+          18066,
+          18083
+        ],
+        "source": "\\frac{2n}{n(n+1)}",
+        "arguments": [
+          "2n",
+          "n(n+1)"
+        ],
+        "argument_spans": [
+          [
+            18072,
+            18074
+          ],
+          [
+            18076,
+            18082
+          ]
+        ],
+        "notations": [
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8"
+        ],
+        "category": "complete_nested_argument_match",
+        "retained": true,
+        "assessment": "a4"
+      },
+      {
+        "region": "156",
+        "span": [
+          19136,
+          19151
+        ],
+        "source": "(0,0,0),(0,0,1)",
+        "arguments": [
+          "(0,0,0)",
+          "(0,0,1)"
+        ],
+        "argument_spans": [
+          [
+            19136,
+            19143
+          ],
+          [
+            19144,
+            19151
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "156",
+        "span": [
+          19144,
+          19159
+        ],
+        "source": "(0,0,1),(0,1,0)",
+        "arguments": [
+          "(0,0,1)",
+          "(0,1,0)"
+        ],
+        "argument_spans": [
+          [
+            19144,
+            19151
+          ],
+          [
+            19152,
+            19159
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "156",
+        "span": [
+          19152,
+          19167
+        ],
+        "source": "(0,1,0),(0,1,1)",
+        "arguments": [
+          "(0,1,0)",
+          "(0,1,1)"
+        ],
+        "argument_spans": [
+          [
+            19152,
+            19159
+          ],
+          [
+            19160,
+            19167
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "156",
+        "span": [
+          19160,
+          19175
+        ],
+        "source": "(0,1,1),(1,0,0)",
+        "arguments": [
+          "(0,1,1)",
+          "(1,0,0)"
+        ],
+        "argument_spans": [
+          [
+            19160,
+            19167
+          ],
+          [
+            19168,
+            19175
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "156",
+        "span": [
+          19168,
+          19183
+        ],
+        "source": "(1,0,0),(1,0,1)",
+        "arguments": [
+          "(1,0,0)",
+          "(1,0,1)"
+        ],
+        "argument_spans": [
+          [
+            19168,
+            19175
+          ],
+          [
+            19176,
+            19183
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "156",
+        "span": [
+          19176,
+          19191
+        ],
+        "source": "(1,0,1),(1,1,0)",
+        "arguments": [
+          "(1,0,1)",
+          "(1,1,0)"
+        ],
+        "argument_spans": [
+          [
+            19176,
+            19183
+          ],
+          [
+            19184,
+            19191
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "156",
+        "span": [
+          19184,
+          19199
+        ],
+        "source": "(1,1,0),(1,1,1)",
+        "arguments": [
+          "(1,1,0)",
+          "(1,1,1)"
+        ],
+        "argument_spans": [
+          [
+            19184,
+            19191
+          ],
+          [
+            19192,
+            19199
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "158",
+        "span": [
+          19346,
+          19360
+        ],
+        "source": "\\omega=(i,j,k)",
+        "arguments": [
+          "\\omega",
+          "(i,j,k)"
+        ],
+        "argument_spans": [
+          [
+            19346,
+            19352
+          ],
+          [
+            19353,
+            19360
+          ]
+        ],
+        "notations": [
+          "n3"
+        ],
+        "category": "improved_argument_boundaries",
+        "retained": true,
+        "assessment": "a2"
+      },
+      {
+        "region": "174",
+        "span": [
+          23075,
+          23086
+        ],
+        "source": "(1,1),(1,2)",
+        "arguments": [
+          "(1,1)",
+          "(1,2)"
+        ],
+        "argument_spans": [
+          [
+            23075,
+            23080
+          ],
+          [
+            23081,
+            23086
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "174",
+        "span": [
+          23081,
+          23092
+        ],
+        "source": "(1,2),\\dots",
+        "arguments": [
+          "(1,2)",
+          "\\dots"
+        ],
+        "argument_spans": [
+          [
+            23081,
+            23086
+          ],
+          [
+            23087,
+            23092
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "174",
+        "span": [
+          23087,
+          23098
+        ],
+        "source": "\\dots,(1,6)",
+        "arguments": [
+          "\\dots",
+          "(1,6)"
+        ],
+        "argument_spans": [
+          [
+            23087,
+            23092
+          ],
+          [
+            23093,
+            23098
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "174",
+        "span": [
+          23093,
+          23104
+        ],
+        "source": "(1,6),(2,2)",
+        "arguments": [
+          "(1,6)",
+          "(2,2)"
+        ],
+        "argument_spans": [
+          [
+            23093,
+            23098
+          ],
+          [
+            23099,
+            23104
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "174",
+        "span": [
+          23099,
+          23110
+        ],
+        "source": "(2,2),\\dots",
+        "arguments": [
+          "(2,2)",
+          "\\dots"
+        ],
+        "argument_spans": [
+          [
+            23099,
+            23104
+          ],
+          [
+            23105,
+            23110
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "174",
+        "span": [
+          23105,
+          23116
+        ],
+        "source": "\\dots,(5,6)",
+        "arguments": [
+          "\\dots",
+          "(5,6)"
+        ],
+        "argument_spans": [
+          [
+            23105,
+            23110
+          ],
+          [
+            23111,
+            23116
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "174",
+        "span": [
+          23111,
+          23122
+        ],
+        "source": "(5,6),(6,6)",
+        "arguments": [
+          "(5,6)",
+          "(6,6)"
+        ],
+        "argument_spans": [
+          [
+            23111,
+            23116
+          ],
+          [
+            23117,
+            23122
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "193",
+        "span": [
+          24375,
+          24386
+        ],
+        "source": "(1,1),(1,2)",
+        "arguments": [
+          "(1,1)",
+          "(1,2)"
+        ],
+        "argument_spans": [
+          [
+            24375,
+            24380
+          ],
+          [
+            24381,
+            24386
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "193",
+        "span": [
+          24381,
+          24392
+        ],
+        "source": "(1,2),\\dots",
+        "arguments": [
+          "(1,2)",
+          "\\dots"
+        ],
+        "argument_spans": [
+          [
+            24381,
+            24386
+          ],
+          [
+            24387,
+            24392
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "193",
+        "span": [
+          24387,
+          24398
+        ],
+        "source": "\\dots,(1,6)",
+        "arguments": [
+          "\\dots",
+          "(1,6)"
+        ],
+        "argument_spans": [
+          [
+            24387,
+            24392
+          ],
+          [
+            24393,
+            24398
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "193",
+        "span": [
+          24393,
+          24404
+        ],
+        "source": "(1,6),(2,1)",
+        "arguments": [
+          "(1,6)",
+          "(2,1)"
+        ],
+        "argument_spans": [
+          [
+            24393,
+            24398
+          ],
+          [
+            24399,
+            24404
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "193",
+        "span": [
+          24399,
+          24410
+        ],
+        "source": "(2,1),(2,2)",
+        "arguments": [
+          "(2,1)",
+          "(2,2)"
+        ],
+        "argument_spans": [
+          [
+            24399,
+            24404
+          ],
+          [
+            24405,
+            24410
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "193",
+        "span": [
+          24405,
+          24416
+        ],
+        "source": "(2,2),\\dots",
+        "arguments": [
+          "(2,2)",
+          "\\dots"
+        ],
+        "argument_spans": [
+          [
+            24405,
+            24410
+          ],
+          [
+            24411,
+            24416
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "193",
+        "span": [
+          24411,
+          24422
+        ],
+        "source": "\\dots,(6,5)",
+        "arguments": [
+          "\\dots",
+          "(6,5)"
+        ],
+        "argument_spans": [
+          [
+            24411,
+            24416
+          ],
+          [
+            24417,
+            24422
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "193",
+        "span": [
+          24417,
+          24428
+        ],
+        "source": "(6,5),(6,6)",
+        "arguments": [
+          "(6,5)",
+          "(6,6)"
+        ],
+        "argument_spans": [
+          [
+            24417,
+            24422
+          ],
+          [
+            24423,
+            24428
+          ]
+        ],
+        "notations": [
+          "n1",
+          "n2"
+        ],
+        "category": "questionable_lexical_match",
+        "retained": true,
+        "assessment": "a1"
+      },
+      {
+        "region": "216",
+        "span": [
+          26768,
+          26780
+        ],
+        "source": "\\omega=(i,j)",
+        "arguments": [
+          "\\omega",
+          "(i,j)"
+        ],
+        "argument_spans": [
+          [
+            26768,
+            26774
+          ],
+          [
+            26775,
+            26780
+          ]
+        ],
+        "notations": [
+          "n3"
+        ],
+        "category": "improved_argument_boundaries",
+        "retained": true,
+        "assessment": "a2"
+      },
+      {
+        "region": "222",
+        "span": [
+          27887,
+          27899
+        ],
+        "source": "\\omega=(i,j)",
+        "arguments": [
+          "\\omega",
+          "(i,j)"
+        ],
+        "argument_spans": [
+          [
+            27887,
+            27893
+          ],
+          [
+            27894,
+            27899
+          ]
+        ],
+        "notations": [
+          "n3"
+        ],
+        "category": "improved_argument_boundaries",
+        "retained": true,
+        "assessment": "a2"
+      },
+      {
+        "region": "239",
+        "span": [
+          30578,
+          30595
+        ],
+        "source": "\\frac{2k}{n(n+1)}",
+        "arguments": [
+          "2k",
+          "n(n+1)"
+        ],
+        "argument_spans": [
+          [
+            30584,
+            30586
+          ],
+          [
+            30588,
+            30594
+          ]
+        ],
+        "notations": [
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8"
+        ],
+        "category": "complete_nested_argument_match",
+        "retained": true,
+        "assessment": "a4"
+      },
+      {
+        "region": "241",
+        "span": [
+          30712,
+          30734
+        ],
+        "source": "\\frac{n(n+1)(2n+1)}{6}",
+        "arguments": [
+          "n(n+1)(2n+1)",
+          "6"
+        ],
+        "argument_spans": [
+          [
+            30718,
+            30730
+          ],
+          [
+            30732,
+            30733
+          ]
+        ],
+        "notations": [
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8"
+        ],
+        "category": "complete_nested_argument_match",
+        "retained": true,
+        "assessment": "a4"
+      },
+      {
+        "region": "260",
+        "span": [
+          34906,
+          34916
+        ],
+        "source": "(X-E(X))^2",
+        "arguments": [
+          "(X-E(X))",
+          "2"
+        ],
+        "argument_spans": [
+          [
+            34906,
+            34914
+          ],
+          [
+            34915,
+            34916
+          ]
+        ],
+        "notations": [
+          "n9"
+        ],
+        "category": "improved_argument_boundaries",
+        "retained": true,
+        "assessment": "a2"
+      },
+      {
+        "region": "260",
+        "span": [
+          34976,
+          34983
+        ],
+        "source": "-(E(X))",
+        "arguments": [
+          "(E(X))"
+        ],
+        "argument_spans": [
+          [
+            34977,
+            34983
+          ]
+        ],
+        "notations": [
+          "n10",
+          "n11",
+          "n12",
+          "n13"
+        ],
+        "category": "confirmed_boundary_defect",
+        "retained": false,
+        "assessment": "a7"
+      },
+      {
+        "region": "260",
+        "span": [
+          34977,
+          34985
+        ],
+        "source": "(E(X))^2",
+        "arguments": [
+          "(E(X))",
+          "2"
+        ],
+        "argument_spans": [
+          [
+            34977,
+            34983
+          ],
+          [
+            34984,
+            34985
+          ]
+        ],
+        "notations": [
+          "n9"
+        ],
+        "category": "improved_argument_boundaries",
+        "retained": true,
+        "assessment": "a2"
+      },
+      {
+        "region": "267",
+        "span": [
+          36631,
+          36648
+        ],
+        "source": "\\frac{2k}{n(n+1)}",
+        "arguments": [
+          "2k",
+          "n(n+1)"
+        ],
+        "argument_spans": [
+          [
+            36637,
+            36639
+          ],
+          [
+            36641,
+            36647
+          ]
+        ],
+        "notations": [
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8"
+        ],
+        "category": "complete_nested_argument_match",
+        "retained": true,
+        "assessment": "a4"
+      },
+      {
+        "region": "269",
+        "span": [
+          36746,
+          36768
+        ],
+        "source": "3 = (\\frac{n(n+1)}{2})",
+        "arguments": [
+          "3",
+          "(\\frac{n(n+1)}{2})"
+        ],
+        "argument_spans": [
+          [
+            36746,
+            36747
+          ],
+          [
+            36750,
+            36768
+          ]
+        ],
+        "notations": [
+          "n3"
+        ],
+        "category": "confirmed_boundary_defect",
+        "retained": false,
+        "assessment": "a7"
+      },
+      {
+        "region": "269",
+        "span": [
+          36750,
+          36770
+        ],
+        "source": "(\\frac{n(n+1)}{2})^2",
+        "arguments": [
+          "(\\frac{n(n+1)}{2})",
+          "2"
+        ],
+        "argument_spans": [
+          [
+            36750,
+            36768
+          ],
+          [
+            36769,
+            36770
+          ]
+        ],
+        "notations": [
+          "n9"
+        ],
+        "category": "improved_argument_boundaries",
+        "retained": true,
+        "assessment": "a2"
+      },
+      {
+        "region": "269",
+        "span": [
+          36751,
+          36767
+        ],
+        "source": "\\frac{n(n+1)}{2}",
+        "arguments": [
+          "n(n+1)",
+          "2"
+        ],
+        "argument_spans": [
+          [
+            36757,
+            36763
+          ],
+          [
+            36765,
+            36766
+          ]
+        ],
+        "notations": [
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8"
+        ],
+        "category": "complete_nested_argument_match",
+        "retained": true,
+        "assessment": "a4"
+      },
+      {
+        "region": "283",
+        "span": [
+          38263,
+          38275
+        ],
+        "source": "(x_1)\\cdot P",
+        "arguments": [
+          "(x_1)",
+          "P"
+        ],
+        "argument_spans": [
+          [
+            38263,
+            38268
+          ],
+          [
+            38274,
+            38275
+          ]
+        ],
+        "notations": [
+          "n14",
+          "n15",
+          "n16",
+          "n17",
+          "n18",
+          "n19"
+        ],
+        "category": "confirmed_boundary_defect",
+        "retained": false,
+        "assessment": "a3"
+      },
+      {
+        "region": "283",
+        "span": [
+          38281,
+          38306
+        ],
+        "source": "(x_2) \\cdot \\dots \\cdot P",
+        "arguments": [
+          "(x_2)",
+          "\\dots",
+          "P"
+        ],
+        "argument_spans": [
+          [
+            38281,
+            38286
+          ],
+          [
+            38293,
+            38298
+          ],
+          [
+            38305,
+            38306
+          ]
+        ],
+        "notations": [
+          "n14",
+          "n15",
+          "n16",
+          "n17",
+          "n18",
+          "n19"
+        ],
+        "category": "confirmed_boundary_defect",
+        "retained": false,
+        "assessment": "a3"
+      },
+      {
+        "region": "289",
+        "span": [
+          39254,
+          39264
+        ],
+        "source": "(r)\\cdot P",
+        "arguments": [
+          "(r)",
+          "P"
+        ],
+        "argument_spans": [
+          [
+            39254,
+            39257
+          ],
+          [
+            39263,
+            39264
+          ]
+        ],
+        "notations": [
+          "n14",
+          "n15",
+          "n16",
+          "n17",
+          "n18",
+          "n19"
+        ],
+        "category": "confirmed_boundary_defect",
+        "retained": false,
+        "assessment": "a3"
+      },
+      {
+        "region": "289",
+        "span": [
+          39268,
+          39279
+        ],
+        "source": "(g) \\cdot P",
+        "arguments": [
+          "(g)",
+          "P"
+        ],
+        "argument_spans": [
+          [
+            39268,
+            39271
+          ],
+          [
+            39278,
+            39279
+          ]
+        ],
+        "notations": [
+          "n14",
+          "n15",
+          "n16",
+          "n17",
+          "n18",
+          "n19"
+        ],
+        "category": "confirmed_boundary_defect",
+        "retained": false,
+        "assessment": "a3"
+      },
+      {
+        "region": "296",
+        "span": [
+          39740,
+          39750
+        ],
+        "source": "(1)\\cdot P",
+        "arguments": [
+          "(1)",
+          "P"
+        ],
+        "argument_spans": [
+          [
+            39740,
+            39743
+          ],
+          [
+            39749,
+            39750
+          ]
+        ],
+        "notations": [
+          "n14",
+          "n15",
+          "n16",
+          "n17",
+          "n18",
+          "n19"
+        ],
+        "category": "confirmed_boundary_defect",
+        "retained": false,
+        "assessment": "a3"
+      }
+    ],
+    "assessment_definitions": {
+      "a1": {
+        "finding": "Complete grouped operands and top-level separator, but decimal retrieval is unsupported by independent semantic labels; overlapping sequence interpretations remain.",
+        "regex_limitation": "Flat bare slots accept single tokens rather than complete parenthesized operands.",
+        "hybrid_processing": "Existing group reader finds the complete explicit group; balance and lexical checks validate captures."
+      },
+      "a2": {
+        "finding": "Complete parenthesized argument/base; structural retrieval does not establish semantic correctness.",
+        "regex_limitation": "Flat bare slots accept single tokens rather than complete parenthesized operands.",
+        "hybrid_processing": "Existing group reader finds the complete explicit group; balance and lexical checks validate captures."
+      },
+      "a3": {
+        "finding": "Scope starts at the argument group of an adjacent command/group or scripted head.",
+        "regex_limitation": "Flat bare slots accept single tokens rather than complete parenthesized operands.",
+        "hybrid_processing": "Existing group reader finds the complete explicit group; balance and lexical checks validate captures."
+      },
+      "a4": {
+        "finding": "Complete explicit TeX arguments; semantic alternatives remain unresolved.",
+        "regex_limitation": "Flat braced captures exclude nested braces and parentheses.",
+        "hybrid_processing": "Existing group reader finds the complete explicit group; balance and lexical checks validate captures."
+      },
+      "a5": {
+        "finding": "The right argument stops before the following union expression.",
+        "regex_limitation": "Flat bare slots accept single tokens rather than complete parenthesized operands.",
+        "hybrid_processing": "Existing group reader finds the complete explicit group; balance and lexical checks validate captures."
+      },
+      "a6": {
+        "finding": "The left operand starts after a preceding union; the right stops before another union.",
+        "regex_limitation": "Flat bare slots accept single tokens rather than complete parenthesized operands.",
+        "hybrid_processing": "Existing group reader finds the complete explicit group; balance and lexical checks validate captures."
+      },
+      "a7": {
+        "finding": "Final bare/grouped operand stops before its attached script.",
+        "regex_limitation": "Flat bare slots accept single tokens rather than complete parenthesized operands.",
+        "hybrid_processing": "Existing group reader finds the complete explicit group; balance and lexical checks validate captures."
+      }
+    }
+  },
+  "intentional_hybrid_differences": {
+    "rule": "Conservative abstention on bare scopes cut from adjacent grouped/scripted heads, unbraced script operands, or operands with an omitted attached script. No precedence inference.",
+    "removed": [
+      {
+        "region": "36",
+        "span": [
+          6102,
+          6109
+        ],
+        "source": "1,\\dots",
+        "arguments": [
+          "1",
+          "\\dots"
+        ],
+        "argument_spans": [
+          [
+            6102,
+            6103
+          ],
+          [
+            6104,
+            6109
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c1",
+          "c2"
+        ]
+      },
+      {
+        "region": "36",
+        "span": [
+          6104,
+          6111
+        ],
+        "source": "\\dots,A",
+        "arguments": [
+          "\\dots",
+          "A"
+        ],
+        "argument_spans": [
+          [
+            6104,
+            6109
+          ],
+          [
+            6110,
+            6111
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c1",
+          "c2"
+        ]
+      },
+      {
+        "region": "38",
+        "span": [
+          6316,
+          6327
+        ],
+        "source": "(\\Omega), P",
+        "arguments": [
+          "(\\Omega)",
+          "P"
+        ],
+        "argument_spans": [
+          [
+            6316,
+            6324
+          ],
+          [
+            6326,
+            6327
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c1",
+          "c2"
+        ]
+      },
+      {
+        "region": "49",
+        "span": [
+          7551,
+          7558
+        ],
+        "source": "1,\\dots",
+        "arguments": [
+          "1",
+          "\\dots"
+        ],
+        "argument_spans": [
+          [
+            7551,
+            7552
+          ],
+          [
+            7553,
+            7558
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c1",
+          "c2"
+        ]
+      },
+      {
+        "region": "49",
+        "span": [
+          7553,
+          7560
+        ],
+        "source": "\\dots,A",
+        "arguments": [
+          "\\dots",
+          "A"
+        ],
+        "argument_spans": [
+          [
+            7553,
+            7558
+          ],
+          [
+            7559,
+            7560
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c1",
+          "c2"
+        ]
+      },
+      {
+        "region": "67",
+        "span": [
+          10096,
+          10103
+        ],
+        "source": "{i=1}^n",
+        "arguments": [
+          "i=1",
+          "n"
+        ],
+        "argument_spans": [
+          [
+            10097,
+            10100
+          ],
+          [
+            10102,
+            10103
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "c7",
+          "c8"
+        ]
+      },
+      {
+        "region": "67",
+        "span": [
+          10102,
+          10107
+        ],
+        "source": "n = 1",
+        "arguments": [
+          "n",
+          "1"
+        ],
+        "argument_spans": [
+          [
+            10102,
+            10103
+          ],
+          [
+            10106,
+            10107
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c9"
+        ]
+      },
+      {
+        "region": "77",
+        "span": [
+          12037,
+          12045
+        ],
+        "source": "1,\\ldots",
+        "arguments": [
+          "1",
+          "\\ldots"
+        ],
+        "argument_spans": [
+          [
+            12037,
+            12038
+          ],
+          [
+            12039,
+            12045
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c1",
+          "c2"
+        ]
+      },
+      {
+        "region": "77",
+        "span": [
+          12037,
+          12052
+        ],
+        "source": "1,\\ldots,\\omega",
+        "arguments": [
+          "1",
+          "\\omega"
+        ],
+        "argument_spans": [
+          [
+            12037,
+            12038
+          ],
+          [
+            12046,
+            12052
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c10"
+        ]
+      },
+      {
+        "region": "77",
+        "span": [
+          12039,
+          12052
+        ],
+        "source": "\\ldots,\\omega",
+        "arguments": [
+          "\\ldots",
+          "\\omega"
+        ],
+        "argument_spans": [
+          [
+            12039,
+            12045
+          ],
+          [
+            12046,
+            12052
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c1",
+          "c2"
+        ]
+      },
+      {
+        "region": "79",
+        "span": [
+          12163,
+          12170
+        ],
+        "source": "1,\\dots",
+        "arguments": [
+          "1",
+          "\\dots"
+        ],
+        "argument_spans": [
+          [
+            12163,
+            12164
+          ],
+          [
+            12165,
+            12170
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c1",
+          "c2"
+        ]
+      },
+      {
+        "region": "79",
+        "span": [
+          12165,
+          12177
+        ],
+        "source": "\\dots,\\omega",
+        "arguments": [
+          "\\dots",
+          "\\omega"
+        ],
+        "argument_spans": [
+          [
+            12165,
+            12170
+          ],
+          [
+            12171,
+            12177
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c1",
+          "c2"
+        ]
+      },
+      {
+        "region": "179",
+        "span": [
+          23497,
+          23503
+        ],
+        "source": "A^{-1}",
+        "arguments": [
+          "A",
+          "-1"
+        ],
+        "argument_spans": [
+          [
+            23497,
+            23498
+          ],
+          [
+            23500,
+            23502
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "c7",
+          "c8"
+        ]
+      },
+      {
+        "region": "198",
+        "span": [
+          24800,
+          24806
+        ],
+        "source": "B^{-1}",
+        "arguments": [
+          "B",
+          "-1"
+        ],
+        "argument_spans": [
+          [
+            24800,
+            24801
+          ],
+          [
+            24803,
+            24805
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "c7",
+          "c8"
+        ]
+      },
+      {
+        "region": "229",
+        "span": [
+          28569,
+          28576
+        ],
+        "source": "1,\\dots",
+        "arguments": [
+          "1",
+          "\\dots"
+        ],
+        "argument_spans": [
+          [
+            28569,
+            28570
+          ],
+          [
+            28571,
+            28576
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c1",
+          "c2"
+        ]
+      },
+      {
+        "region": "229",
+        "span": [
+          28571,
+          28578
+        ],
+        "source": "\\dots,x",
+        "arguments": [
+          "\\dots",
+          "x"
+        ],
+        "argument_spans": [
+          [
+            28571,
+            28576
+          ],
+          [
+            28577,
+            28578
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c1",
+          "c2"
+        ]
+      },
+      {
+        "region": "231",
+        "span": [
+          28659,
+          28673
+        ],
+        "source": "\\sum_{i=1}^n x",
+        "arguments": [
+          "i",
+          "1",
+          "n",
+          "x"
+        ],
+        "argument_spans": [
+          [
+            28665,
+            28666
+          ],
+          [
+            28667,
+            28668
+          ],
+          [
+            28670,
+            28671
+          ],
+          [
+            28672,
+            28673
+          ]
+        ],
+        "annotation_capable": false,
+        "candidates": [
+          "c11"
+        ]
+      },
+      {
+        "region": "231",
+        "span": [
+          28664,
+          28671
+        ],
+        "source": "{i=1}^n",
+        "arguments": [
+          "i=1",
+          "n"
+        ],
+        "argument_spans": [
+          [
+            28665,
+            28668
+          ],
+          [
+            28670,
+            28671
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "c7",
+          "c8"
+        ]
+      },
+      {
+        "region": "231",
+        "span": [
+          28674,
+          28682
+        ],
+        "source": "i\\cdot P",
+        "arguments": [
+          "i",
+          "P"
+        ],
+        "argument_spans": [
+          [
+            28674,
+            28675
+          ],
+          [
+            28681,
+            28682
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c12",
+          "c13",
+          "c14",
+          "c15",
+          "c16",
+          "c17"
+        ]
+      },
+      {
+        "region": "241",
+        "span": [
+          30692,
+          30707
+        ],
+        "source": "\\sum_{k=1}^{n}k",
+        "arguments": [
+          "k",
+          "1",
+          "n",
+          "k"
+        ],
+        "argument_spans": [
+          [
+            30698,
+            30699
+          ],
+          [
+            30700,
+            30701
+          ],
+          [
+            30704,
+            30705
+          ],
+          [
+            30706,
+            30707
+          ]
+        ],
+        "annotation_capable": false,
+        "candidates": [
+          "c11"
+        ]
+      },
+      {
+        "region": "241",
+        "span": [
+          30697,
+          30706
+        ],
+        "source": "{k=1}^{n}",
+        "arguments": [
+          "k=1",
+          "n"
+        ],
+        "argument_spans": [
+          [
+            30698,
+            30701
+          ],
+          [
+            30704,
+            30705
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "c7",
+          "c8"
+        ]
+      },
+      {
+        "region": "243",
+        "span": [
+          31029,
+          31036
+        ],
+        "source": "1,\\dots",
+        "arguments": [
+          "1",
+          "\\dots"
+        ],
+        "argument_spans": [
+          [
+            31029,
+            31030
+          ],
+          [
+            31031,
+            31036
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c1",
+          "c2"
+        ]
+      },
+      {
+        "region": "243",
+        "span": [
+          31031,
+          31038
+        ],
+        "source": "\\dots,X",
+        "arguments": [
+          "\\dots",
+          "X"
+        ],
+        "argument_spans": [
+          [
+            31031,
+            31036
+          ],
+          [
+            31037,
+            31038
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c1",
+          "c2"
+        ]
+      },
+      {
+        "region": "248",
+        "span": [
+          31266,
+          31275
+        ],
+        "source": "1+\\dots+X",
+        "arguments": [
+          "1",
+          "\\dots",
+          "X"
+        ],
+        "argument_spans": [
+          [
+            31266,
+            31267
+          ],
+          [
+            31268,
+            31273
+          ],
+          [
+            31274,
+            31275
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c18",
+          "c19",
+          "c20",
+          "c21",
+          "c22",
+          "c23"
+        ]
+      },
+      {
+        "region": "248",
+        "span": [
+          31268,
+          31275
+        ],
+        "source": "\\dots+X",
+        "arguments": [
+          "\\dots",
+          "X"
+        ],
+        "argument_spans": [
+          [
+            31268,
+            31273
+          ],
+          [
+            31274,
+            31275
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c18",
+          "c19",
+          "c20",
+          "c21",
+          "c22",
+          "c23"
+        ]
+      },
+      {
+        "region": "258",
+        "span": [
+          34823,
+          34830
+        ],
+        "source": "1,\\dots",
+        "arguments": [
+          "1",
+          "\\dots"
+        ],
+        "argument_spans": [
+          [
+            34823,
+            34824
+          ],
+          [
+            34825,
+            34830
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c1",
+          "c2"
+        ]
+      },
+      {
+        "region": "258",
+        "span": [
+          34825,
+          34832
+        ],
+        "source": "\\dots,x",
+        "arguments": [
+          "\\dots",
+          "x"
+        ],
+        "argument_spans": [
+          [
+            34825,
+            34830
+          ],
+          [
+            34831,
+            34832
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c1",
+          "c2"
+        ]
+      },
+      {
+        "region": "260",
+        "span": [
+          34958,
+          34961
+        ],
+        "source": "X=x",
+        "arguments": [
+          "X",
+          "x"
+        ],
+        "argument_spans": [
+          [
+            34958,
+            34959
+          ],
+          [
+            34960,
+            34961
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c9"
+        ]
+      },
+      {
+        "region": "260",
+        "span": [
+          34976,
+          34983
+        ],
+        "source": "-(E(X))",
+        "arguments": [
+          "(E(X))"
+        ],
+        "argument_spans": [
+          [
+            34977,
+            34983
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c24",
+          "c25",
+          "c26",
+          "c27"
+        ]
+      },
+      {
+        "region": "269",
+        "span": [
+          36730,
+          36745
+        ],
+        "source": "\\sum_{k=1}^{n}k",
+        "arguments": [
+          "k",
+          "1",
+          "n",
+          "k"
+        ],
+        "argument_spans": [
+          [
+            36736,
+            36737
+          ],
+          [
+            36738,
+            36739
+          ],
+          [
+            36742,
+            36743
+          ],
+          [
+            36744,
+            36745
+          ]
+        ],
+        "annotation_capable": false,
+        "candidates": [
+          "c11"
+        ]
+      },
+      {
+        "region": "269",
+        "span": [
+          36735,
+          36744
+        ],
+        "source": "{k=1}^{n}",
+        "arguments": [
+          "k=1",
+          "n"
+        ],
+        "argument_spans": [
+          [
+            36736,
+            36739
+          ],
+          [
+            36742,
+            36743
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "c7",
+          "c8"
+        ]
+      },
+      {
+        "region": "269",
+        "span": [
+          36746,
+          36768
+        ],
+        "source": "3 = (\\frac{n(n+1)}{2})",
+        "arguments": [
+          "3",
+          "(\\frac{n(n+1)}{2})"
+        ],
+        "argument_spans": [
+          [
+            36746,
+            36747
+          ],
+          [
+            36750,
+            36768
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c9"
+        ]
+      },
+      {
+        "region": "283",
+        "span": [
+          38202,
+          38205
+        ],
+        "source": "1=x",
+        "arguments": [
+          "1",
+          "x"
+        ],
+        "argument_spans": [
+          [
+            38202,
+            38203
+          ],
+          [
+            38204,
+            38205
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c9"
+        ]
+      },
+      {
+        "region": "283",
+        "span": [
+          38219,
+          38222
+        ],
+        "source": "2=x",
+        "arguments": [
+          "2",
+          "x"
+        ],
+        "argument_spans": [
+          [
+            38219,
+            38220
+          ],
+          [
+            38221,
+            38222
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c9"
+        ]
+      },
+      {
+        "region": "283",
+        "span": [
+          38247,
+          38250
+        ],
+        "source": "n=x",
+        "arguments": [
+          "n",
+          "x"
+        ],
+        "argument_spans": [
+          [
+            38247,
+            38248
+          ],
+          [
+            38249,
+            38250
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c9"
+        ]
+      },
+      {
+        "region": "283",
+        "span": [
+          38263,
+          38275
+        ],
+        "source": "(x_1)\\cdot P",
+        "arguments": [
+          "(x_1)",
+          "P"
+        ],
+        "argument_spans": [
+          [
+            38263,
+            38268
+          ],
+          [
+            38274,
+            38275
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c12",
+          "c13",
+          "c14",
+          "c15",
+          "c16",
+          "c17"
+        ]
+      },
+      {
+        "region": "283",
+        "span": [
+          38281,
+          38306
+        ],
+        "source": "(x_2) \\cdot \\dots \\cdot P",
+        "arguments": [
+          "(x_2)",
+          "\\dots",
+          "P"
+        ],
+        "argument_spans": [
+          [
+            38281,
+            38286
+          ],
+          [
+            38293,
+            38298
+          ],
+          [
+            38305,
+            38306
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c12",
+          "c13",
+          "c14",
+          "c15",
+          "c16",
+          "c17"
+        ]
+      },
+      {
+        "region": "283",
+        "span": [
+          38293,
+          38306
+        ],
+        "source": "\\dots \\cdot P",
+        "arguments": [
+          "\\dots",
+          "P"
+        ],
+        "argument_spans": [
+          [
+            38293,
+            38298
+          ],
+          [
+            38305,
+            38306
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c12",
+          "c13",
+          "c14",
+          "c15",
+          "c16",
+          "c17"
+        ]
+      },
+      {
+        "region": "284",
+        "span": [
+          38398,
+          38406
+        ],
+        "source": "\\dots, x",
+        "arguments": [
+          "\\dots",
+          "x"
+        ],
+        "argument_spans": [
+          [
+            38398,
+            38403
+          ],
+          [
+            38405,
+            38406
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c1",
+          "c2"
+        ]
+      },
+      {
+        "region": "289",
+        "span": [
+          39254,
+          39264
+        ],
+        "source": "(r)\\cdot P",
+        "arguments": [
+          "(r)",
+          "P"
+        ],
+        "argument_spans": [
+          [
+            39254,
+            39257
+          ],
+          [
+            39263,
+            39264
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c12",
+          "c13",
+          "c14",
+          "c15",
+          "c16",
+          "c17"
+        ]
+      },
+      {
+        "region": "289",
+        "span": [
+          39268,
+          39279
+        ],
+        "source": "(g) \\cdot P",
+        "arguments": [
+          "(g)",
+          "P"
+        ],
+        "argument_spans": [
+          [
+            39268,
+            39271
+          ],
+          [
+            39278,
+            39279
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c12",
+          "c13",
+          "c14",
+          "c15",
+          "c16",
+          "c17"
+        ]
+      },
+      {
+        "region": "296",
+        "span": [
+          39740,
+          39750
+        ],
+        "source": "(1)\\cdot P",
+        "arguments": [
+          "(1)",
+          "P"
+        ],
+        "argument_spans": [
+          [
+            39740,
+            39743
+          ],
+          [
+            39749,
+            39750
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c12",
+          "c13",
+          "c14",
+          "c15",
+          "c16",
+          "c17"
+        ]
+      },
+      {
+        "region": "306",
+        "span": [
+          42834,
+          42838
+        ],
+        "source": "i, X",
+        "arguments": [
+          "i",
+          "X"
+        ],
+        "argument_spans": [
+          [
+            42834,
+            42835
+          ],
+          [
+            42837,
+            42838
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c1",
+          "c2"
+        ]
+      },
+      {
+        "region": "306",
+        "span": [
+          42839,
+          42843
+        ],
+        "source": "j, X",
+        "arguments": [
+          "j",
+          "X"
+        ],
+        "argument_spans": [
+          [
+            42839,
+            42840
+          ],
+          [
+            42842,
+            42843
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c1",
+          "c2"
+        ]
+      },
+      {
+        "region": "306",
+        "span": [
+          42844,
+          42852
+        ],
+        "source": "k, \\dots",
+        "arguments": [
+          "k",
+          "\\dots"
+        ],
+        "argument_spans": [
+          [
+            42844,
+            42845
+          ],
+          [
+            42847,
+            42852
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c1",
+          "c2"
+        ]
+      },
+      {
+        "region": "307",
+        "span": [
+          42913,
+          42921
+        ],
+        "source": "i\\cdot X",
+        "arguments": [
+          "i",
+          "X"
+        ],
+        "argument_spans": [
+          [
+            42913,
+            42914
+          ],
+          [
+            42920,
+            42921
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c12",
+          "c13",
+          "c14",
+          "c15",
+          "c16",
+          "c17"
+        ]
+      },
+      {
+        "region": "307",
+        "span": [
+          42922,
+          42930
+        ],
+        "source": "j\\cdot X",
+        "arguments": [
+          "j",
+          "X"
+        ],
+        "argument_spans": [
+          [
+            42922,
+            42923
+          ],
+          [
+            42929,
+            42930
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c12",
+          "c13",
+          "c14",
+          "c15",
+          "c16",
+          "c17"
+        ]
+      },
+      {
+        "region": "307",
+        "span": [
+          42931,
+          42943
+        ],
+        "source": "j\\cdot \\dots",
+        "arguments": [
+          "j",
+          "\\dots"
+        ],
+        "argument_spans": [
+          [
+            42931,
+            42932
+          ],
+          [
+            42938,
+            42943
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c12",
+          "c13",
+          "c14",
+          "c15",
+          "c16",
+          "c17"
+        ]
+      },
+      {
+        "region": "308",
+        "span": [
+          43000,
+          43005
+        ],
+        "source": "i + X",
+        "arguments": [
+          "i",
+          "X"
+        ],
+        "argument_spans": [
+          [
+            43000,
+            43001
+          ],
+          [
+            43004,
+            43005
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c18",
+          "c19",
+          "c20",
+          "c21",
+          "c22",
+          "c23"
+        ]
+      },
+      {
+        "region": "308",
+        "span": [
+          43006,
+          43011
+        ],
+        "source": "j + X",
+        "arguments": [
+          "j",
+          "X"
+        ],
+        "argument_spans": [
+          [
+            43006,
+            43007
+          ],
+          [
+            43010,
+            43011
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c18",
+          "c19",
+          "c20",
+          "c21",
+          "c22",
+          "c23"
+        ]
+      },
+      {
+        "region": "308",
+        "span": [
+          43012,
+          43021
+        ],
+        "source": "k + \\dots",
+        "arguments": [
+          "k",
+          "\\dots"
+        ],
+        "argument_spans": [
+          [
+            43012,
+            43013
+          ],
+          [
+            43016,
+            43021
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c18",
+          "c19",
+          "c20",
+          "c21",
+          "c22",
+          "c23"
+        ]
+      },
+      {
+        "region": "310",
+        "span": [
+          44509,
+          44513
+        ],
+        "source": "1, w",
+        "arguments": [
+          "1",
+          "w"
+        ],
+        "argument_spans": [
+          [
+            44509,
+            44510
+          ],
+          [
+            44512,
+            44513
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c1",
+          "c2"
+        ]
+      },
+      {
+        "region": "310",
+        "span": [
+          44514,
+          44518
+        ],
+        "source": "2, w",
+        "arguments": [
+          "2",
+          "w"
+        ],
+        "argument_spans": [
+          [
+            44514,
+            44515
+          ],
+          [
+            44517,
+            44518
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c1",
+          "c2"
+        ]
+      },
+      {
+        "region": "310",
+        "span": [
+          44519,
+          44523
+        ],
+        "source": "3, w",
+        "arguments": [
+          "3",
+          "w"
+        ],
+        "argument_spans": [
+          [
+            44519,
+            44520
+          ],
+          [
+            44522,
+            44523
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c1",
+          "c2"
+        ]
+      },
+      {
+        "region": "311",
+        "span": [
+          44564,
+          44567
+        ],
+        "source": "A=w",
+        "arguments": [
+          "A",
+          "w"
+        ],
+        "argument_spans": [
+          [
+            44564,
+            44565
+          ],
+          [
+            44566,
+            44567
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c9"
+        ]
+      },
+      {
+        "region": "311",
+        "span": [
+          44568,
+          44573
+        ],
+        "source": "1 + w",
+        "arguments": [
+          "1",
+          "w"
+        ],
+        "argument_spans": [
+          [
+            44568,
+            44569
+          ],
+          [
+            44572,
+            44573
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c18",
+          "c19",
+          "c20",
+          "c21",
+          "c22",
+          "c23"
+        ]
+      },
+      {
+        "region": "311",
+        "span": [
+          44574,
+          44579
+        ],
+        "source": "2 + w",
+        "arguments": [
+          "2",
+          "w"
+        ],
+        "argument_spans": [
+          [
+            44574,
+            44575
+          ],
+          [
+            44578,
+            44579
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c18",
+          "c19",
+          "c20",
+          "c21",
+          "c22",
+          "c23"
+        ]
+      },
+      {
+        "region": "311",
+        "span": [
+          44580,
+          44585
+        ],
+        "source": "3 + w",
+        "arguments": [
+          "3",
+          "w"
+        ],
+        "argument_spans": [
+          [
+            44580,
+            44581
+          ],
+          [
+            44584,
+            44585
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c18",
+          "c19",
+          "c20",
+          "c21",
+          "c22",
+          "c23"
+        ]
+      },
+      {
+        "region": "312",
+        "span": [
+          44620,
+          44623
+        ],
+        "source": "A=w",
+        "arguments": [
+          "A",
+          "w"
+        ],
+        "argument_spans": [
+          [
+            44620,
+            44621
+          ],
+          [
+            44622,
+            44623
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c9"
+        ]
+      },
+      {
+        "region": "312",
+        "span": [
+          44624,
+          44634
+        ],
+        "source": "1\n\\cdot  w",
+        "arguments": [
+          "1",
+          "w"
+        ],
+        "argument_spans": [
+          [
+            44624,
+            44625
+          ],
+          [
+            44633,
+            44634
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c12",
+          "c13",
+          "c14",
+          "c15",
+          "c16",
+          "c17"
+        ]
+      },
+      {
+        "region": "312",
+        "span": [
+          44635,
+          44644
+        ],
+        "source": "2 \\cdot w",
+        "arguments": [
+          "2",
+          "w"
+        ],
+        "argument_spans": [
+          [
+            44635,
+            44636
+          ],
+          [
+            44643,
+            44644
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c12",
+          "c13",
+          "c14",
+          "c15",
+          "c16",
+          "c17"
+        ]
+      },
+      {
+        "region": "312",
+        "span": [
+          44645,
+          44654
+        ],
+        "source": "3 \\cdot w",
+        "arguments": [
+          "3",
+          "w"
+        ],
+        "argument_spans": [
+          [
+            44645,
+            44646
+          ],
+          [
+            44653,
+            44654
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c12",
+          "c13",
+          "c14",
+          "c15",
+          "c16",
+          "c17"
+        ]
+      },
+      {
+        "region": "314",
+        "span": [
+          44812,
+          44815
+        ],
+        "source": "B=4",
+        "arguments": [
+          "B",
+          "4"
+        ],
+        "argument_spans": [
+          [
+            44812,
+            44813
+          ],
+          [
+            44814,
+            44815
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c9"
+        ]
+      },
+      {
+        "region": "315",
+        "span": [
+          44851,
+          44854
+        ],
+        "source": "B=w",
+        "arguments": [
+          "B",
+          "w"
+        ],
+        "argument_spans": [
+          [
+            44851,
+            44852
+          ],
+          [
+            44853,
+            44854
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c9"
+        ]
+      },
+      {
+        "region": "316",
+        "span": [
+          44949,
+          44953
+        ],
+        "source": "A, Y",
+        "arguments": [
+          "A",
+          "Y"
+        ],
+        "argument_spans": [
+          [
+            44949,
+            44950
+          ],
+          [
+            44952,
+            44953
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c1",
+          "c2"
+        ]
+      },
+      {
+        "region": "316",
+        "span": [
+          44954,
+          44958
+        ],
+        "source": "A, X",
+        "arguments": [
+          "A",
+          "X"
+        ],
+        "argument_spans": [
+          [
+            44954,
+            44955
+          ],
+          [
+            44957,
+            44958
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c1",
+          "c2"
+        ]
+      },
+      {
+        "region": "316",
+        "span": [
+          44959,
+          44963
+        ],
+        "source": "B, Y",
+        "arguments": [
+          "B",
+          "Y"
+        ],
+        "argument_spans": [
+          [
+            44959,
+            44960
+          ],
+          [
+            44962,
+            44963
+          ]
+        ],
+        "annotation_capable": true,
+        "candidates": [
+          "c1",
+          "c2"
+        ]
+      }
+    ],
+    "added": [],
+    "profile_change": "All retained hybrid hypotheses carry the explicit v1.1 profile; otherwise complete retained records compare equal.",
+    "candidate_definitions": {
+      "c1": {
+        "repository": "arithmetics",
+        "module": "realpns",
+        "macro": "decrealnum"
+      },
+      "c2": {
+        "repository": "mv",
+        "module": "sequence",
+        "macro": "seqExtend"
+      },
+      "c3": {
+        "repository": "arithmetics",
+        "module": "arithmetics",
+        "macro": "power"
+      },
+      "c4": {
+        "repository": "arithmetics",
+        "module": "comparith",
+        "macro": "comppower"
+      },
+      "c5": {
+        "repository": "arithmetics",
+        "module": "intarith",
+        "macro": "intpower"
+      },
+      "c6": {
+        "repository": "arithmetics",
+        "module": "natarith",
+        "macro": "natpower"
+      },
+      "c7": {
+        "repository": "arithmetics",
+        "module": "ratarith",
+        "macro": "ratpower"
+      },
+      "c8": {
+        "repository": "arithmetics",
+        "module": "realarith",
+        "macro": "realpower"
+      },
+      "c9": {
+        "repository": "mv",
+        "module": "equal",
+        "macro": "eq"
+      },
+      "c10": {
+        "repository": "mv",
+        "module": "sequence",
+        "macro": "seqfromto"
+      },
+      "c11": {
+        "repository": "arithmetics",
+        "module": "sumprod",
+        "macro": "Sumfromto"
+      },
+      "c12": {
+        "repository": "arithmetics",
+        "module": "arithmetics",
+        "macro": "atimes"
+      },
+      "c13": {
+        "repository": "arithmetics",
+        "module": "comparith",
+        "macro": "comptimes"
+      },
+      "c14": {
+        "repository": "arithmetics",
+        "module": "intarith",
+        "macro": "inttimes"
+      },
+      "c15": {
+        "repository": "arithmetics",
+        "module": "natarith",
+        "macro": "nattimes"
+      },
+      "c16": {
+        "repository": "arithmetics",
+        "module": "ratarith",
+        "macro": "rattimes"
+      },
+      "c17": {
+        "repository": "arithmetics",
+        "module": "realarith",
+        "macro": "realtimes"
+      },
+      "c18": {
+        "repository": "arithmetics",
+        "module": "arithmetics",
+        "macro": "aplus"
+      },
+      "c19": {
+        "repository": "arithmetics",
+        "module": "comparith",
+        "macro": "compplus"
+      },
+      "c20": {
+        "repository": "arithmetics",
+        "module": "intarith",
+        "macro": "intplus"
+      },
+      "c21": {
+        "repository": "arithmetics",
+        "module": "natarith",
+        "macro": "natplus"
+      },
+      "c22": {
+        "repository": "arithmetics",
+        "module": "ratarith",
+        "macro": "ratplus"
+      },
+      "c23": {
+        "repository": "arithmetics",
+        "module": "realarith",
+        "macro": "realplus"
+      },
+      "c24": {
+        "repository": "arithmetics",
+        "module": "comparith",
+        "macro": "compuminus"
+      },
+      "c25": {
+        "repository": "arithmetics",
+        "module": "intarith",
+        "macro": "intuminus"
+      },
+      "c26": {
+        "repository": "arithmetics",
+        "module": "integernumbers",
+        "macro": "negative"
+      },
+      "c27": {
+        "repository": "arithmetics",
+        "module": "realarith",
+        "macro": "realuminus"
+      }
+    }
+  },
+  "aggregation_probe": {
+    "before": {
+      "successful_pattern_associations": 3719,
+      "aggregation_seconds_instrumented": 0.17526451405137777,
+      "hypotheses": 2428
+    },
+    "after": {
+      "successful_pattern_associations": 3483,
+      "aggregation_seconds_instrumented": 0.1336213080212474,
+      "hypotheses": 2361,
+      "argument_cache": {
+        "hits": 27320,
+        "misses": 6693,
+        "maximum_region_entries": 285
+      }
+    }
+  },
+  "catalogue": {
+    "entries": 287,
+    "compiled": 272,
+    "statuses": {
+      "recognition-only": 37,
+      "annotation-capable": 235,
+      "unsupported": 15
+    },
+    "unsupported_reasons": {
+      "invisible_sequence_separator": 6,
+      "environment_or_conditional_template": 1,
+      "unsupported_sequence_template": 3,
+      "nonliteral_sequence_separator": 3,
+      "embedded_sequence_template": 2
+    }
+  },
+  "diagnostic_simplification": {
+    "original_artifact_preserved": "evaluation/hybrid_baseline_diagnostic.json",
+    "original_lines": 9880,
+    "approach": "Share original expressions and notation/provenance records; omit repeated generated regexes, scores and reason lists. Keep all 65 audited spans and every changed hypothesis."
+  },
+  "limitations": [
+    "No semantic accuracy claim; AST is not ground truth.",
+    "Three retained gained scopes have known unresolved precedence/scope concerns; other existing baseline limitations also remain.",
+    "No full precedence or function-arity inference; 4096 characters per argument, 32 sequence operands.",
+    "Nested sizing/alignment/escaped-delimiter arguments remain conservatively unsupported.",
+    "Region extraction and existing catalogue/compiler supported subset remain unchanged.",
+    "Cache is local to one mathematical region; no cross-document state.",
+    "No hybrid review, persistence or annotation application integration."
+  ],
+  "catalogue_sha256": "fce9fd44a5528ff77666b096b196e85b75d8c4d55e4ad5611ab483e3283ef738",
+  "reproduction": {
+    "instructions": "From the repository root, load and exec python_script below with Python 3.10. It reads this report and existing repository sources/data; it does not modify them. Profiling uses cProfile.Profile().runcall on the same callables.",
+    "before_matching_source": "HYBRID_PROFILE = \"hybrid-v1:explicit-groups;argument_chars=4096,sequence=32;no-head-group-cuts-or-precedence-inference\"\n\n\ndef _hybrid_argument(text, position, kind, closing=None):\n    \"\"\"Return bounded surface/content spans using existing TeX group readers.\"\"\"\n    from smglom_notation_extractor import read_group\n    from notation_catalog import (read_simple_tex_argument, _balanced, REGEX_TOKEN,\n                                  REGEX_LEXEME, REGEX_ARGUMENT_BOUNDARY)\n    window = text[position:position + 4096]\n    if not window:\n        return None\n    if kind == \"delimited\":\n        starts = {token.start() for token in REGEX_LEXEME.finditer(window)}\n        end = next((m.start() for m in re.finditer(closing, window)\n                    if m.start() in starts and _balanced(window[:m.start()])), None)\n        if end is None:\n            return None\n        left, right = position, position + end\n    elif window[0] == \"{\" or (kind == \"token\" and window[0] in \"([\"):\n        pairs = {\"{\": \"}\", \"(\": \")\", \"[\": \"]\"}\n        value, end = read_group(window, 0, window[0], pairs[window[0]])\n        if value is None:\n            return None\n        left, right = position + (window[0] == \"{\"), position + end - (window[0] == \"{\")\n    else:\n        value, end = read_simple_tex_argument(window, 0)\n        token = re.compile(REGEX_TOKEN).match(window)\n        if value is None or token is None or token.end() != end:\n            return None\n        left, right = position, position + end\n    surface = window[:end]\n    if not text[left:right].strip() or not _balanced(surface) or any(\n            REGEX_ARGUMENT_BOUNDARY.fullmatch(token.group()) for token in REGEX_LEXEME.finditer(surface)):\n        return None\n    return position, position + end, left, right\n\n\ndef _hybrid_match(text, pattern, start):\n    from notation_catalog import REGEX_SPACE, _balanced\n    space = re.compile(REGEX_SPACE)\n    if (text[start:start + 1] in {\"(\", \"[\"}\n            and (pattern[\"sequence\"] or pattern[\"match_parts\"][0][\"kind\"] == \"argument\")\n            and re.search(r\"(?:\\\\[A-Za-z]+|[^\\W_]+)\\s*$\", text[:start])):\n        return None\n    position, captures = start, {}\n    if pattern[\"sequence\"]:\n        arguments = []\n        while len(arguments) < 32:\n            argument = _hybrid_argument(text, position, \"token\")\n            if argument is None:\n                return None\n            arguments.append(argument)\n            position = argument[1]\n            separator = re.compile(pattern[\"separator_regex\"]).match(text, space.match(text, position).end())\n            if separator is None or len(arguments) == 32:\n                break\n            position = space.match(text, separator.end()).end()\n        if len(arguments) < 2:\n            return None\n    else:\n        parts = pattern[\"match_parts\"]\n        for index, part in enumerate(parts):\n            position = space.match(text, position).end()\n            if part[\"kind\"] == \"literal\":\n                literal = re.compile(part[\"regex\"]).match(text, position)\n                if literal is None:\n                    return None\n                position = literal.end()\n                continue\n            closing = parts[index + 1][\"regex\"] if part[\"argument_kind\"] == \"delimited\" else None\n            argument = _hybrid_argument(text, position, part[\"argument_kind\"], closing)\n            if argument is None:\n                return None\n            slot = part[\"slot\"]\n            if slot in captures and text[argument[0]:argument[1]] != text[captures[slot][0]:captures[slot][1]]:\n                return None\n            captures.setdefault(slot, argument)\n            position = argument[1]\n        arguments = [captures[slot] for slot in pattern[\"slots\"]]\n    return (position, arguments) if _balanced(text[start:position]) else None\n\n\ndef find_hybrid_occurrences(source, patterns, file=None):\n    \"\"\"Detect compiled notation, reading explicit balanced arguments without an AST.\"\"\"\n    if any(p[\"regex\"] and \"match_parts\" not in p for p in patterns):\n        raise ValueError(\"Recompile notation to obtain the hybrid match plan\")\n    return _find_notation_occurrences(source, patterns, file, hybrid=True)\n\n\ndef _find_notation_occurrences(source, patterns, file, hybrid=False):\n    from notation_catalog import REGEX_FLAT, REGEX_LEXEME, REGEX_ARGUMENT_BOUNDARY, REGEX_PROFILE\n    if any(pattern.get(\"profile\") != REGEX_PROFILE for pattern in patterns):\n        raise ValueError(\"Regex profile mismatch; recompile patterns for the current matcher\")\n    unbrace = re.compile(r\"\\{(?P<value>\" + REGEX_FLAT + r\")\\}\")\n    occurrences = {}\n    for number, region in enumerate(extract_math_regions(source), 1):\n        text, base = region[\"text\"], region[\"start\"]\n        tokens = list(REGEX_LEXEME.finditer(text))\n        starts = {token.start() for token in tokens}\n        ends = {token.end() for token in tokens}\n        for pattern in patterns:\n            if not pattern[\"regex\"]:\n                continue\n            if not hybrid:\n                compiled = re.compile(pattern[\"regex\"])\n            # Trying token starts preserves overlapping occurrences. finditer\n            # alone would skip a second match starting inside a first one.\n            for position in sorted(starts):\n                if hybrid:\n                    match = _hybrid_match(text, pattern, position)\n                    if match is None or match[0] not in ends:\n                        continue\n                    finish, arguments_with_spans = match\n                    captures = [(a, b) for a, b, _, _ in arguments_with_spans]\n                    argument_spans = [(base + a, base + b) for _, _, a, b in arguments_with_spans]\n                else:\n                    match = compiled.match(text, position)\n                    if match is None or match.end() not in ends:\n                        continue\n                    finish = match.end()\n                    if pattern[\"sequence\"]:\n                        captures = [item.span(\"item\") for item in re.finditer(\n                            pattern[\"sequence_item_regex\"], match.group(\"sequence\"))]\n                        captures = [(a + match.start(\"sequence\"), b + match.start(\"sequence\"))\n                                    for a, b in captures]\n                    else:\n                        captures = [match.span(\"slot\" + str(slot)) for slot in pattern[\"slots\"]]\n                    argument_spans = []\n                    for left, right in captures:\n                        braced = unbrace.fullmatch(text[left:right])\n                        if braced is not None:\n                            left, right = left + braced.start(\"value\"), left + braced.end(\"value\")\n                        argument_spans.append((base + left, base + right))\n                arguments = [source[left:right] for left, right in argument_spans]\n                if not hybrid:\n                    # Validate masked captures rather than original comment text.\n                    masked_arguments = [text[left - base:right - base] for left, right in argument_spans]\n                    if any(not argument.strip() or any(REGEX_ARGUMENT_BOUNDARY.fullmatch(token.group())\n                           for token in REGEX_LEXEME.finditer(argument)) for argument in masked_arguments):\n                        continue\n                start, end = base + position, base + finish\n                argument_slots = ([1] * len(arguments) if pattern[\"sequence\"] else pattern[\"slots\"])\n                key = (start, end, tuple(argument_spans), tuple(argument_slots), pattern[\"sequence\"])\n                if key not in occurrences:\n                    line, column, _ = _source_location(source, start)\n                    occurrences[key] = {\n                        \"file\": str(file) if file is not None else None,\n                        \"region\": number, \"math_region_start\": base,\n                        \"original_expression\": source[base:base + len(text)],\n                        \"start\": start, \"end\": end, \"line\": line, \"column\": column,\n                        \"matched_source\": source[start:end], \"arguments\": arguments,\n                        \"argument_spans\": argument_spans, \"argument_slots\": argument_slots,\n                        \"argument_surfaces\": [source[base + a:base + b] for a, b in captures],\n                        \"semantic_candidates\": [],\n                        \"annotation_ready\": False, \"ambiguous\": False,\n                        \"reasons\": [], \"patterns\": []}\n                occurrence = occurrences[key]\n                entry = pattern[\"entry\"]\n                candidate = {key: entry.get(key) for key in (\"repository\", \"module\", \"macro\")}\n                if candidate[\"macro\"] and candidate not in occurrence[\"semantic_candidates\"]:\n                    occurrence[\"semantic_candidates\"].append(candidate)\n                occurrence[\"patterns\"].append({key: pattern[key] for key in (\n                    \"pattern_id\", \"template\", \"regex\", \"status\", \"reasons\", \"specificity\", \"score\")})\n                occurrence[\"patterns\"][-1][\"provenance\"] = {\n                    key: entry.get(key) for key in (\"repository\", \"module\", \"macro\", \"file\", \"line\")}\n                if hybrid:\n                    occurrence.update(method=\"hybrid\", matching_profile=HYBRID_PROFILE, compiler_profile=REGEX_PROFILE)\n                    occurrence[\"patterns\"][-1][\"reasons\"] = [\n                        \"balanced_explicit_arguments\", \"no_precedence_validation\",\n                        *[r for r in pattern[\"reasons\"] if r not in {\"flat_lexical_scope_only\", \"nesting_unsupported\", \"no_precedence_validation\"}]]\n                occurrence[\"annotation_ready\"] |= pattern[\"status\"] == \"annotation-capable\"\n                occurrence[\"ambiguous\"] = len(occurrence[\"semantic_candidates\"]) > 1\n                occurrence[\"reasons\"] = list(dict.fromkeys(\n                    occurrence[\"reasons\"] + occurrence[\"patterns\"][-1][\"reasons\"]\n                    + ([\"multiple_semantic_identities\"] if occurrence[\"ambiguous\"] else [])))\n    scopes = {}\n    for occurrence in occurrences.values():\n        scopes.setdefault((occurrence[\"start\"], occurrence[\"end\"]), []).append(occurrence)\n    for hypotheses in scopes.values():\n        if len(hypotheses) > 1:\n            for occurrence in hypotheses:\n                occurrence[\"ambiguous\"] = True\n                occurrence[\"reasons\"].append(\"competing_argument_bindings\")\n    return list(occurrences.values())\n\n\n",
+    "python_script": "\"\"\"Matching-only comparison on one shared source/catalogue; no review or application.\"\"\"\nimport sys, json, hashlib, tempfile\nfrom pathlib import Path\nfrom collections import defaultdict, Counter\nfrom time import perf_counter\nsys.path.insert(0,str(Path.cwd()/'src'))\nfrom notation_catalog import build_catalog,compile_regex_catalog,annotation_candidates,build_expression_config,REGEX_PROFILE\nfrom smglom_notation_extractor import scan_available_smglom\nfrom expression_document import find_regex_occurrences,find_hybrid_occurrences,extract_math_regions,parse_math_regions,HYBRID_PROFILE\nfrom expression_parser import NotationRegistry\nfrom evaluate_workflow import _candidate_matches\npaper=Path('papers/1910.06709/zufallsvariablen.de.tex')\nsource=paper.read_bytes().decode('utf-8')\nregions=extract_math_regions(source)\nrecords=scan_available_smglom(quiet=True)\nentries=build_catalog(records)\nstarted=perf_counter();patterns=compile_regex_catalog(entries);compilation_seconds=perf_counter()-started\n\ndef identity(c):return tuple(c.get(k) for k in ('repository','module','macro'))\ndef rows(items,capable=False):\n    return [{'region':o['region'],'start':o['start'],'end':o['end'],'arguments':o['arguments'],\n             'identity':identity(p['provenance']),'annotation_ready':p['status']=='annotation-capable'}\n            for o in items for p in o['patterns'] if p['provenance'].get('macro')\n            and (not capable or p['status']=='annotation-capable')]\ndef scopes(items):\n    grouped=defaultdict(lambda:{'candidates':set(),'arguments':set()})\n    for r in items:\n        grouped[r['start'],r['end']]['candidates'].add(r['identity'])\n        grouped[r['start'],r['end']]['arguments'].add(tuple(r['arguments']))\n    return grouped\ndef metrics(items):\n    grouped=scopes(items)\n    return {'total_regions':len(regions),'regions_with_candidates':len({r['region'] for r in items}),\n            'regions_with_annotation_capable_candidates':len({r['region'] for r in items if r['annotation_ready']}),\n            'unique_source_spans':len(grouped),\n            'candidate_span_associations':len({(r['start'],r['end'],r['identity']) for r in items}),\n            'candidate_binding_associations':len({(r['start'],r['end'],tuple(r['arguments']),r['identity']) for r in items}),\n            'ambiguous_source_scopes':sum(len(v['candidates'])>1 or len(v['arguments'])>1 for v in grouped.values())}\n\n\nconfig_path=Path('expression-config.example.json')\nconfig=build_expression_config(json.loads(config_path.read_text(encoding='utf-8-sig')),records)\nregistry=NotationRegistry.from_config(config);candidates=annotation_candidates(entries)\ndef ast_match():\n    parsed=parse_math_regions(source,registry,paper)\n    output=[]\n    for n,region in enumerate(parsed,1):\n        if region.tree is not None:\n            for m in _candidate_matches(region,candidates,registry):\n                output.append({'region':n,'start':m['source_start'],'end':m['source_end'],'arguments':m['arguments'],'identity':identity(m),'annotation_ready':True})\n    return output\n\nimport expression_document as document\nreport=json.loads(Path('evaluation/hybrid_quality_verification.json').read_text(encoding='utf-8'))\nnamespace=dict(vars(document));exec(report['reproduction']['before_matching_source'],namespace)\nfunctions={'regex':lambda:find_regex_occurrences(source,patterns,paper),'hybrid_before':lambda:namespace['find_hybrid_occurrences'](source,patterns,paper),'hybrid_after':lambda:find_hybrid_occurrences(source,patterns,paper),'ast':ast_match}\nfrom statistics import median\nfrom time import perf_counter\noutputs={name:fn() for name,fn in functions.items()}\ntimes={name:[] for name in functions}\nfor run in range(5):\n    names=list(functions);names=names[run%len(names):]+names[:run%len(names)]\n    for name in names:\n        start=perf_counter();actual=functions[name]();times[name].append(perf_counter()-start)\n        assert actual==outputs[name]\nfor name,values in times.items():\n    items=outputs[name];all_rows=items if name=='ast' else rows(items);capable=items if name=='ast' else rows(items,True)\n    print(name,{'runs':5,'warmups':1,'median':median(values),'minimum':min(values),'maximum':max(values),'all_candidates':metrics(all_rows),'annotation_capable':metrics(capable)})\n    digest=hashlib.sha256(json.dumps(items,ensure_ascii=False,sort_keys=True,default=str).encode()).hexdigest()\n    assert digest==report['metrics'][name]['output_sha256']\n"
+  },
+  "verification": {
+    "command": "py -3.10 -B -m unittest discover -s tests -v",
+    "tests": 348,
+    "seconds": 47.628,
+    "failures": 0,
+    "errors": 0,
+    "git_diff_check": "passed",
+    "audit_span_and_argument_offsets": "passed",
+    "embedded_reproduction_all_four_output_hashes": "passed",
+    "existing_50_research_data_and_diagnostic_hashes": "unchanged",
+    "phase_production_lines": {
+      "added": 41,
+      "removed": 13
+    },
+    "phase_test_lines": {
+      "added": 25,
+      "removed": 0
+    }
+  }
+}
