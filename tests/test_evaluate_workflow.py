@@ -10,6 +10,10 @@ sys.path.insert(0, str(ROOT / "src"))
 from evaluate_workflow import DEFAULT_EVALUATION_PAPERS, GOLD_FILE, _output_sanity, evaluate
 
 
+from ast_test_helpers import development_catalogue
+
+
+@development_catalogue
 class TestWorkflowEvaluation(unittest.TestCase):
     def test_manual_gold_set_is_real_and_not_parser_generated(self):
         gold = json.loads(GOLD_FILE.read_text(encoding="utf-8"))

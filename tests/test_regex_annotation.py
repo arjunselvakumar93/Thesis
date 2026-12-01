@@ -25,6 +25,10 @@ import apply_annotations
 from review_scope import build_review_scopes, render_review_scope
 
 
+from ast_test_helpers import development_catalogue
+
+
+@development_catalogue
 class TestRegexAnnotation(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -439,7 +443,7 @@ class TestRegexAnnotation(unittest.TestCase):
                  patch.object(review_workflow, "find_generic_candidates", return_value=[entry]), \
                  patch.object(review_workflow, "run_generic_review") as run, redirect_stdout(io.StringIO()):
                 review_workflow.main()
-                run.assert_called_once_with("division", [entry])
+                run.assert_called_once_with("division", [entry], compact=True)
         with patch.object(sys, "argv", ["review_workflow.py", "--method", "unknown"]), \
              self.assertRaisesRegex(ValueError, "ast, regex or hybrid"):
             review_workflow.main()
@@ -741,6 +745,104 @@ class TestRegexAnnotation(unittest.TestCase):
                 self.assertTrue(run.call_args.kwargs["preview"])
         with self.assertRaisesRegex(ValueError, "regex or hybrid"):
             find_regex_review_matches("unused", self.patterns, method="unknown")
+
+    def test_exact_expression_search_is_generic_repeated_and_preserves_ambiguity(self):
+        cases = (r"\frac{a}{b}", r"\frac{1}{36}", r"\sqrt{x}", r"\sqrt[3]{x}", "x^2", "a+b")
+        with tempfile.TemporaryDirectory() as directory:
+            paper = Path(directory, "paper.tex")
+            for method in ("ast", "regex", "hybrid"):
+                for query in cases:
+                    with self.subTest(method=method, query=query):
+                        source = "Before\n$" + query + "$\n$" + query + "$\nAfter"
+                        paper.write_text(source, encoding="utf-8")
+                        source = paper.read_bytes().decode("utf-8")
+                        with patch.object(review_workflow, "scan_available_smglom", return_value=self.records), \
+                             patch("review_scope.build_review_scopes", wraps=build_review_scopes) as build, \
+                             patch.object(review_workflow, "save_decisions") as save, redirect_stdout(io.StringIO()) as output:
+                            count = review_workflow.run_generic_review(query, [], paper, method=method, preview=True,
+                                                                      compact=True, decision_file=Path(directory, "review.json"))
+                        self.assertGreater(count, 0)
+                        save.assert_not_called()
+                        matches = build.call_args.args[0]
+                        self.assertEqual(len({(m["source_start"], m["source_end"]) for m in matches}), 2)
+                        self.assertTrue(all(source[m["source_start"]:m["source_end"]] == query for m in matches))
+                        self.assertIn("Query mode: exact source expression", output.getvalue())
+                        if query.startswith(r"\frac"):
+                            scopes = build_review_scopes(matches, (), include_structural=True)
+                            self.assertTrue(all(len(s.semantic_candidates) > 1 for s in scopes))
+
+    def test_expression_queries_do_not_normalize_or_match_partial_tokens(self):
+        from expression_document import find_source_expression_spans
+        with tempfile.TemporaryDirectory() as directory:
+            paper = Path(directory, "paper.tex")
+            paper.write_text(r"$xy$ $a+b$ $\fraction{u}{v}$ % $\frac{x}{y}$", encoding="utf-8")
+            for query in ("x", "a + b", r"\frac", r"\frac{x}{y}"):
+                self.assertEqual(find_source_expression_spans(paper, query), [])
+            for method in ("ast", "regex", "hybrid"):
+                with self.subTest(method=method), \
+                     patch.object(review_workflow, "scan_available_smglom", return_value=self.records), \
+                     redirect_stdout(io.StringIO()) as output:
+                    self.assertEqual(review_workflow.run_generic_review("a + b", [], paper, method=method,
+                                                                       preview=True, compact=True), 0)
+                    self.assertEqual(review_workflow.run_generic_review("a + b", [p["entry"] for p in self.select("aplus")],
+                                                                       paper, method=method, preview=True, compact=True), 0)
+                self.assertIn("preserve spelling and whitespace", output.getvalue())
+
+    def test_nested_expression_search_explains_pure_regex_limits_without_ast_fallback(self):
+        with tempfile.TemporaryDirectory() as directory:
+            paper = Path(directory, "paper.tex")
+            query = r"\frac{\sqrt{x}}{y}"
+            paper.write_text("$" + query + "$", encoding="utf-8")
+            failure = AssertionError("AST fallback invoked")
+            for method in ("regex", "hybrid"):
+                with self.subTest(method=method), \
+                     patch("expression_document.parse_papers", side_effect=failure), \
+                     patch("expression_document.find_ast_occurrences", side_effect=failure), \
+                     patch("expression_parser.ExpressionParser.parse", side_effect=failure), \
+                     patch.object(review_workflow, "scan_available_smglom", return_value=self.records), \
+                     redirect_stdout(io.StringIO()) as output:
+                    count = review_workflow.run_generic_review(query, [], paper, method=method, preview=True, compact=True)
+                self.assertEqual(count > 0, method == "hybrid")
+                if method == "regex":
+                    self.assertIn("Exact source occurs at 1 mathematical location", output.getvalue())
+                    self.assertIn("no fallback was used", output.getvalue())
+
+    def test_ast_macro_search_uses_all_actual_notation_variants(self):
+        with tempfile.TemporaryDirectory() as directory:
+            paper = Path(directory, "paper.tex")
+            paper.write_text(r"$a/b$ $\frac{x}{y}$", encoding="utf-8")
+            entries = [p["entry"] for p in self.select("adivide")]
+            with patch.object(review_workflow, "scan_available_smglom", return_value=self.records), \
+                 patch("review_scope.build_review_scopes", wraps=build_review_scopes) as build, redirect_stdout(io.StringIO()):
+                review_workflow.run_generic_review("adivide", entries, paper, preview=True, compact=True)
+            self.assertEqual({m["source_expression"] for m in build.call_args.args[0]}, {"a/b", r"\frac{x}{y}"})
+
+    def test_exact_expression_decisions_keep_raw_offsets_and_apply_independently(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            paper = root / "paper.tex"
+            query = r"\frac{a}{b}"
+            original = ("Before α\r\n$" + query + "$\r\nAfter\n").encode("utf-8")
+            for method in ("ast", "regex", "hybrid"):
+                with self.subTest(method=method):
+                    paper.write_bytes(original)
+                    destination = root / (method + ".json")
+                    with patch.object(review_workflow, "scan_available_smglom", return_value=self.records), \
+                         patch("builtins.input", side_effect=["1", "a"]), redirect_stdout(io.StringIO()):
+                        review_workflow.run_generic_review(query, [], paper, method=method, compact=True,
+                                                          range_selection=False, decision_file=destination)
+                    decision = json.loads(destination.read_text(encoding="utf-8"))[0]
+                    source = original.decode("utf-8")
+                    self.assertEqual(source[decision["start"]:decision["end"]], query)
+                    validated = apply_annotations.validate_decisions([decision], self.records, paper)
+                    self.assertEqual(len(validated["valid"]), 1)
+                    output = root / (method + "-out")
+                    apply_annotations.prepare_output_folder(paper, output)
+                    apply_annotations.apply_annotations(apply_annotations.materialize_valid_decisions(validated), output_dir=output)
+                    expected = source[:decision["start"]] + decision["semantic_suggestion"] + source[decision["end"]:]
+                    expected = apply_annotations.insert_required_modules(expected, {(decision["semantic_repository"], decision["semantic_module"])})
+                    self.assertEqual((output / paper.name).read_bytes(), expected.encode("utf-8"))
+                    self.assertEqual(paper.read_bytes(), original)
 
 
 if __name__ == "__main__":

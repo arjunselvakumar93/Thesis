@@ -32,7 +32,23 @@ def render(source, decisions):
     return result, plan, failures, count
 
 
+from ast_test_helpers import development_catalogue
+
+
+@development_catalogue
 class TestApplicationPlan(unittest.TestCase):
+    def test_command_boundary_is_preserved_for_root_and_nested_constants(self):
+        for source, decisions, expected in (
+            ("?x", [decision("?x", "?", r"\constant", "constant")], r"\constant{}x"),
+            ("?x", [decision("?x", "?x", r"\outer{?x}", "outer"),
+                     decision("?x", "?", r"\constant", "constant")], r"\outer{\constant{}x}"),
+            ("?+x", [decision("?+x", "?", r"\constant", "constant")], r"\constant+x"),
+        ):
+            result, _, failures, count = render(source, decisions)
+            self.assertEqual(result, expected)
+            self.assertFalse(failures)
+            self.assertEqual(count, len(decisions))
+
     def test_repeated_child_source_is_blocked_instead_of_annotating_wrong_occurrence(self):
         source = "(a+b)+(a+b)"
         parent = decision(source, source, r"\outer{(a+b)}{(a+b)}", "outer", 0)
@@ -128,7 +144,7 @@ class TestApplicationPlan(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory)
             paper = output / "paper.tex"
-            paper.write_text(source, encoding="utf-8")
+            paper.write_bytes(source.encode("utf-8"))
             with patch.object(apply_annotations, "OUTPUT_DIR", output):
                 first = apply_annotations.apply_annotations([item], return_report=True)
                 first_text = paper.read_text(encoding="utf-8")

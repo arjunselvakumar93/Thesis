@@ -23,7 +23,39 @@
     "expected_annotation": null,
     "reviewer": null,
     "verified_at": null,
-    "review_instructions": "Source-region offsets are locators only, not gold scope targets. Independently annotate all intended scopes and complete arguments; list acceptable semantic identities and alternatives, or mark negative/ambiguous/unresolved status. Duplicate records for multiple targets. Complete the legacy gold fields and reviewer sign-off before treating this incomplete packet as gold; do not run it through an accuracy scorer while targets are null."
+    "review_instructions": "Source-region offsets are locators only, not gold scope targets. Independently annotate all intended scopes and complete arguments; list acceptable semantic identities and alternatives, or mark negative/ambiguous/unresolved status. Duplicate records for multiple targets. Complete the legacy gold fields and reviewer sign-off before treating this incomplete packet as gold; do not run it through an accuracy scorer while targets are null.",
+    "context_start": 1,
+    "context_end": 689,
+    "context_before": "documentclass{article}\n\\begin{document}\nText a+b*c outside math must not be parsed.\n$",
+    "context_after": "$\n$a-b$\n$a*b$\n$a/b$\n$a+b*c$\n$(a+b)*c$\n$a*b+c$\n$a+b-c$\n$a-b-c$\n$a+(b-c)$\n$(a+b)-c$\n$x^2$\n$x_i$\n$x_i^2$\n$x^2_i$\n$x^{n+1}$\n$x_{i+1}$\n$\\frac{a+b}{c-d}$\n$\\sqrt{x^2+y^2}$\n$\\aplus{a,b}*c$\n$a+\\aplus{b,c}$\n$\\aplus{a,b*c}-\\frac{x}{y}$\n$\\notequal{a}{0}$\n$\\eq{x,y}$\n$A\\wedge B$\n$A\\land B$\n$A\\wedge(B\\vee C)$\n$(A\\wedge B)\\vee C$\n$A\\cup B$\n$A\\cap B$\n$A\\cup(B\\cap C)$\n$(A\\cup B)\\cap C$\n$x\\in A$\n$A\\subseteq B$\n$\\mathcal{P}(X)$\n$\\mathfrak{P}(X)$\n$\\frac{x_i^2+a*b}{\\sqrt{c-d}} = y^{n+1}$\n$a+b*c-d/e$\n$(a+b*c)/(d-e*f)$\n$A\\cup(B\\cap(C\\cup D))$\n$A\\wedge(B\\vee(C\\wedge D))$\n$f(x^2+a*b)+g(y)$\n$g(a,b)$\n$\\frac{a+b*c}{d-e} +",
+    "blind_review": null,
+    "reviewer_confirmed": null,
+    "source_region_verified": null,
+    "scope_inventory_complete": null,
+    "semantic_inventory_complete": null,
+    "negative_case": null,
+    "review_notes": null,
+    "evaluation_protocol": {
+      "status": "specified_before_labelling; no scores calculated",
+      "blind_stage": "Review only the source packet, surrounding document and actual SMGloM definitions. Do not expose model matches, rankings or prior review decisions until reviewer sign-off.",
+      "admission": "Require matching source hash, independently checked source-region boundaries, exhaustive intended-scope inventory, reviewer identity, verification date, blind_review=true and reviewer_confirmed=true. Null targets remain unknown, never negative. Duplicate a source record for additional target scopes; preserve acceptable binding alternatives.",
+      "units": "Scopes are unique (file,start,end) half-open Python character spans into original UTF-8-decoded bytes, preserving whitespace. Argument bindings are ordered source spans. Semantic identities are (repository,module,macro), never macro spelling alone.",
+      "scope_targets": "The human defines the intended structural/annotation scope inventory independently of parser trees. Semantic mapping availability is labelled separately. Negative regions explicitly have no intended targets; incomplete/unresolved structural inventories are excluded and counted separately.",
+      "metrics": {
+        "scope_precision": "Exact predicted review-eligible spans intersecting verified reference spans / all unique predicted spans inside exhaustively reviewed regions. Unmatched predictions in verified negative regions are false positives.",
+        "scope_recall": "Exact recovered reference spans / all verified reference spans in those same regions. Missed scopes are false negatives.",
+        "scope_f1": "2*TP/(2*TP+FP+FN). All zero denominators are reported as undefined with counts, not invented percentages.",
+        "argument_accuracy": "Among exact-scope predictions with verified complete reference arguments, proportion whose ordered argument spans equal an acceptable binding. Report this conditional denominator and separately report gold targets recovered with a correct binding / all argument-labelled gold targets.",
+        "candidate_precision": "Correct identity-span associations with an acceptable argument binding / all retrieved associations in scope- and semantics-exhaustive reviewed regions. Invalid scopes/bindings/identities and proposals in verified no-mapping regions are false positives. Do not penalize candidates against incomplete alternative lists.",
+        "candidate_recall": "Recovered acceptable identity-span associations / all independently verified acceptable identity-span associations. Also report target-level any-valid-candidate hit rate so mutually acceptable meanings are not confused with a requirement to choose all alternatives.",
+        "top_1_accuracy": "Targets whose first candidate at the exact scope/binding is an acceptable identity / all verified semantic-positive target scopes. Missing/wrong scopes count as misses. Use the existing ranker with document context, no gold labels or evaluation decision history, and no macro-query filtering.",
+        "top_3_accuracy": "Same denominator and rules as top-1; any acceptable identity in the first three succeeds.",
+        "mean_reciprocal_rank": "Mean reciprocal rank of the first acceptable identity at the exact scope/binding across all verified semantic-positive targets; zero for missing targets/candidates."
+      },
+      "statuses": "Report known, finite verified ambiguous alternatives, unsupported, verified no-mapping, unresolved and pending separately. Ambiguous positives accept any verified alternative for ranking. Unresolved/pending meanings are excluded from semantic scores, never silently treated as negatives; verified no-mapping cases contribute false-proposal/abstention counts.",
+      "partitions": "All current records are development cases. Independent labels on development inputs do not make those inputs unseen. Freeze separately sourced unseen papers and their labels before any tuning.",
+      "comparison": "Use the same labelled cases, source hashes, catalogue and eligibility criteria for all methods. Distinguish raw matching from actual review eligibility, document existing protection-policy differences, deduplicate overlapping hypotheses by scope/binding/identity, and never use AST or another method as gold."
+    }
   },
   {
     "document_id": "general_math_expressions",
@@ -48,7 +80,18 @@
     "should_propose": null,
     "expected_annotation": null,
     "reviewer": null,
-    "verified_at": null
+    "verified_at": null,
+    "context_start": 1,
+    "context_end": 835,
+    "context_before": "documentclass{article}\n\\begin{document}\nText a+b*c outside math must not be parsed.\n$a+b$\n$a-b$\n$a*b$\n$a/b$\n$a+b*c$\n$(a+b)*c$\n$a*b+c$\n$a+b-c$\n$a-b-c$\n$a+(b-c)$\n$(a+b)-c$\n$x^2$\n$x_i$\n$x_i^2$\n$x^2_i$\n$x^{n+1}$\n$x_{i+1}$\n$",
+    "context_after": "$\n$\\sqrt{x^2+y^2}$\n$\\aplus{a,b}*c$\n$a+\\aplus{b,c}$\n$\\aplus{a,b*c}-\\frac{x}{y}$\n$\\notequal{a}{0}$\n$\\eq{x,y}$\n$A\\wedge B$\n$A\\land B$\n$A\\wedge(B\\vee C)$\n$(A\\wedge B)\\vee C$\n$A\\cup B$\n$A\\cap B$\n$A\\cup(B\\cap C)$\n$(A\\cup B)\\cap C$\n$x\\in A$\n$A\\subseteq B$\n$\\mathcal{P}(X)$\n$\\mathfrak{P}(X)$\n$\\frac{x_i^2+a*b}{\\sqrt{c-d}} = y^{n+1}$\n$a+b*c-d/e$\n$(a+b*c)/(d-e*f)$\n$A\\cup(B\\cap(C\\cup D))$\n$A\\wedge(B\\vee(C\\wedge D))$\n$f(x^2+a*b)+g(y)$\n$g(a,b)$\n$\\frac{a+b*c}{d-e} + \\sqrt{x^2+y^2}$\n$\\left(a+b\\right)*c$\n$x-R$\n$-\\frac{B}{2} - z$\n$\\frac{B^2}{4} - C$\n$1 - z^2$\n$u^2 - v^2$\n$\\sqrt{3} - \\sqrt{2}$\n$+\\frac{B^2}{4} - \\",
+    "blind_review": null,
+    "reviewer_confirmed": null,
+    "source_region_verified": null,
+    "scope_inventory_complete": null,
+    "semantic_inventory_complete": null,
+    "negative_case": null,
+    "review_notes": null
   },
   {
     "document_id": "general_math_expressions",
@@ -73,7 +116,18 @@
     "should_propose": null,
     "expected_annotation": null,
     "reviewer": null,
-    "verified_at": null
+    "verified_at": null,
+    "context_start": 1,
+    "context_end": 1028,
+    "context_before": "documentclass{article}\n\\begin{document}\nText a+b*c outside math must not be parsed.\n$a+b$\n$a-b$\n$a*b$\n$a/b$\n$a+b*c$\n$(a+b)*c$\n$a*b+c$\n$a+b-c$\n$a-b-c$\n$a+(b-c)$\n$(a+b)-c$\n$x^2$\n$x_i$\n$x_i^2$\n$x^2_i$\n$x^{n+1}$\n$x_{i+1}$\n$\\frac{a+b}{c-d}$\n$\\sqrt{x^2+y^2}$\n$\\aplus{a,b}*c$\n$a+\\aplus{b,c}$\n$\\aplus{a,b*c}-\\frac{x}{y}$\n$\\notequal{a}{0}$\n$\\eq{x,y}$\n$A\\wedge B$\n$A\\land B$\n$A\\wedge(B\\vee C)$\n$(A\\wedge B)\\vee C$\n$A\\cup B$\n$A\\cap B$\n$A\\cup(B\\cap C)$\n$(A\\cup B)\\cap C$\n$x\\in A$\n$A\\subseteq B$\n$\\mathcal{P}(X)$\n$\\mathfrak{P}(X)$\n$",
+    "context_after": "$\n$a+b*c-d/e$\n$(a+b*c)/(d-e*f)$\n$A\\cup(B\\cap(C\\cup D))$\n$A\\wedge(B\\vee(C\\wedge D))$\n$f(x^2+a*b)+g(y)$\n$g(a,b)$\n$\\frac{a+b*c}{d-e} + \\sqrt{x^2+y^2}$\n$\\left(a+b\\right)*c$\n$x-R$\n$-\\frac{B}{2} - z$\n$\\frac{B^2}{4} - C$\n$1 - z^2$\n$u^2 - v^2$\n$\\sqrt{3} - \\sqrt{2}$\n$+\\frac{B^2}{4} - \\frac{B^2}{4}$\n$x^2 + Bx + C = (x-R)(x-S)$\n$a \\neq b$\n$a = b+c$\n$R=S=T$\n$50\\%$\n$\\#$\n$a+b$ % comment with $ignored$\n$2x + 3y$\n$(a+b)(c-d)$\n$\\sum_{i=1}^{n} a_i$\n$\\int_0^1 f(x)\\,dx$\n\\end{document}\n",
+    "blind_review": null,
+    "reviewer_confirmed": null,
+    "source_region_verified": null,
+    "scope_inventory_complete": null,
+    "semantic_inventory_complete": null,
+    "negative_case": null,
+    "review_notes": null
   },
   {
     "document_id": "general_math_expressions",
@@ -98,7 +152,18 @@
     "should_propose": null,
     "expected_annotation": null,
     "reviewer": null,
-    "verified_at": null
+    "verified_at": null,
+    "context_start": 1,
+    "context_end": 789,
+    "context_before": "documentclass{article}\n\\begin{document}\nText a+b*c outside math must not be parsed.\n$a+b$\n$a-b$\n$a*b$\n$a/b$\n$a+b*c$\n$(a+b)*c$\n$a*b+c$\n$a+b-c$\n$a-b-c$\n$a+(b-c)$\n$(a+b)-c$\n$x^2$\n$x_i$\n$",
+    "context_after": "$\n$x^2_i$\n$x^{n+1}$\n$x_{i+1}$\n$\\frac{a+b}{c-d}$\n$\\sqrt{x^2+y^2}$\n$\\aplus{a,b}*c$\n$a+\\aplus{b,c}$\n$\\aplus{a,b*c}-\\frac{x}{y}$\n$\\notequal{a}{0}$\n$\\eq{x,y}$\n$A\\wedge B$\n$A\\land B$\n$A\\wedge(B\\vee C)$\n$(A\\wedge B)\\vee C$\n$A\\cup B$\n$A\\cap B$\n$A\\cup(B\\cap C)$\n$(A\\cup B)\\cap C$\n$x\\in A$\n$A\\subseteq B$\n$\\mathcal{P}(X)$\n$\\mathfrak{P}(X)$\n$\\frac{x_i^2+a*b}{\\sqrt{c-d}} = y^{n+1}$\n$a+b*c-d/e$\n$(a+b*c)/(d-e*f)$\n$A\\cup(B\\cap(C\\cup D))$\n$A\\wedge(B\\vee(C\\wedge D))$\n$f(x^2+a*b)+g(y)$\n$g(a,b)$\n$\\frac{a+b*c}{d-e} + \\sqrt{x^2+y^2}$\n$\\left(a+b\\right)*c$\n$x-R$\n$-\\frac{B}{2} - z$\n$\\frac{B^2}{4} - C$\n$1 - z^2$\n$u^2 - ",
+    "blind_review": null,
+    "reviewer_confirmed": null,
+    "source_region_verified": null,
+    "scope_inventory_complete": null,
+    "semantic_inventory_complete": null,
+    "negative_case": null,
+    "review_notes": null
   },
   {
     "document_id": "general_math_expressions",
@@ -123,7 +188,18 @@
     "should_propose": null,
     "expected_annotation": null,
     "reviewer": null,
-    "verified_at": null
+    "verified_at": null,
+    "context_start": 1,
+    "context_end": 852,
+    "context_before": "documentclass{article}\n\\begin{document}\nText a+b*c outside math must not be parsed.\n$a+b$\n$a-b$\n$a*b$\n$a/b$\n$a+b*c$\n$(a+b)*c$\n$a*b+c$\n$a+b-c$\n$a-b-c$\n$a+(b-c)$\n$(a+b)-c$\n$x^2$\n$x_i$\n$x_i^2$\n$x^2_i$\n$x^{n+1}$\n$x_{i+1}$\n$\\frac{a+b}{c-d}$\n$",
+    "context_after": "$\n$\\aplus{a,b}*c$\n$a+\\aplus{b,c}$\n$\\aplus{a,b*c}-\\frac{x}{y}$\n$\\notequal{a}{0}$\n$\\eq{x,y}$\n$A\\wedge B$\n$A\\land B$\n$A\\wedge(B\\vee C)$\n$(A\\wedge B)\\vee C$\n$A\\cup B$\n$A\\cap B$\n$A\\cup(B\\cap C)$\n$(A\\cup B)\\cap C$\n$x\\in A$\n$A\\subseteq B$\n$\\mathcal{P}(X)$\n$\\mathfrak{P}(X)$\n$\\frac{x_i^2+a*b}{\\sqrt{c-d}} = y^{n+1}$\n$a+b*c-d/e$\n$(a+b*c)/(d-e*f)$\n$A\\cup(B\\cap(C\\cup D))$\n$A\\wedge(B\\vee(C\\wedge D))$\n$f(x^2+a*b)+g(y)$\n$g(a,b)$\n$\\frac{a+b*c}{d-e} + \\sqrt{x^2+y^2}$\n$\\left(a+b\\right)*c$\n$x-R$\n$-\\frac{B}{2} - z$\n$\\frac{B^2}{4} - C$\n$1 - z^2$\n$u^2 - v^2$\n$\\sqrt{3} - \\sqrt{2}$\n$+\\frac{B^2}{4} - \\frac{B^2}{4}$\n$x^",
+    "blind_review": null,
+    "reviewer_confirmed": null,
+    "source_region_verified": null,
+    "scope_inventory_complete": null,
+    "semantic_inventory_complete": null,
+    "negative_case": null,
+    "review_notes": null
   },
   {
     "document_id": "generalization_stress",
@@ -148,7 +224,18 @@
     "should_propose": null,
     "expected_annotation": null,
     "reviewer": null,
-    "verified_at": null
+    "verified_at": null,
+    "context_start": 1,
+    "context_end": 914,
+    "context_before": " Generalization stress fixture. This file is separate from the gold corpus.\n$a+b*c$\n$(a+b)(c-d)$\n$\\frac{a+b}{c-d}$\n$\\sqrt{x^2+y^2}$\n$x_i^2$\n$a_{ij}^{(k)}$\n$\\omega_i^2$\n$x<y$\n$x\\leq y$\n$A\\subseteq B$\n$x\\in A$\n$f(x)$\n$f(x+y)$\n$P(A\\cup B)$\n$g(\\frac{x}{y})$\n$a_1+\\dots+a_n$\n$A_1\\cup\\dots\\cup A_k$\n$",
+    "context_after": "$\n$\\sum_{i=1}^{n} a_i$\n$\\sum_{\\omega_i\\in A} P(\\omega_i)$\n$\\prod_{i=1}^{n} x_i$\n$\\int_0^1 f(x)\\,dx$\n$\\int_a^b \\frac{x^2+1}{\\sqrt{x}}\\,dx$\n$a+\\int_0^1 f(x)\\,dx$\n$p\\wedge q$\n$p\\vee q$\n$\\neg p$\n$p\\Rightarrow q$\n$\\forall x\\, P(x)$\n$\\exists x\\, Q(x)$\n$A\\cup B$\n$A\\cap B$\n$A\\setminus B$\n$\\{x\\in A\\mid P(x)\\}$\n$\\lim_{x\\to 0} f(x)$\n$\\lim_{n\\to\\infty} a_n$\n$\\sin(x)$\n$\\cos(x+y)$\n$\\log(x)$\n$\\exp(x)$\n$\\begin{pmatrix}a & b \\\\ c & d\\end{pmatrix}$\n$\\frac{d}{dx}f(x)$\n$\\frac{\\partial f}{\\partial x}$\n$\\bar{x}$\n$\\hat{x}$\n$\\vec{x}$\n$\\boldsymbol{x^2}$\n$\\foo{x}$\n$\\foo{x}+y$\n$\\foo{\\sum_{i=1}^{n}a_i}$\n$\\unknownsymbol_i",
+    "blind_review": null,
+    "reviewer_confirmed": null,
+    "source_region_verified": null,
+    "scope_inventory_complete": null,
+    "semantic_inventory_complete": null,
+    "negative_case": null,
+    "review_notes": null
   },
   {
     "document_id": "general_math_expressions",
@@ -173,7 +260,18 @@
     "should_propose": null,
     "expected_annotation": null,
     "reviewer": null,
-    "verified_at": null
+    "verified_at": null,
+    "context_start": 1,
+    "context_end": 1013,
+    "context_before": "documentclass{article}\n\\begin{document}\nText a+b*c outside math must not be parsed.\n$a+b$\n$a-b$\n$a*b$\n$a/b$\n$a+b*c$\n$(a+b)*c$\n$a*b+c$\n$a+b-c$\n$a-b-c$\n$a+(b-c)$\n$(a+b)-c$\n$x^2$\n$x_i$\n$x_i^2$\n$x^2_i$\n$x^{n+1}$\n$x_{i+1}$\n$\\frac{a+b}{c-d}$\n$\\sqrt{x^2+y^2}$\n$\\aplus{a,b}*c$\n$a+\\aplus{b,c}$\n$\\aplus{a,b*c}-\\frac{x}{y}$\n$\\notequal{a}{0}$\n$\\eq{x,y}$\n$A\\wedge B$\n$A\\land B$\n$A\\wedge(B\\vee C)$\n$(A\\wedge B)\\vee C$\n$",
+    "context_after": "$\n$A\\cap B$\n$A\\cup(B\\cap C)$\n$(A\\cup B)\\cap C$\n$x\\in A$\n$A\\subseteq B$\n$\\mathcal{P}(X)$\n$\\mathfrak{P}(X)$\n$\\frac{x_i^2+a*b}{\\sqrt{c-d}} = y^{n+1}$\n$a+b*c-d/e$\n$(a+b*c)/(d-e*f)$\n$A\\cup(B\\cap(C\\cup D))$\n$A\\wedge(B\\vee(C\\wedge D))$\n$f(x^2+a*b)+g(y)$\n$g(a,b)$\n$\\frac{a+b*c}{d-e} + \\sqrt{x^2+y^2}$\n$\\left(a+b\\right)*c$\n$x-R$\n$-\\frac{B}{2} - z$\n$\\frac{B^2}{4} - C$\n$1 - z^2$\n$u^2 - v^2$\n$\\sqrt{3} - \\sqrt{2}$\n$+\\frac{B^2}{4} - \\frac{B^2}{4}$\n$x^2 + Bx + C = (x-R)(x-S)$\n$a \\neq b$\n$a = b+c$\n$R=S=T$\n$50\\%$\n$\\#$\n$a+b$ % comment with $ignored$\n$2x + 3y$\n$(a+b)(c-d)$\n$\\sum_{i=1}^{n} a_i$\n$\\int_0^1 f(x)\\,dx$\n",
+    "blind_review": null,
+    "reviewer_confirmed": null,
+    "source_region_verified": null,
+    "scope_inventory_complete": null,
+    "semantic_inventory_complete": null,
+    "negative_case": null,
+    "review_notes": null
   },
   {
     "document_id": "general_math_expressions",
@@ -198,7 +296,18 @@
     "should_propose": null,
     "expected_annotation": null,
     "reviewer": null,
-    "verified_at": null
+    "verified_at": null,
+    "context_start": 43,
+    "context_end": 1028,
+    "context_before": "xt a+b*c outside math must not be parsed.\n$a+b$\n$a-b$\n$a*b$\n$a/b$\n$a+b*c$\n$(a+b)*c$\n$a*b+c$\n$a+b-c$\n$a-b-c$\n$a+(b-c)$\n$(a+b)-c$\n$x^2$\n$x_i$\n$x_i^2$\n$x^2_i$\n$x^{n+1}$\n$x_{i+1}$\n$\\frac{a+b}{c-d}$\n$\\sqrt{x^2+y^2}$\n$\\aplus{a,b}*c$\n$a+\\aplus{b,c}$\n$\\aplus{a,b*c}-\\frac{x}{y}$\n$\\notequal{a}{0}$\n$\\eq{x,y}$\n$A\\wedge B$\n$A\\land B$\n$A\\wedge(B\\vee C)$\n$(A\\wedge B)\\vee C$\n$A\\cup B$\n$A\\cap B$\n$A\\cup(B\\cap C)$\n$(A\\cup B)\\cap C$\n$x\\in A$\n$A\\subseteq B$\n$\\mathcal{P}(X)$\n$\\mathfrak{P}(X)$\n$\\frac{x_i^2+a*b}{\\sqrt{c-d}} = y^{n+1}$\n$a+b*c-d/e$\n$(a+b*c)/(d-e*f)$\n$A\\cup(B\\cap(C\\cup D))$\n$A\\wedge(B\\vee(C\\wedge D))$\n$",
+    "context_after": "$\n$g(a,b)$\n$\\frac{a+b*c}{d-e} + \\sqrt{x^2+y^2}$\n$\\left(a+b\\right)*c$\n$x-R$\n$-\\frac{B}{2} - z$\n$\\frac{B^2}{4} - C$\n$1 - z^2$\n$u^2 - v^2$\n$\\sqrt{3} - \\sqrt{2}$\n$+\\frac{B^2}{4} - \\frac{B^2}{4}$\n$x^2 + Bx + C = (x-R)(x-S)$\n$a \\neq b$\n$a = b+c$\n$R=S=T$\n$50\\%$\n$\\#$\n$a+b$ % comment with $ignored$\n$2x + 3y$\n$(a+b)(c-d)$\n$\\sum_{i=1}^{n} a_i$\n$\\int_0^1 f(x)\\,dx$\n\\end{document}\n",
+    "blind_review": null,
+    "reviewer_confirmed": null,
+    "source_region_verified": null,
+    "scope_inventory_complete": null,
+    "semantic_inventory_complete": null,
+    "negative_case": null,
+    "review_notes": null
   },
   {
     "document_id": "general_math_expressions",
@@ -223,7 +332,18 @@
     "should_propose": null,
     "expected_annotation": null,
     "reviewer": null,
-    "verified_at": null
+    "verified_at": null,
+    "context_start": 394,
+    "context_end": 1028,
+    "context_before": " B)\\vee C$\n$A\\cup B$\n$A\\cap B$\n$A\\cup(B\\cap C)$\n$(A\\cup B)\\cap C$\n$x\\in A$\n$A\\subseteq B$\n$\\mathcal{P}(X)$\n$\\mathfrak{P}(X)$\n$\\frac{x_i^2+a*b}{\\sqrt{c-d}} = y^{n+1}$\n$a+b*c-d/e$\n$(a+b*c)/(d-e*f)$\n$A\\cup(B\\cap(C\\cup D))$\n$A\\wedge(B\\vee(C\\wedge D))$\n$f(x^2+a*b)+g(y)$\n$g(a,b)$\n$\\frac{a+b*c}{d-e} + \\sqrt{x^2+y^2}$\n$\\left(a+b\\right)*c$\n$x-R$\n$-\\frac{B}{2} - z$\n$\\frac{B^2}{4} - C$\n$1 - z^2$\n$u^2 - v^2$\n$\\sqrt{3} - \\sqrt{2}$\n$+\\frac{B^2}{4} - \\frac{B^2}{4}$\n$x^2 + Bx + C = (x-R)(x-S)$\n$a \\neq b$\n$a = b+c$\n$R=S=T$\n$50\\%$\n$\\#$\n$a+b$ % comment with $ignored$\n$2x + 3y$\n$(a+b)(c-d)$\n$\\sum_{i=1}^{n} a_i$\n$",
+    "context_after": "$\n\\end{document}\n",
+    "blind_review": null,
+    "reviewer_confirmed": null,
+    "source_region_verified": null,
+    "scope_inventory_complete": null,
+    "semantic_inventory_complete": null,
+    "negative_case": null,
+    "review_notes": null
   },
   {
     "document_id": "general_math_expressions",
@@ -248,7 +368,18 @@
     "should_propose": null,
     "expected_annotation": null,
     "reviewer": null,
-    "verified_at": null
+    "verified_at": null,
+    "context_start": 373,
+    "context_end": 1028,
+    "context_before": "e(B\\vee C)$\n$(A\\wedge B)\\vee C$\n$A\\cup B$\n$A\\cap B$\n$A\\cup(B\\cap C)$\n$(A\\cup B)\\cap C$\n$x\\in A$\n$A\\subseteq B$\n$\\mathcal{P}(X)$\n$\\mathfrak{P}(X)$\n$\\frac{x_i^2+a*b}{\\sqrt{c-d}} = y^{n+1}$\n$a+b*c-d/e$\n$(a+b*c)/(d-e*f)$\n$A\\cup(B\\cap(C\\cup D))$\n$A\\wedge(B\\vee(C\\wedge D))$\n$f(x^2+a*b)+g(y)$\n$g(a,b)$\n$\\frac{a+b*c}{d-e} + \\sqrt{x^2+y^2}$\n$\\left(a+b\\right)*c$\n$x-R$\n$-\\frac{B}{2} - z$\n$\\frac{B^2}{4} - C$\n$1 - z^2$\n$u^2 - v^2$\n$\\sqrt{3} - \\sqrt{2}$\n$+\\frac{B^2}{4} - \\frac{B^2}{4}$\n$x^2 + Bx + C = (x-R)(x-S)$\n$a \\neq b$\n$a = b+c$\n$R=S=T$\n$50\\%$\n$\\#$\n$a+b$ % comment with $ignored$\n$2x + 3y$\n$(a+b)(c-d)$\n$",
+    "context_after": "$\n$\\int_0^1 f(x)\\,dx$\n\\end{document}\n",
+    "blind_review": null,
+    "reviewer_confirmed": null,
+    "source_region_verified": null,
+    "scope_inventory_complete": null,
+    "semantic_inventory_complete": null,
+    "negative_case": null,
+    "review_notes": null
   },
   {
     "document_id": "generalization_stress",
@@ -273,7 +404,18 @@
     "should_propose": null,
     "expected_annotation": null,
     "reviewer": null,
-    "verified_at": null
+    "verified_at": null,
+    "context_start": 150,
+    "context_end": 1003,
+    "context_before": "(k)}$\n$\\omega_i^2$\n$x<y$\n$x\\leq y$\n$A\\subseteq B$\n$x\\in A$\n$f(x)$\n$f(x+y)$\n$P(A\\cup B)$\n$g(\\frac{x}{y})$\n$a_1+\\dots+a_n$\n$A_1\\cup\\dots\\cup A_k$\n$P(A_1)+\\dots+P(A_k)$\n$\\sum_{i=1}^{n} a_i$\n$\\sum_{\\omega_i\\in A} P(\\omega_i)$\n$\\prod_{i=1}^{n} x_i$\n$\\int_0^1 f(x)\\,dx$\n$\\int_a^b \\frac{x^2+1}{\\sqrt{x}}\\,dx$\n$a+\\int_0^1 f(x)\\,dx$\n$p\\wedge q$\n$p\\vee q$\n$\\neg p$\n$p\\Rightarrow q$\n$\\forall x\\, P(x)$\n$\\exists x\\, Q(x)$\n$A\\cup B$\n$A\\cap B$\n$A\\setminus B$\n$\\{x\\in A\\mid P(x)\\}$\n$\\lim_{x\\to 0} f(x)$\n$\\lim_{n\\to\\infty} a_n$\n$\\sin(x)$\n$\\cos(x+y)$\n$\\log(x)$\n$\\exp(x)$\n$\\begin{pmatrix}a & b \\\\ c & d\\end{pmatrix}$\n$",
+    "context_after": "$\n$\\frac{\\partial f}{\\partial x}$\n$\\bar{x}$\n$\\hat{x}$\n$\\vec{x}$\n$\\boldsymbol{x^2}$\n$\\foo{x}$\n$\\foo{x}+y$\n$\\foo{\\sum_{i=1}^{n}a_i}$\n$\\unknownsymbol_i^2$\n$\\frac{\n  \\sum_{\\omega_i\\in A} P(\\omega_i)+\\foo{x+y}\n}{\n  \\sqrt{\\alpha^2+\\beta^2}\n}$\n",
+    "blind_review": null,
+    "reviewer_confirmed": null,
+    "source_region_verified": null,
+    "scope_inventory_complete": null,
+    "semantic_inventory_complete": null,
+    "negative_case": null,
+    "review_notes": null
   },
   {
     "document_id": "generalization_stress",
@@ -298,7 +440,18 @@
     "should_propose": null,
     "expected_annotation": null,
     "reviewer": null,
-    "verified_at": null
+    "verified_at": null,
+    "context_start": 250,
+    "context_end": 1003,
+    "context_before": "y})$\n$a_1+\\dots+a_n$\n$A_1\\cup\\dots\\cup A_k$\n$P(A_1)+\\dots+P(A_k)$\n$\\sum_{i=1}^{n} a_i$\n$\\sum_{\\omega_i\\in A} P(\\omega_i)$\n$\\prod_{i=1}^{n} x_i$\n$\\int_0^1 f(x)\\,dx$\n$\\int_a^b \\frac{x^2+1}{\\sqrt{x}}\\,dx$\n$a+\\int_0^1 f(x)\\,dx$\n$p\\wedge q$\n$p\\vee q$\n$\\neg p$\n$p\\Rightarrow q$\n$\\forall x\\, P(x)$\n$\\exists x\\, Q(x)$\n$A\\cup B$\n$A\\cap B$\n$A\\setminus B$\n$\\{x\\in A\\mid P(x)\\}$\n$\\lim_{x\\to 0} f(x)$\n$\\lim_{n\\to\\infty} a_n$\n$\\sin(x)$\n$\\cos(x+y)$\n$\\log(x)$\n$\\exp(x)$\n$\\begin{pmatrix}a & b \\\\ c & d\\end{pmatrix}$\n$\\frac{d}{dx}f(x)$\n$\\frac{\\partial f}{\\partial x}$\n$\\bar{x}$\n$\\hat{x}$\n$\\vec{x}$\n$\\boldsymbol{x^2}$\n$",
+    "context_after": "$\n$\\foo{x}+y$\n$\\foo{\\sum_{i=1}^{n}a_i}$\n$\\unknownsymbol_i^2$\n$\\frac{\n  \\sum_{\\omega_i\\in A} P(\\omega_i)+\\foo{x+y}\n}{\n  \\sqrt{\\alpha^2+\\beta^2}\n}$\n",
+    "blind_review": null,
+    "reviewer_confirmed": null,
+    "source_region_verified": null,
+    "scope_inventory_complete": null,
+    "semantic_inventory_complete": null,
+    "negative_case": null,
+    "review_notes": null
   },
   {
     "document_id": "general_math_expressions",
@@ -323,7 +476,18 @@
     "should_propose": null,
     "expected_annotation": null,
     "reviewer": null,
-    "verified_at": null
+    "verified_at": null,
+    "context_start": 1,
+    "context_end": 1028,
+    "context_before": "documentclass{article}\n\\begin{document}\nText a+b*c outside math must not be parsed.\n$a+b$\n$a-b$\n$a*b$\n$a/b$\n$a+b*c$\n$(a+b)*c$\n$a*b+c$\n$a+b-c$\n$a-b-c$\n$a+(b-c)$\n$(a+b)-c$\n$x^2$\n$x_i$\n$x_i^2$\n$x^2_i$\n$x^{n+1}$\n$x_{i+1}$\n$\\frac{a+b}{c-d}$\n$\\sqrt{x^2+y^2}$\n$\\aplus{a,b}*c$\n$a+\\aplus{b,c}$\n$\\aplus{a,b*c}-\\frac{x}{y}$\n$\\notequal{a}{0}$\n$\\eq{x,y}$\n$A\\wedge B$\n$A\\land B$\n$A\\wedge(B\\vee C)$\n$(A\\wedge B)\\vee C$\n$A\\cup B$\n$A\\cap B$\n$A\\cup(B\\cap C)$\n$(A\\cup B)\\cap C$\n$x\\in A$\n$A\\subseteq B$\n$\\mathcal{P}(X)$\n$",
+    "context_after": "$\n$\\frac{x_i^2+a*b}{\\sqrt{c-d}} = y^{n+1}$\n$a+b*c-d/e$\n$(a+b*c)/(d-e*f)$\n$A\\cup(B\\cap(C\\cup D))$\n$A\\wedge(B\\vee(C\\wedge D))$\n$f(x^2+a*b)+g(y)$\n$g(a,b)$\n$\\frac{a+b*c}{d-e} + \\sqrt{x^2+y^2}$\n$\\left(a+b\\right)*c$\n$x-R$\n$-\\frac{B}{2} - z$\n$\\frac{B^2}{4} - C$\n$1 - z^2$\n$u^2 - v^2$\n$\\sqrt{3} - \\sqrt{2}$\n$+\\frac{B^2}{4} - \\frac{B^2}{4}$\n$x^2 + Bx + C = (x-R)(x-S)$\n$a \\neq b$\n$a = b+c$\n$R=S=T$\n$50\\%$\n$\\#$\n$a+b$ % comment with $ignored$\n$2x + 3y$\n$(a+b)(c-d)$\n$\\sum_{i=1}^{n} a_i$\n$\\int_0^1 f(x)\\,dx$\n\\end{document}\n",
+    "blind_review": null,
+    "reviewer_confirmed": null,
+    "source_region_verified": null,
+    "scope_inventory_complete": null,
+    "semantic_inventory_complete": null,
+    "negative_case": null,
+    "review_notes": null
   },
   {
     "document_id": "quadratic-20121216",
@@ -348,7 +512,18 @@
     "should_propose": null,
     "expected_annotation": null,
     "reviewer": null,
-    "verified_at": null
+    "verified_at": null,
+    "context_start": 9796,
+    "context_end": 10368,
+    "context_before": "Before learning the quadratic formula, students learn how to multiply\nbinomials, and they see useful expansions such as $(u + v)^2 = u^2 + 2uv +\nv^2$ and $(u+v)(u-v) = u^2 - v^2$. Indeed, the first of these expansions is\nthe cornerstone of the traditional proof of the quadratic formula by\ncompleting the square. The second of these expansions is also of wide\nimportance: among other things, it is eventually used to rationalize the\ndenominator of expressions such as $",
+    "context_after": "$ by\nmultiplying the numerator and denominator by $\\sqrt{3} + \\sqrt{2}$.\n\n",
+    "blind_review": null,
+    "reviewer_confirmed": null,
+    "source_region_verified": null,
+    "scope_inventory_complete": null,
+    "semantic_inventory_complete": null,
+    "negative_case": null,
+    "review_notes": null
   },
   {
     "document_id": "zufallsvariablen.de",
@@ -373,7 +548,18 @@
     "should_propose": null,
     "expected_annotation": null,
     "reviewer": null,
-    "verified_at": null
+    "verified_at": null,
+    "context_start": 1988,
+    "context_end": 2990,
+    "context_before": "lsexperiments. Das können insbesondere \\sr{Variation mit Wiederholung}{$k$-Variationen}\noder \\sr{kombination_mit_wiederholung}{$k$-Kombinationen} sein.\n\\item \\textbf{Elementarereignisse} $\\omega_i \\in\\Omega$: Rückgabewerte\neines Zufallsexperiments.\n\\item \\textbf{Ereignisraum} $F$: Ein Teilmengensystem des Ergebnisraums\n$\\Omega$, welches die Eigenschaften einer $\\sigma$-Algeba hat. Wenn $\\Omega$\n\\sr{countably infinite}{abzählbar unendlich} ist, ist $F=\\mathfrak{P}(\\Omega)$ die \\sr{power set}{Potenzmenge} von\n$\\Omega$.\n\\item \\textbf{\\sr{probability}{Wahrscheinlichkeitsmaß}} $P$: Eine Abbildung $",
+    "context_after": "$, die\njedem Ereignis in $F$ eine Wahrscheinlichkeit in $[0,1]$ zuweist und die Axiome\nvon Kolmogorov erfüllt.\n\\item \\textbf{\\sr{probability space}{Wahrscheinlichkeitsraum}} $(\\Omega,F,P)$: Das Tripel $(\\Omega,F,P)$\nwird so genannt. Wenn $\\Omega$ \\sr{countably infinite}{abzählbar unendlich} ist, lässt man\n$F=\\mathfrak{P}(\\Omega)$ oft auch weg.\n\\end{itemize}\n\\end{sparagraph}\n\\end{frame}\n\n",
+    "blind_review": null,
+    "reviewer_confirmed": null,
+    "source_region_verified": null,
+    "scope_inventory_complete": null,
+    "semantic_inventory_complete": null,
+    "negative_case": null,
+    "review_notes": null
   },
   {
     "document_id": "zufallsvariablen.de",
@@ -398,6 +584,17 @@
     "should_propose": null,
     "expected_annotation": null,
     "reviewer": null,
-    "verified_at": null
+    "verified_at": null,
+    "context_start": 12738,
+    "context_end": 13740,
+    "context_before": "\\begin{frame}[label=beweis_rechnen_mit_wahrscheinlichkeiten]\\frametitle{Beweis: Rechnen mit Wahrscheinlichkeiten}\n\\begin{sparagraph}\nBeweisskizze über \\sr{axiome_von_kolmogorov}{Axiome von Kolmogorov}: \n\\begin{enumerate}\n\\item Die $\\omega_i$ sind \\sr{disjoint}{disjunkte}\n\\sr{elementarereignis}{Elementarereignisse} in Kombination mit (P2).\\\\\n\\item $P(\\Omega)=P(A\\cup\\overline A)\\overset{(P2)}=P(A)+P(\\overline A)$.\\\\\n\\item $P(\\Omega)=P(\\emptyset)+P(\\overline \\emptyset)=P(\\emptyset)+P(\\Omega)$.\\\\\n\\item $P(B)=P(A)+P(B\\setminus A)\\geq P(A)$.\n\\item \\sr{disjoint}{Disjunkt} sind: \n\\begin{gather*}",
+    "context_after": "\\end{gather*}\nNutze mehrmals (P2):\n\\begin{gather*}\nP(A\\cup B)=P(A\\setminus B)+P(B\\setminus A)+P(A\\cap B)\\\\\n=\\left(P(A\\setminus B)+P(A\\cap B)\\right)+\\left(P(B\\setminus A)+P(A\\cap B)\\right)-P(A\\cap B)\\\\\n=P(A)+P(B)-P(A\\cap B).\n\\end{gather*} \n\\end{enumerate}\n\\end{sparagraph}\n\\end{frame}\n\n",
+    "blind_review": null,
+    "reviewer_confirmed": null,
+    "source_region_verified": null,
+    "scope_inventory_complete": null,
+    "semantic_inventory_complete": null,
+    "negative_case": null,
+    "review_notes": null
   }
 ]

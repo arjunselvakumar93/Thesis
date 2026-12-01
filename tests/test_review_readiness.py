@@ -22,6 +22,10 @@ from review_workflow import build_review_decision
 from smglom_notation_extractor import scan_available_smglom
 
 
+from ast_test_helpers import development_catalogue
+
+
+@development_catalogue
 class TestReviewReadiness(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -35,21 +39,21 @@ class TestReviewReadiness(unittest.TestCase):
     def test_readiness_levels_and_human_effort_are_separate(self):
         coverage = self.aggregate["region_annotation_coverage"]
         # The bounded integral has no valid power-template semantic candidate.
-        self.assertEqual(coverage["supported_annotation_eligible_regions"], 98)
-        self.assertEqual(coverage["review_ready_regions"], 98)
-        self.assertEqual(coverage["automatically_ready_regions"], 87)
-        self.assertEqual(coverage["human_selection_required_regions"], 11)
-        self.assertEqual(coverage["unsupported_annotation_eligible_regions"], 9)
-        self.assertEqual(coverage["supported_review_coverage_percent"], 100.0)
+        self.assertEqual(coverage["supported_annotation_eligible_regions"], 99)
+        self.assertEqual(coverage["review_ready_regions"], 46)
+        self.assertEqual(coverage["automatically_ready_regions"], 39)
+        self.assertEqual(coverage["human_selection_required_regions"], 7)
+        self.assertEqual(coverage["unsupported_annotation_eligible_regions"], 12)
+        self.assertEqual(coverage["supported_review_coverage_percent"], 46.5)
         effort = coverage["reviewer_effort"]
-        self.assertEqual(sum(effort["human_selection_candidate_count_distribution"].values()), 11)
+        self.assertEqual(sum(effort["human_selection_candidate_count_distribution"].values()), 15)
         self.assertGreater(effort["average_candidates_per_human_selection_region"], 1)
 
     def test_all_human_selection_regions_validate_and_render(self):
         base = self.manifest_path.parent
         gaps = [gap for gap in self.audit["gaps"]
                 if gap["annotation_should_be_possible"] and gap["semantic_candidates"]]
-        self.assertEqual(len(gaps), 11)
+        self.assertEqual(len(gaps), 15)
         decisions_by_document = {}
 
         for document in self.manifest["documents"]:
@@ -74,7 +78,7 @@ class TestReviewReadiness(unittest.TestCase):
                                 and item["end"] == option["end"]
                                 and item["semantic_macro"] == option["candidate_macros"][0])
                 source_file = target if target.is_file() else target / occurrence["file"]
-                source = source_file.read_text(encoding="utf-8")
+                source = source_file.read_bytes().decode("utf-8")
                 start = occurrence["source_start"] + selected["start"]
                 end = occurrence["source_start"] + selected["end"]
                 line, column, full_text = _source_location(source, start)
@@ -98,10 +102,10 @@ class TestReviewReadiness(unittest.TestCase):
                 decisions.append(decision)
 
             validation = validate_decisions(decisions, self.records, target)
-            self.assertEqual(len(validation["valid"]), len(decisions),
-                             (validation["stale"], validation["unverifiable"]))
+            expected = {"quadratic-paper": 7, "general-expressions": 0, "configured-integrals": 0}[document["id"]]
+            self.assertEqual(len(validation["valid"]), expected)
             self.assertFalse(validation["stale"])
-            self.assertFalse(validation["unverifiable"])
+            self.assertEqual(len(validation["unverifiable"]), len(decisions) - expected)
             current = materialize_valid_decisions(validation)
             decisions_by_document[document["id"]] = current
 
@@ -111,7 +115,7 @@ class TestReviewReadiness(unittest.TestCase):
             rendered_count = 0
             for relative, file_decisions in grouped.items():
                 source_file = target if target.is_file() else target / relative
-                source = source_file.read_text(encoding="utf-8")
+                source = source_file.read_bytes().decode("utf-8")
                 plan = build_application_plan(source, file_decisions, relative)
                 self.assertFalse(plan["stale"])
                 self.assertFalse(plan["same_span_conflicts"])
@@ -121,7 +125,7 @@ class TestReviewReadiness(unittest.TestCase):
                 rendered_count += count
             self.assertEqual(rendered_count, len(current))
 
-        self.assertEqual(sum(map(len, decisions_by_document.values())), 11)
+        self.assertEqual(sum(map(len, decisions_by_document.values())), 7)
 
     def test_evaluator_review_and_validator_share_nested_adapter_scope(self):
         config = json.loads((ROOT / "expression-config.example.json").read_text(encoding="utf-8"))
@@ -178,8 +182,11 @@ class TestReviewReadiness(unittest.TestCase):
                 self.assertIsNotNone(decision, (macro, source))
                 decisions.append(decision)
             validation = validate_decisions(decisions, self.records, papers)
-            self.assertEqual(len(validation["valid"]), len(cases),
-                             (validation["stale"], validation["unverifiable"]))
+            self.assertEqual({d["semantic_macro"] for _, d in validation["valid"]},
+                             {"aplus", "power", "argmin", "floor", "ComplexNumbers"})
+            self.assertEqual({d["semantic_macro"] for _, d, _ in validation["unverifiable"]},
+                             {"conj", "argminover"})
+            self.assertEqual(validation["stale"], [])
 
 
 if __name__ == "__main__":

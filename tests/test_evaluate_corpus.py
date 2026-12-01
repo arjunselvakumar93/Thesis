@@ -14,7 +14,30 @@ sys.path.insert(0, str(ROOT / "src"))
 from evaluate_corpus import _display_verbose_failures, evaluate_corpus, main, wilson
 
 
+from ast_test_helpers import development_catalogue
+
+
+@development_catalogue
 class TestCorpusEvaluation(unittest.TestCase):
+    def test_blind_pending_packet_has_context_provenance_and_explicit_metric_denominators(self):
+        packet = json.loads((ROOT / "evaluation/annotation_review_pending.json").read_text(encoding="utf-8"))
+        self.assertTrue(packet)
+        protocol = packet[0]["evaluation_protocol"]
+        self.assertIn("specified_before_labelling", protocol["status"])
+        for metric in ("scope_precision", "scope_recall", "scope_f1", "argument_accuracy",
+                       "candidate_precision", "candidate_recall", "top_1_accuracy", "top_3_accuracy", "mean_reciprocal_rank"):
+            self.assertTrue(protocol["metrics"][metric])
+        for item in packet:
+            self.assertEqual(item["source_region_start"] - item["context_start"], len(item["context_before"]))
+            self.assertEqual(item["context_end"] - item["context_start"],
+                             len(item["context_before"] + item["source_expression"] + item["context_after"]))
+            self.assertNotIn("predictions", item)
+            self.assertNotIn("ranked_candidates", item)
+            if item["verification_status"] == "pending_human_review":
+                self.assertIsNone(item["reviewer_confirmed"])
+                for key in ("start", "end", "expected_arguments", "expected_argument_spans", "valid_semantic_identities", "should_propose"):
+                    self.assertIsNone(item[key])
+
     @classmethod
     def setUpClass(cls):
         cls.manifest = ROOT / "evaluation" / "corpus.json"
@@ -50,10 +73,10 @@ class TestCorpusEvaluation(unittest.TestCase):
         summary = self.errors["semantic_candidate_summary"]
         self.assertEqual(summary["semantic_gold_cases"], 46)
         self.assertEqual(summary["proposal_eligible_cases"], 44)
-        self.assertEqual(summary["candidate_present"], 44)
-        self.assertEqual(summary["proposal_candidate_absent"], 0)
+        self.assertEqual(summary["candidate_present"], 38)
+        self.assertEqual(summary["proposal_candidate_absent"], 6)
         misses = self.errors["semantic_candidate_misses"]
-        self.assertEqual(len(misses), 0)
+        self.assertEqual(len(misses), 6)
         self.assertTrue(all(miss["ast_subtree"] and miss["pipeline_stage"]
                             and miss["recommended_resolution"] for miss in misses))
         self.assertEqual(sum("E" in miss["failure_category"] for miss in misses), 0)
@@ -75,12 +98,12 @@ class TestCorpusEvaluation(unittest.TestCase):
 
     def test_availability_generation_and_ranking_have_distinct_denominators(self):
         semantic = self.aggregate["semantic_evaluation"]
-        self.assertEqual(semantic["mapping_available_cases"], 44)
-        self.assertEqual(semantic["mapping_unavailable_cases"], 0)
+        self.assertEqual(semantic["mapping_available_cases"], 38)
+        self.assertEqual(semantic["mapping_unavailable_cases"], 6)
         self.assertEqual(semantic["proposal_candidate_recall"]["total"], 44)
-        self.assertEqual(semantic["supported_candidate_recall"]["total"], 44)
-        self.assertEqual(semantic["supported_candidate_recall"]["successes"], 44)
-        self.assertEqual(semantic["supported_only_ranking"]["top_1_recall"]["total"], 44)
+        self.assertEqual(semantic["supported_candidate_recall"]["total"], 38)
+        self.assertEqual(semantic["supported_candidate_recall"]["successes"], 38)
+        self.assertEqual(semantic["supported_only_ranking"]["top_1_recall"]["total"], 38)
         self.assertTrue(all(miss["high_level_classification"] ==
                             "semantic_mapping_unavailable"
                             for miss in self.errors["semantic_candidate_misses"]))
@@ -107,10 +130,10 @@ class TestCorpusEvaluation(unittest.TestCase):
 
     def test_false_proposals_are_diagnosed_without_gold_driven_suppression(self):
         report = self.errors["false_proposal_summary"]
-        self.assertEqual(report["count"], 0)
-        self.assertEqual(report["grouped_reasons"], {})
+        self.assertEqual(report["count"], 4)
+        self.assertEqual(report["grouped_reasons"], {"candidate_without_contextual_support": 4})
         self.assertEqual(self.aggregate["annotation_evaluation"]
-                         ["eligible_annotation_ready_coverage"]["successes"], 44)
+                         ["eligible_annotation_ready_coverage"]["successes"], 38)
 
     def test_verbose_failure_output_contains_actionable_fields(self):
         stream = io.StringIO()
@@ -118,9 +141,9 @@ class TestCorpusEvaluation(unittest.TestCase):
             _display_verbose_failures(self.errors)
         output = stream.getvalue()
         self.assertIn("FAILURE SUMMARY", output)
-        self.assertNotIn("FALSE PROPOSAL", output)
+        self.assertIn("FALSE PROPOSAL", output)
         self.assertIn("Failure E: 0", output)
-        self.assertIn("Failure J: 0", output)
+        self.assertIn("Failure J: 1", output)
 
     def test_wilson_interval_is_bounded_and_handles_empty_samples(self):
         self.assertIsNone(wilson(0, 0))
@@ -146,8 +169,8 @@ class TestCorpusEvaluation(unittest.TestCase):
         summary, gaps = audit["summary"], audit["gaps"]
         self.assertEqual(summary["total_math_regions"], 141)
         # A bounded integral is no longer counted as a power-template match.
-        self.assertEqual(summary["annotation_ready_regions"], 87)
-        self.assertEqual(len(gaps), 141 - 87)
+        self.assertEqual(summary["configured_readiness"]["annotation_ready_regions"], 84)
+        self.assertEqual(len(gaps), 141 - 84)
         self.assertEqual(sum(summary["gap_categories"].values()), len(gaps))
         self.assertEqual(len(summary["per_document"]), 3)
         required = {"document", "file", "line", "full_expression", "ast_summary",

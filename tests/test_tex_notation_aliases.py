@@ -14,7 +14,7 @@ sys.path.insert(0, str(SRC_DIR))
 
 
 import review_workflow
-from ast_test_helpers import scan_rule as find_notation_occurrences
+from ast_test_helpers import scan_rule as find_notation_occurrences, default_config
 from smglom_notation_extractor import SMGLOM_REPOSITORIES, scan_repository
 from expression_parser import (
     canonicalize_tex_notation,
@@ -23,6 +23,10 @@ from expression_parser import (
 from notation_catalog import build_catalog, search_catalog
 
 
+from ast_test_helpers import development_catalogue
+
+
+@development_catalogue
 class TestTexNotationAliases(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -33,11 +37,11 @@ class TestTexNotationAliases(unittest.TestCase):
             if candidate["macro"] == "notequal"
         )
 
-    def test_alias_api_is_bidirectional_and_semantics_free(self):
+    def test_default_spellings_remain_distinct(self):
         self.assertEqual(canonicalize_tex_notation(r"\ne"), r"\ne")
-        self.assertEqual(canonicalize_tex_notation(r"\neq"), r"\ne")
-        self.assertEqual(get_equivalent_tex_notations(r"\ne"), [r"\ne", r"\neq"])
-        self.assertEqual(get_equivalent_tex_notations(r"\neq"), [r"\ne", r"\neq"])
+        self.assertEqual(canonicalize_tex_notation(r"\neq"), r"\neq")
+        self.assertEqual(get_equivalent_tex_notations(r"\ne"), [r"\ne"])
+        self.assertEqual(get_equivalent_tex_notations(r"\neq"), [r"\neq"])
         self.assertEqual(get_equivalent_tex_notations("+"), ["+"])
 
     def test_project_alias_is_generic_bidirectional_and_opt_in(self):
@@ -48,7 +52,7 @@ class TestTexNotationAliases(unittest.TestCase):
         self.assertEqual(canonicalize_tex_notation("<custom-op>", aliases), r"\times")
         self.assertNotIn("semantic", json.dumps(aliases))
 
-    def test_configured_star_alias_resolves_a_real_smglom_record(self):
+    def test_configured_alias_cannot_change_catalogue_authority(self):
         records = scan_repository("arithmetics", SMGLOM_REPOSITORIES["arithmetics"])
         default = build_catalog(records)
         configured = build_catalog(records, {"notation_aliases": {"*": r"\times"}})
@@ -56,24 +60,20 @@ class TestTexNotationAliases(unittest.TestCase):
                              for item in default))
         matches = [item for item in search_catalog(configured, "*")
                    if item.get("macro") and item.get("visible") == r"\times"]
-        self.assertTrue(matches)
-        self.assertTrue(all(item["source"] == "SMGloM" and item["record"] is not None
-                            for item in matches))
+        self.assertEqual(matches, [])
+        self.assertEqual(configured, default)
 
-    def test_lookup_from_both_spellings_resolves_the_same_real_record(self):
+    def test_lookup_requires_a_declared_spelling(self):
         canonical = next(
             item for item in review_workflow.find_generic_candidates(r"\ne", self.records)
             if item["macro"] == "notequal"
         )
-        alias = next(
-            item for item in review_workflow.find_generic_candidates(r"\neq", self.records)
-            if item["macro"] == "notequal"
-        )
-        self.assertIs(canonical["record"], alias["record"])
-        self.assertEqual(canonical["classification"], alias["classification"])
+        alias = review_workflow.find_generic_candidates(r"\neq", self.records)
+        self.assertEqual(alias, [])
+        self.assertIsNotNone(canonical["record"])
         self.assertEqual(canonical["classification"]["operator"], r"\ne")
 
-    def test_scanner_matches_both_spellings_and_preserves_source_notation(self):
+    def test_opt_in_structural_fixture_preserves_alias_source_spans(self):
         source = (
             r"$a \ne 0$" + "\n"
             r"$a \neq 0$" + "\n"
@@ -86,9 +86,11 @@ class TestTexNotationAliases(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             paper = Path(directory) / "paper.tex"
             paper.write_text(source, encoding="utf-8")
-            matches = find_notation_occurrences(
-                self.canonical_candidate["classification"], directory
-            )
+            default_matches = find_notation_occurrences(self.canonical_candidate["classification"], directory)
+            self.assertEqual(len(default_matches), 1)
+            fixture = dict(default_config(), notation_aliases={r"\neq": r"\ne"})
+            rule = dict(self.canonical_candidate["classification"], expression_config=fixture)
+            matches = find_notation_occurrences(rule, directory)
 
         self.assertEqual(len(matches), 6)
         self.assertEqual(
@@ -110,10 +112,11 @@ class TestTexNotationAliases(unittest.TestCase):
             len(matches),
         )
 
-    def test_review_from_alias_stores_actual_spelling_and_semantic_macro(self):
-        source = r"$a \neq 0$" + "\n"
+    def test_review_stores_declared_spelling_and_semantic_macro(self):
+        self.assertEqual(review_workflow.find_generic_candidates(r"\neq", self.records), [])
+        source = r"$a \ne 0$" + "\n"
         candidate = next(
-            item for item in review_workflow.find_generic_candidates(r"\neq", self.records)
+            item for item in review_workflow.find_generic_candidates(r"\ne", self.records)
             if item["macro"] == "notequal"
         )
         with tempfile.TemporaryDirectory() as directory:
@@ -126,15 +129,15 @@ class TestTexNotationAliases(unittest.TestCase):
                  patch.object(review_workflow, "choose_candidate", return_value=candidate), \
                  patch.object(review_workflow, "ask_for_decision", return_value="accepted"):
                 self.assertEqual(
-                    review_workflow.run_generic_review(r"\neq", [candidate], root), 1
+                    review_workflow.run_generic_review(r"\ne", [candidate], root), 1
                 )
 
             stored = json.loads(decision_file.read_text(encoding="utf-8"))
 
-        self.assertEqual(stored[0]["visible_symbol"], r"\neq")
+        self.assertEqual(stored[0]["visible_symbol"], r"\ne")
         self.assertEqual(stored[0]["semantic_macro"], "notequal")
         self.assertEqual(stored[0]["arguments"], ["a", "0"])
-        self.assertEqual(stored[0]["matched_expression"], r"a \neq 0")
+        self.assertEqual(stored[0]["matched_expression"], r"a \ne 0")
         self.assertEqual(stored[0]["semantic_suggestion"], r"\notequal{a}{0}")
 
 

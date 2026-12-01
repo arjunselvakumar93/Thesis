@@ -149,10 +149,12 @@ def format_region_failure(region):
 def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--papers", type=Path, default=PAPERS_DIR)
-    cli.add_argument("--config", type=Path, default=Path(__file__).resolve().parents[1] / "expression-config.example.json")
+    cli.add_argument("--config", type=Path)
     cli.add_argument("--json", action="store_true")
     args = cli.parse_args(argv)
-    config = build_expression_config(json.loads(args.config.read_text(encoding="utf-8-sig")))
+    if args.config:
+        cli.error("Runtime diagnostics use catalogue grammar; mathematical configurations are historical evaluation material")
+    config = build_expression_config()
     from notation_catalog import build_catalog
     from smglom_notation_extractor import scan_available_smglom
     catalogue = build_catalog(scan_available_smglom(quiet=True), config)

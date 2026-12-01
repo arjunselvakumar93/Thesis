@@ -13,6 +13,10 @@ import review_workflow
 from smglom_notation_extractor import SMGLOM_REPOSITORIES, scan_repository
 
 
+from ast_test_helpers import development_catalogue
+
+
+@development_catalogue
 class TestGenericReviewIntegration(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -160,7 +164,7 @@ class TestGenericReviewIntegration(unittest.TestCase):
                                   return_value=[candidate]), \
                      patch.object(review_workflow, "run_generic_review") as generic:
                     review_workflow.main()
-                generic.assert_called_once_with(symbol, [candidate])
+                generic.assert_called_once_with(symbol, [candidate], compact=True)
 
 
 if __name__ == "__main__":

@@ -23,6 +23,10 @@ def binary_rule(operator, macro="relation"):
     ))
 
 
+from ast_test_helpers import development_catalogue
+
+
+@development_catalogue
 class TestNotationScanner(unittest.TestCase):
     def scan(self, source, rule):
         with tempfile.TemporaryDirectory() as directory:

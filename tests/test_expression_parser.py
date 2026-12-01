@@ -30,6 +30,10 @@ def shape(node):
     return (node.value, *(shape(child) for child in node.children))
 
 
+from ast_test_helpers import development_catalogue
+
+
+@development_catalogue
 class TestExpressionParser(unittest.TestCase):
     def parse(self, source):
         data = config()
@@ -92,7 +96,9 @@ class TestExpressionParser(unittest.TestCase):
 
     def test_operator_control_words_and_aliases(self):
         parser = ExpressionParser([Operator(r"\ne", 1, "none")])
-        self.assertEqual(parser.parse(r"a\neq b").value, r"\ne")
+        self.assertEqual(parser.parse(r"a\ne b").value, r"\ne")
+        with self.assertRaises(ParseError):
+            parser.parse(r"a\neq b")
         with self.assertRaises(ParseError):
             parser.parse(r"a\neqsomething b")
 
@@ -112,6 +118,7 @@ class TestExpressionParser(unittest.TestCase):
             ExpressionParser([Operator("@", 3, "left"), Operator("@", 4, "left")])
 
 
+@development_catalogue
 class TestExpressionPipeline(unittest.TestCase):
     def setUp(self):
         self.record = parse_symdef(r"\symdef{aplus}[args=a,prec=500,name=addition]{\argsep{#1}{\mathbin{\maincomp+}}}")
@@ -142,14 +149,16 @@ class TestExpressionPipeline(unittest.TestCase):
                 review_workflow.run_generic_review("+", [self.candidate], papers, settings)
                 decisions = review_workflow.load_existing_decisions()
             result = validate_decisions(decisions, [self.record], papers)
-            self.assertEqual(len(result["valid"]), 1)
+            self.assertEqual(result["valid"], [])
+            self.assertEqual(len(result["unverifiable"]), 1)
+            self.assertIn("source unchanged", result["unverifiable"][0][2])
             self.assertEqual(decisions[0]["semantic_suggestion"], r"\aplus{a,b*c}")
             output = root / "annotated"
             with patch.object(apply_annotations, "PAPERS_DIR", papers), \
                  patch.object(apply_annotations, "OUTPUT_DIR", output):
                 apply_annotations.prepare_output_folder()
-                self.assertEqual(apply_annotations.apply_annotations(decisions), 1)
-            self.assertIn(r"\aplus{a,b*c}", (output / "paper.tex").read_text(encoding="utf-8"))
+                self.assertEqual(apply_annotations.apply_annotations(apply_annotations.materialize_valid_decisions(result)), 0)
+            self.assertEqual((output / "paper.tex").read_text(encoding="utf-8"), "$a+b*c$")
             self.assertEqual((papers / "paper.tex").read_text(encoding="utf-8"), "$a+b*c$")
 
 

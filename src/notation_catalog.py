@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 from smglom_notation_extractor import scan_available_smglom, read_group, skip_whitespace
 from copy import deepcopy
-from expression_parser import NotationRegistry
+from expression_parser import NotationRegistry, STRUCTURAL_TOKENS
 import argparse
 import json
 import hashlib
@@ -335,7 +335,7 @@ def classify_catalog_notation(record):
     placeholders = record.get("placeholders", [])
     signature = str(record.get("args") or record.get("options", {}).get("args", ""))
     components = {f"argument{index}": f"#{index}" for index in placeholders}
-    if "b" in signature:
+    if any(mode in signature for mode in "bB"):
         operator = extract_visible_operator(body)
         if not re.fullmatch(r"\\(?:[A-Za-z]+|[^A-Za-z])", operator or ""):
             operator = None
@@ -466,10 +466,8 @@ def _strip_presentation(text, command_boundary=False):
 
 def _fixed_regex(text):
     """Compile presentation-only wrappers into a conservative source pattern."""
-    text = _strip_presentation(text)
-    text = re.sub(r"\\[;,!]", " ", text)
-    pieces = re.split(r"\s+", text.strip())
-    return r"\s*".join(re.escape(piece) for piece in pieces if piece)
+    literal = _regex_literal(_strip_presentation(text, command_boundary=True))
+    return REGEX_SPACE + literal + REGEX_SPACE if literal else ""
 
 
 def annotation_blocker(record, adapter, parts):
@@ -638,60 +636,14 @@ def select_grammar_adapter(record, classification):
         result.update(pattern_type="sequence", variable_arguments=True,
                       separator_pattern=separator, arity="variable")
     if adapter == "BinderAdapter":
-        roles = {f"argument{slot}": slot for slot in placeholders}
-        underset = re.search(r"\\underset\{#(\d+)(?:\\in\s*#(\d+))?\}", body)
-        if underset:
-            roles["bound_variable" if underset.group(2) else "constraint"] = int(underset.group(1))
-            if underset.group(2):
-                roles["domain"] = int(underset.group(2))
-        roles["body"] = placeholders[-1]
-        result["binder_spec"] = {"roles": roles}
+        result["binder_spec"] = {"roles": {f"argument{slot}": slot for slot in placeholders},
+                                 "binding_slots": [i for i, mode in enumerate(signature, 1) if mode in "bB"]}
     if blocker:
         result["annotation_blocker"] = blocker
     result.pop("unsupported_reason", None)
     return result
 
 
-def apply_adapter_override(classification, metadata):
-    """Fill incomplete grammar using explicit user metadata, without code edits."""
-    result = dict(classification)
-    kind = metadata.get("grammar_kind")
-    roles = metadata.get("roles", {})
-    adapter = metadata.get("grammar_adapter") or {
-        "binder": "BinderAdapter",
-        "multi_part": "MultiPartAdapter",
-        "mixfix": "MixfixAdapter",
-        "delimiter": "DelimiterAdapter",
-        "scripted": "ScriptedTemplateAdapter",
-        "decorated_constant": "DecoratedSymbolAdapter",
-    }.get(kind)
-    if not adapter:
-        raise ValueError("Adapter metadata requires grammar_kind or grammar_adapter")
-    if kind == "binder" and not ({"bound_variable", "body"} <= set(roles)):
-        result.update(grammar_adapter=adapter, grammar_supported=False,
-                      annotation_ready=False,
-                      unsupported_reason="binder metadata requires bound_variable and body roles")
-        return result
-    result.update(pattern_type=kind or result.get("pattern_type"), grammar_adapter=adapter,
-                  grammar_supported=True, annotation_ready=bool(metadata.get("annotation_ready", True)),
-                  adapter_metadata=dict(metadata),
-                  grammar_interpretation={"node_kind": metadata.get(
-                      "node_kind", "BinderApplication" if kind == "binder" else "PatternApplication"),
-                      "roles": dict(roles)})
-    # Explicit metadata can bridge catalogue templates to an existing generic
-    # registry construct.  The parser remains independent of semantic symbols.
-    if metadata.get("visible"):
-        result["visible"] = metadata["visible"]
-        if (kind or result.get("pattern_type")) == "bound_construct":
-            result["token"] = metadata["visible"]
-    if metadata.get("node_kind"):
-        result["node_kind"] = metadata["node_kind"]
-    if metadata.get("registry_spec"):
-        result["registry_spec"] = deepcopy(metadata["registry_spec"])
-    if metadata.get("argument_roles"):
-        result["argument_roles"] = list(metadata["argument_roles"])
-    result.pop("unsupported_reason", None)
-    return result
 
 
 # Adapt a user-selected SMGloM notation to explicit parser configuration.
@@ -836,6 +788,10 @@ def compile_regex_catalog(entries):
         except ValueError:
             required = None
         status = "annotation-capable"
+        if not (entry.get("record") and entry.get("repository") and entry.get("module")
+                and entry.get("source") == "SMGloM"):
+            status = "recognition-only"
+            reasons.append("missing_semantic_provenance")
         if not entry.get("macro") or not entry.get("resolved", True):
             status = "recognition-only"
             reasons.append("unresolved_semantic_identity")
@@ -858,19 +814,27 @@ def compile_regex_catalog(entries):
 
 
 def _arity(signature):
-    if isinstance(signature, int) or str(signature).isdigit():
-        return int(signature)
-    if isinstance(signature, str) and re.fullmatch(r"[aib]+", signature):
+    if type(signature) is int or (isinstance(signature, str) and signature.isdigit()):
+        value = int(signature)
+        if 0 <= value <= 9:
+            return value
+    if isinstance(signature, str) and re.fullmatch(r"[aibB]{1,9}", signature):
         return len(signature)
     raise ValueError("Unknown SMGloM argument signature; configure the command explicitly")
 
 
-def build_expression_config(configuration, records=None):
+def build_expression_config(configuration=None, records=None):
     """Build the complete grammar independently of an annotation selection.
 
     Explicit SMGloM selectors avoid choosing an arbitrary meaning among modules.
     Numeric outer precedence is interpreted only with a declared direction.
     """
+    if configuration is None:
+        if records is None:
+            records = scan_available_smglom(quiet=True)
+        config, diagnostics = registry_from_catalog(build_catalog(records))
+        config["catalogue_diagnostics"] = diagnostics
+        return config
     config = deepcopy(configuration)
     imports = config.pop("smglom", [])
     semantic_imports = config.pop("semantic_commands", [])
@@ -878,7 +842,6 @@ def build_expression_config(configuration, records=None):
     if "selected" in config:
         raise ValueError("Whole-region registries cannot depend on a selected annotation")
     if (imports or semantic_imports or catalogue_policy is not None) and records is None:
-        from smglom_notation_extractor import scan_available_smglom
         records = scan_available_smglom()
     records = records or []
     operators = config.setdefault("operators", [])
@@ -886,7 +849,7 @@ def build_expression_config(configuration, records=None):
 
     def definition_for(selector):
         matches = [record for record in records
-                   if record.get("declaration_type") == "symdef"
+                   if record.get("declaration_type") in {"symdef", "symdecl"}
                    and record.get("macro") == selector["macro"]
                    and all(record.get(key) == selector[key]
                            for key in ("module", "repository") if key in selector)]
@@ -962,7 +925,6 @@ def build_expression_config(configuration, records=None):
                                                 else "SMGloM presentation precedence interpreted using configured direction"),
                           "associativity_source": "selected structural configuration"})
     if catalogue_policy is not None:
-        from notation_catalog import build_catalog, registry_from_catalog
         config, diagnostics = registry_from_catalog(build_catalog(records), catalogue_policy, config)
         config["catalogue_diagnostics"] = diagnostics
         operators, commands = config["operators"], config["commands"]
@@ -978,57 +940,14 @@ def build_expression_config(configuration, records=None):
     return config
 
 
-def configured_annotation_candidates(symbol, configuration):
-    """Expose explicit semantic mappings without baking notation names into UI."""
-    registry = NotationRegistry.from_config(configuration)
-    candidates = []
-    for fixity in ("infix", "prefix", "postfix"):
-        op = registry.operators.get((symbol, fixity))
-        if op is None or not op.semantic_macro:
-            continue
-        pattern = "sequence" if op.arity == "variable" else "binary_infix" if fixity == "infix" else "unary"
-        classification = {"pattern_type": pattern,
-                          "separator" if pattern == "sequence" else "operator": op.token,
-                          "argument_count": 2 if fixity == "infix" else 1,
-                          "fixity": fixity}
-        candidates.append({"macro": op.semantic_macro, "name": op.semantic_macro,
-                           "args": "a" if op.arity == "variable" else str(op.arity),
-                           "module": None, "repository": None,
-                           "classification": classification, "record": None})
-    query = symbol.lstrip("\\").lower()
-    for spec in registry.bound_constructs.values():
-        searchable = (spec.token.lstrip("\\").lower(), spec.semantic_macro.lower())
-        if not spec.semantic_macro or not any(query in value for value in searchable):
-            continue
-        roles = spec.semantic_argument_roles
-        available = set(spec.scripts.values()) | set(spec.leading_roles)
-        if spec.body_role:
-            available.add(spec.body_role)
-        available.add(spec.trailing_role)
-        ready = bool(roles) and set(roles) <= available
-        classification = {"pattern_type": "bound_construct", "token": spec.token,
-                          "node_kind": spec.node_kind, "argument_roles": list(roles),
-                          "argument_count": len(roles), "grammar_supported": True,
-                          "annotation_ready": ready,
-                          **({} if ready else {"annotation_blocker": "missing_argument_mapping"})}
-        candidates.append({"macro": spec.semantic_macro, "name": spec.name or spec.semantic_macro,
-                           "args": str(len(roles)), "module": spec.semantic_module or None,
-                           "repository": spec.semantic_repository or None,
-                           "classification": classification, "record": None,
-                           "semantic_source": spec.source, "source": spec.source})
-    return candidates
-
-
 # A searchable catalogue of every extracted SMGloM and user notation record.
 
 
 def build_catalog(records, configuration=None):
-    config = configuration or {}
-    aliases = config.get("notation_aliases")
-    definitions = [record for record in records if record.get("declaration_type") == "symdef"]
+    definitions = [record for record in records if record.get("declaration_type") in {"symdef", "symdecl"}]
     entries = []
     for record in records:
-        definition = record if record.get("declaration_type") == "symdef" else None
+        definition = record if record.get("declaration_type") in {"symdef", "symdecl"} else None
         if definition is None:
             target = record.get("target", "").rsplit("?", 1)[-1]
             candidates = [item for item in definitions
@@ -1040,12 +959,7 @@ def build_catalog(records, configuration=None):
         definition = definition or {}
         classified_record = dict(record, args=definition.get("args"))
         rule = select_grammar_adapter(classified_record, classify_catalog_notation(classified_record))
-        overrides = {item.get("semantic_macro"): item
-                     for item in (configuration or {}).get("grammar_adapters", [])
-                     if item.get("semantic_macro")}
         semantic_macro = definition.get("macro")
-        if semantic_macro in overrides:
-            rule = apply_adapter_override(rule, overrides[semantic_macro])
         if (rule.get("pattern_type") == "constant" and rule.get("grammar_supported")
                 and semantic_macro and not rule.get("grammar_adapter")):
             rule = dict(rule, grammar_adapter="SemanticConstantAdapter",
@@ -1060,72 +974,17 @@ def build_catalog(records, configuration=None):
         options = record.get("options", {})
         entries.append({"repository": record.get("repository"), "module": record.get("module"),
                         "macro": definition.get("macro"), "name": definition.get("name"),
-                        "visible": visible, "variants": get_equivalent_tex_notations(visible, aliases) if visible else [],
+                        "visible": visible, "variants": [visible] if visible else [],
                         "notation": record.get("notation"), "args": definition.get("args"),
-                        "placeholders": record.get("placeholders", []), "precedence": options.get("prec"),
+                        "placeholders": record.get("placeholders", []),
+                        "precedence": options.get("prec", r"\neginfprec" if str(definition.get("args")) == "0" else "0") if definition else options.get("prec"),
+                        "precedence_source": "declaration" if "prec" in options else "documented sTeX default",
+                        "argument_precedences": str(options.get("prec", "")).partition(";")[2].split("x") if ";" in str(options.get("prec", "")) else [],
+                        "argument_modes": definition.get("args"),
                         "associativity": options.get("associativity", options.get("assoc")),
                         "fixity": rule.get("fixity"), "classification": rule,
                         "file": str(record.get("file", "")), "line": record.get("line"),
                         "record": record, "source": "SMGloM", "resolved": bool(definition)})
-    for operator in config.get("operators", []):
-        arity, fixity = operator.get("arity", 2), operator.get("fixity", "infix")
-        kind = "unary" if fixity != "infix" else "sequence" if arity == "variable" else "binary_infix"
-        rule = {"pattern_type": kind, "separator" if kind == "sequence" else "operator": operator["token"],
-                "fixity": fixity, "arity": arity, "argument_count": 2 if fixity == "infix" else 1,
-                "grammar_supported": True}
-        entries.append({"repository": None, "module": None, "macro": operator.get("semantic_macro"),
-                        "name": operator.get("name", operator.get("semantic_macro")), "visible": operator["token"],
-                        "variants": list(dict.fromkeys([*get_equivalent_tex_notations(operator["token"], aliases), *operator.get("variants", [])])),
-                        "notation": operator.get("pattern", operator["token"]), "args": "a" if arity == "variable" else str(arity),
-                        "placeholders": [], "precedence": operator.get("precedence"),
-                        "associativity": operator.get("associativity"), "fixity": fixity, "classification": rule,
-                        "file": "", "line": None, "record": None,
-                        "source": operator.get("source", "user configuration"), "resolved": True})
-    for token, command in config.get("commands", {}).items():
-        kind = "semantic_application" if command.get("semantic") else "command"
-        entries.append({"repository": None, "module": None, "macro": command.get("semantic_macro"),
-                        "name": command.get("name"), "visible": token, "variants": [token],
-                        "notation": command.get("pattern", token), "args": str(command["arity"]),
-                        "placeholders": [], "precedence": None, "associativity": None, "fixity": "command",
-                        "classification": {"pattern_type": kind, "command": token, "argument_count": command["arity"],
-                                           "arity": command["arity"], "grammar_supported": True},
-                        "file": "", "line": None, "record": None, "source": "user configuration", "resolved": True})
-    for token, construct in config.get("bound_constructs", {}).items():
-        roles = construct.get("semantic_argument_roles", [])
-        ready = bool(construct.get("semantic_macro") and roles)
-        entries.append({"repository": construct.get("semantic_repository"),
-                        "module": construct.get("semantic_module", construct.get("module")),
-                        "macro": construct.get("semantic_macro"), "name": construct.get("name"),
-                        "keywords": construct.get("keywords", []),
-                        "description": construct.get("description"),
-                        "visible": token, "variants": [token], "notation": construct.get("pattern", token),
-                        "args": str(len(roles)) if roles else construct.get("args"),
-                        "placeholders": [], "precedence": None,
-                        "associativity": None, "fixity": "bound",
-                        "classification": {"pattern_type": "bound_construct", "token": token,
-                                           "node_kind": construct.get("node_kind"),
-                                           "argument_roles": roles, "argument_count": len(roles),
-                                           "components": {"scripts": construct.get("scripts", {}),
-                                                          "leading_roles": construct.get("leading_roles", []),
-                                                          "body_role": construct.get("body_role"),
-                                                          "trailing_role": construct.get("trailing_role")},
-                                           "registry_spec": dict(construct),
-                                           "grammar_supported": True, "annotation_ready": ready,
-                                           **({} if ready else {
-                                               "annotation_blocker": "missing_argument_mapping"})},
-                        "file": "", "line": None, "record": None,
-                        "source": construct.get("source", "user configuration"), "resolved": True})
-    # Rich structures are represented without claiming an executable adapter.
-    for notation in config.get("notations", []):
-        entries.append({"repository": None, "module": notation.get("module"),
-                        "macro": notation.get("semantic_macro"), "name": notation.get("name"),
-                        "visible": notation.get("visible"), "variants": notation.get("variants", []),
-                        "notation": notation.get("pattern"), "args": notation.get("args"),
-                        "placeholders": notation.get("placeholders", []), "precedence": notation.get("precedence"),
-                        "associativity": notation.get("associativity"), "fixity": notation.get("fixity"),
-                        "classification": {"pattern_type": notation.get("pattern_type", "template"),
-                                           "components": notation.get("components", {}), "grammar_supported": False},
-                        "file": "", "line": None, "record": None, "source": "user configuration", "resolved": True})
     return entries
 
 
@@ -1177,6 +1036,15 @@ def search_catalog(entries, query):
 def annotation_candidates(entries):
     candidates = []
     for entry in entries:
+        if not (entry.get("record") and entry.get("repository") and entry.get("module")
+                and entry.get("source") == "SMGloM" and entry.get("resolved")):
+            continue
+        try:
+            required = set(range(1, _arity(entry.get("args")) + 1))
+        except ValueError:
+            continue
+        if set(entry.get("placeholders", ())) != required:
+            continue
         rule = entry["classification"]
         ready = rule.get("annotation_ready", rule["pattern_type"] in {
             "binary_infix", "sequence", "unary", "command"})
@@ -1295,7 +1163,77 @@ def registry_from_catalog(entries, policy=None, base=None):
     operators, commands = config.setdefault("operators", []), config.setdefault("commands", {})
     bound_constructs = config.setdefault("bound_constructs", {})
     occupied = {(item["token"], item.get("fixity", "infix")) for item in operators}
+    numeric_precedences = sorted({int(str(e["precedence"]).split(";", 1)[0]) for e in entries
+                                  if re.fullmatch(r"-?\d+", str(e.get("precedence")).split(";", 1)[0])})
     pending, diagnostics = {}, []
+    unresolved_commands = set()
+    for entry in entries:
+        if entry.get("resolved") and entry.get("macro") and entry.get("repository") and entry.get("module"):
+            signature = entry.get("args")
+            try:
+                arity = _arity(signature)
+            except ValueError:
+                continue
+            semantic = "\\" + entry["macro"]
+            spec = {"arity": arity, "semantic": True, "source": "SMGloM catalogue",
+                    "argument_types": ["sequence" if mode in "aB" else "expression" for mode in
+                                       (signature if isinstance(signature, str) and not signature.isdigit() else "i" * arity)]}
+            if semantic in unresolved_commands:
+                continue
+            previous = commands.get(semantic)
+            if previous is None or previous == spec:
+                commands[semantic] = spec
+            else:
+                commands.pop(semantic, None)
+                unresolved_commands.add(semantic)
+                diagnostics.append({"macro": entry["macro"], "reason": "conflicting semantic signatures"})
+    literal_commands = {}
+    for entry in entries:
+        body = _strip_presentation(entry.get("notation") or "", command_boundary=True)
+        shape = re.fullmatch(r"(\\[A-Za-z]+)((?:\[#[0-9]+\]|\{#[0-9]+\})+)", body)
+        if shape:
+            groups = re.findall(r"\[#[0-9]+\]|\{#[0-9]+\}", shape.group(2))
+            spec = {"arity": sum(group.startswith("{") for group in groups),
+                    "optional_arguments": sum(group.startswith("[") for group in groups), "source": "SMGloM catalogue"}
+            if spec["optional_arguments"] <= 1 and (not spec["optional_arguments"] or groups[0].startswith("[")):
+                literal_commands.setdefault(shape.group(1), []).append(spec)
+    for token, specs in literal_commands.items():
+        if token in unresolved_commands:
+            continue
+        if len({spec["arity"] for spec in specs}) == 1:
+            commands.setdefault(token, max(specs, key=lambda spec: spec["optional_arguments"]))
+        else:
+            commands.pop(token, None)
+            unresolved_commands.add(token)
+            diagnostics.append({"visible": token, "reason": "conflicting command argument boundaries"})
+    # A complete one-slot template can supply a literal prefix/postfix head.
+    # Its binding power still requires declared precedence; no callable name or
+    # mathematical family is assumed.
+    for entry in entries:
+        if entry["classification"].get("pattern_type") in {"unary", "sequence", "binary_infix", "command", "constant"}:
+            continue
+        parts = template_parts(entry.get("notation") or "")
+        if len(parts) != 2 or {p["kind"] for p in parts} != {"fixed", "argument"}:
+            continue
+        signature = entry.get("args")
+        try:
+            if _arity(signature) != 1:
+                continue
+        except ValueError:
+            continue
+        fixed = next(p["text"] for p in parts if p["kind"] == "fixed")
+        token = re.sub(r"\\(?:[,;:! ]|quad(?![A-Za-z])|qquad(?![A-Za-z]))", "", _strip_presentation(fixed)).strip()
+        raw = str(entry.get("precedence") if entry.get("precedence") is not None else "").split(";", 1)[0].strip()
+        if not token or any(c.isspace() for c in token) or not re.fullmatch(r"-?\d+", raw):
+            continue
+        fixity = "prefix" if parts[0]["kind"] == "fixed" else "postfix"
+        if (token, fixity) in occupied or token in commands or token in unresolved_commands or token in STRUCTURAL_TOKENS:
+            continue
+        spec = {"token": token, "fixity": fixity, "arity": 1, "associativity": "none",
+                "precedence": len(numeric_precedences) - numeric_precedences.index(int(raw)),
+                "source": "SMGloM literal-slot template", "precedence_source": "sTeX presentation precedence",
+                "associativity_source": "single-slot template"}
+        pending.setdefault((token, fixity), []).append(spec)
     for entry in entries:
         rule, token = entry["classification"], entry.get("visible")
         if not rule.get("grammar_supported") or not token:
@@ -1307,27 +1245,45 @@ def registry_from_catalog(entries, policy=None, base=None):
                 bound_constructs[token] = deepcopy(rule["registry_spec"])
             continue
         if kind in {"command", "constant"}:
-            if not token.startswith("\\"):
+            if token in unresolved_commands:
+                continue
+            if not re.fullmatch(r"\\(?:[A-Za-z]+|[^A-Za-z])", token):
                 continue
             key = (token, "command")
             if token in commands:
                 continue
             spec = {"arity": rule.get("arity", 0), "source": "SMGloM catalogue"}
         elif kind in {"binary_infix", "sequence", "unary"}:
+            if token in STRUCTURAL_TOKENS:
+                diagnostics.append({"visible": token, "reason": "structural delimiter requires a complete template"})
+                continue
             fixity = rule.get("fixity", "infix")
             key = (token, fixity)
             if key in occupied:
                 continue
-            raw = str(entry.get("precedence") or "").split(";", 1)[0].strip()
-            direction = policy.get("precedence_direction")
-            association = entry.get("associativity") or policy.get("associativity")
+            raw = str(entry.get("precedence") if entry.get("precedence") is not None else "").split(";", 1)[0].strip()
+            if entry.get("argument_precedences") and any(value.strip() != raw for value in entry["argument_precedences"]):
+                diagnostics.append({"visible": token, "reason": "asymmetric argument binding requires unresolved structure"})
+                continue
+            direction = policy.get("precedence_direction", "lower")
+            association = {"binl": "left", "binr": "right"}.get(entry.get("associativity"))
+            if policy.get("associativity"):
+                association = policy["associativity"]
+            if association is None:
+                # A sequence slot preserves the ordered sequence without a binary
+                # grouping decision. Other heads permit a single application;
+                # equal-precedence chains remain rejected by the parser.
+                association = "sequence" if kind == "sequence" else "none"
             if not re.fullmatch(r"-?\d+", raw) or direction not in {"lower", "higher"} or not association:
                 diagnostics.append({"macro": entry.get("macro"), "visible": token,
                                     "reason": "missing precedence/direction or associativity"})
                 continue
             spec = {"token": token, "fixity": fixity, "arity": rule["arity"],
-                    "precedence": int(raw) * (-1 if direction == "lower" else 1),
-                    "associativity": association, "source": "SMGloM catalogue"}
+                    "precedence": (len(numeric_precedences) - numeric_precedences.index(int(raw))
+                                   if not policy else int(raw) * (-1 if direction == "lower" else 1)),
+                    "associativity": association, "source": "SMGloM catalogue",
+                    "precedence_source": "sTeX presentation precedence",
+                    "associativity_source": "declared sequence or conservative chain rejection"}
         else:
             continue
         pending.setdefault(key, []).append(spec)
@@ -1338,6 +1294,9 @@ def registry_from_catalog(entries, policy=None, base=None):
             commands[token] = specs[0]
         else:
             operators.append(specs[0])
+    config.setdefault("syntax", {}).setdefault("script_precedence", len(numeric_precedences) + 2)
+    config["syntax"].setdefault("application_precedence", len(numeric_precedences) + 2)
+    config.setdefault("syntax", {})["unresolved_commands"] = sorted(unresolved_commands)
     return config, diagnostics
 
 

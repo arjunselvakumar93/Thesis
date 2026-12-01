@@ -1,32 +1,9 @@
 """Source-preserving expression grammar, tokenizer and Pratt parser."""
 
-from dataclasses import dataclass
 from copy import deepcopy
 import re
 import unicodedata
 from dataclasses import dataclass, field, replace
-
-# TeX-syntax equivalences independent of SMGloM semantic meanings.
-
-
-# The first entry is the canonical spelling used for internal comparison.
-# Entries contain TeX tokens only; semantic macro names do not belong here.
-TEX_NOTATION_ALIAS_GROUPS = (
-    (r"\ne", r"\neq"),
-)
-
-
-_CANONICAL_BY_NOTATION = {
-    notation: group[0]
-    for group in TEX_NOTATION_ALIAS_GROUPS
-    for notation in group
-}
-
-_EQUIVALENTS_BY_CANONICAL = {
-    group[0]: group
-    for group in TEX_NOTATION_ALIAS_GROUPS
-}
-
 
 def _configured_groups(configured_aliases=None):
     """Return validated, semantics-free alias groups from project configuration."""
@@ -44,7 +21,7 @@ def _configured_groups(configured_aliases=None):
 
 
 def _alias_maps(configured_aliases=None):
-    groups = (*TEX_NOTATION_ALIAS_GROUPS, *_configured_groups(configured_aliases))
+    groups = _configured_groups(configured_aliases)
     graph = {}
     for group in groups:
         for item in group:
@@ -127,7 +104,7 @@ class BoundConstruct:
     node_kind: str
     scripts: object = None
     leading_roles: tuple = ()
-    body_role: str = "body"
+    body_role: str = ""
     body_precedence: int = 0
     terminators: tuple = ()
     trailing_prefix: str = ""
@@ -249,7 +226,7 @@ class NotationRegistry:
             ignored = {command: 0 for command in ignored}
         if not isinstance(ignored, dict):
             raise ValueError("ignored_commands must map TeX commands to argument counts")
-        self.ignored_commands = {}
+        self.ignored_commands = {token: 0 for token in (r"\,", r"\;", r"\:", r"\!", r"\ ", r"\quad", r"\qquad")}
         for command, arity in ignored.items():
             if (not re.fullmatch(r"\\(?:[A-Za-z]+|[^A-Za-z])", command)
                     or type(arity) is not int or arity < 0):
@@ -818,6 +795,9 @@ class ExpressionParser:
                                         "opaque": True,
                                         "semantic_mapping_available": False})
         if token.kind == "command":
+            if token.text in self.registry.syntax.get("unresolved_commands", ()):
+                raise ParseError("Conflicting catalogue command signatures", token.start, token.text,
+                                 "ambiguous_command_signature")
             self._take()
             spec = self.registry.commands.get(token.text)
             if spec is None:

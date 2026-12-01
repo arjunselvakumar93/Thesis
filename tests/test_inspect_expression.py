@@ -15,6 +15,10 @@ from expression_parser import ExpressionParser, NotationRegistry, ParseError
 from inspect_expression import format_readable, format_tree, main
 
 
+from ast_test_helpers import development_catalogue
+
+
+@development_catalogue
 class TestExpressionDisplay(unittest.TestCase):
     def setUp(self):
         config = json.loads((ROOT / "expression-config.example.json").read_text(encoding="utf-8-sig"))
@@ -26,7 +30,7 @@ class TestExpressionDisplay(unittest.TestCase):
     def test_simple_summary_and_exact_source(self):
         output = self.display("  a + b  ")
         self.assertIn('Expression: "  a + b  "', output)
-        self.assertIn("Top-level structure: Addition", output)
+        self.assertIn("Top-level structure: Operator application", output)
         self.assertIn('Symbol: "a"', output)
         self.assertIn('Symbol: "b"', output)
         self.assertIn("Unknown/fallback constructs: 0", output)
@@ -37,7 +41,7 @@ class TestExpressionDisplay(unittest.TestCase):
         tree = self.parser.parse(source)
         before = format_tree(tree)
         output = format_readable(tree, "tree")
-        for label in ("Addition", "Subtraction", "Group", "Exponentiation"):
+        for label in ("Operator application", "Group", "Scripted expression"):
             self.assertIn(label, output)
         for node in tree.walk():
             self.assertIn(json.dumps(node.text, ensure_ascii=False), output)
@@ -46,7 +50,7 @@ class TestExpressionDisplay(unittest.TestCase):
 
     def test_integral_fraction_and_roles(self):
         output = self.display(r"\int_0^1 \frac{x}{2}\,dx")
-        for label in ("Top-level structure: Integral", "body: Fraction", "lower:", "upper:", "variable:"):
+        for label in ("Top-level structure: Bound construct", "body: Command ", "lower:", "upper:", "variable:"):
             self.assertIn(label, output)
         self.assertIn(json.dumps(r"\frac{x}{2}"), output)
 
@@ -82,14 +86,14 @@ class TestExpressionDisplay(unittest.TestCase):
         detailed_before = format_tree(tree)
         tree_before = format_readable(tree, "tree")
         output = format_readable(tree, "summary")
-        self.assertIn("Fraction:", output)
-        self.assertIn("Integral:", output)
+        self.assertIn("Command ", output)
+        self.assertIn("Bound construct:", output)
         self.assertIn("intermediate implicit-operation nodes omitted", output)
-        self.assertNotIn("Operator juxtaposition:", output)
+        self.assertNotIn("Operator application:", output)
         self.assertNotIn("more components;", output)
         self.assertEqual(format_tree(tree), detailed_before)
         self.assertEqual(format_readable(tree, "tree"), tree_before)
-        self.assertIn("Operator juxtaposition:", tree_before)
+        self.assertIn("Operator application:", tree_before)
         self.assertEqual(len(tree_before.splitlines()), len(list(tree.walk())) + 2)
         for node in tree.walk():
             self.assertEqual(node.text, source[node.start:node.end])
@@ -100,7 +104,7 @@ class TestExpressionDisplay(unittest.TestCase):
             "syntax": {"implicit_operator": {
                 "token": "@", "precedence": 20, "associativity": "left"}}}))
         output = format_readable(parser.parse("a@b c d"), "summary")
-        self.assertIn('Operator @: "a@b"', output)
+        self.assertIn('Operator application: "a@b"', output)
         self.assertIn("1 intermediate implicit-operation nodes omitted", output)
 
     def test_unconfigured_symbols_are_preserved_not_parse_failures(self):
@@ -116,7 +120,7 @@ class TestExpressionDisplay(unittest.TestCase):
             self.parser.parse(r"\unlistedSymbol{")
 
     def test_detailed_default_remains_byte_identical(self):
-        expected = "BinaryOperator(+) [0:3] notation=+ source=user configuration\n  Atom(a) [0:1]\n  Atom(b) [2:3]\n"
+        expected = "NaryOperator(+) [0:3] notation=+ source=SMGloM catalogue\n  Atom(a) [0:1]\n  Atom(b) [2:3]\n"
         for args in (["a+b"], ["--view", "detailed", "a+b"]):
             with patch("sys.stdout", new_callable=io.StringIO) as output:
                 self.assertEqual(main(args), 0)

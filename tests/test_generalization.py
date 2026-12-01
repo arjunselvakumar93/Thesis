@@ -15,6 +15,10 @@ from review_workflow import find_expression_candidates
 from review_scope import build_review_scopes, render_review_scope
 
 
+from ast_test_helpers import development_catalogue
+
+
+@development_catalogue
 class TestGeneralizationStress(unittest.TestCase):
     def test_fixture_is_isolated_and_every_region_is_reported_separately(self):
         result = evaluate(DEFAULT_FIXTURE)
@@ -122,7 +126,7 @@ class TestGeneralizationStress(unittest.TestCase):
             with self.subTest(token=token):
                 after = after_parser.parse(token + "(x)")
                 self.assertEqual(after.kind, "FunctionApplication")
-                self.assertTrue(find_expression_candidates(token, configured, []))
+                self.assertEqual(find_expression_candidates(token, configured, []), [])
 
 
 if __name__ == "__main__":

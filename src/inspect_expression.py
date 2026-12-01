@@ -48,22 +48,12 @@ def _readable_label(node):
         return "Unknown Symbol"
     if node.kind == "OpaqueCommandApplication":
         return "Unknown Command (fallback)"
-    if node.kind in {"BinaryOperator", "NaryOperator"}:
-        return {"+": "Addition", "-": "Subtraction", "−": "Subtraction",
-                "*": "Multiplication", r"\times": "Multiplication",
-                r"\cdot": "Multiplication", "/": "Division", "=": "Equality"
-                }.get(node.value, f"Operator {node.value}")
-    if node.kind == "UnaryOperator":
-        return {"-": "Negation", "−": "Negation", "+": "Unary Plus"}.get(
-            node.value, f"Unary Operator {node.value}")
-    if node.kind == "Command" and node.value == r"\frac" and node.roles == ("numerator", "denominator"):
-        return "Fraction"
+    if node.kind in {"BinaryOperator", "NaryOperator", "UnaryOperator"}:
+        return "Operator application"
     if node.kind in {"BoundExpression", "BinderApplication", "BigOperatorApplication"}:
-        name = getattr(node.metadata, "name", "")
-        return name.capitalize() if name else {r"\int": "Integral", "∫": "Integral"}.get(
-            node.value, f"Bound Construct {node.value}")
+        return "Bound construct"
     if node.kind == "ScriptedExpression":
-        return "Exponentiation (superscript syntax)" if node.roles == ("base", "^") else "Scripted Expression"
+        return "Scripted expression"
     return {"Atom": "Symbol", "GroupedExpression": "Group",
             "OpaqueArgument": "Uninterpreted Argument",
             "OpaqueEnvironmentBody": "Uninterpreted Environment Body (fallback)",
@@ -134,15 +124,17 @@ def main(argv=None):
     cli.add_argument("--view", choices=("summary", "tree", "detailed"), default="detailed",
                      help="Display style (default: detailed, for compatibility)")
     cli.add_argument("--file", type=Path, help="Parse every math region in a TeX file")
-    cli.add_argument("--config", type=Path, default=Path(__file__).resolve().parents[1] / "expression-config.example.json")
+    cli.add_argument("--config", type=Path, default=None)
     args = cli.parse_args(argv)
     if (args.expression is None) == (args.file is None):
         cli.error("Supply an expression or --file")
     try:
-        config = build_expression_config(json.loads(args.config.read_text(encoding="utf-8-sig")))
+        if args.config:
+            raise ValueError("Runtime grammar comes from the catalogue, not mathematical configuration")
+        config = build_expression_config()
         registry = NotationRegistry.from_config(config)
         if args.file:
-            regions = parse_math_regions(args.file.read_text(encoding="utf-8"), registry, args.file)
+            regions = parse_math_regions(args.file.read_bytes().decode("utf-8"), registry, args.file)
             for region in regions:
                 print(f"Math region [{region.start}:{region.end}]")
                 print("UnsupportedExpression: " + region.error if region.error else (

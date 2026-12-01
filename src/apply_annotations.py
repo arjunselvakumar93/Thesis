@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import re
 import shutil
 from pathlib import Path
 from expression_document import parse_papers, find_ast_occurrences
@@ -48,6 +49,8 @@ def _select_candidate(decision, candidates):
         matching = [item for item in matching if item.get("module") == module]
     if len(matching) == 1:
         return matching[0]
+    if len({(c.get("repository"), c.get("module"), c.get("macro")) for c in matching}) != 1:
+        return None
     stored = decision.get("candidate_classification")
     if stored and matching:
         keys = ("pattern_type", "grammar_adapter", "implicit", "separator", "operator",
@@ -72,12 +75,13 @@ def validate_decisions(decisions, records=None, papers_dir=PAPERS_DIR):
     candidates_by_symbol = {}
     occurrences_by_candidate = {}
     regex_cache = {}
+    current_sources = {}
     valid = []
     valid_matches = []
     stale = []
     unverifiable = []
-    default_config = json.loads(
-        (PROJECT_DIR / "expression-config.example.json").read_text(encoding="utf-8-sig"))
+    from notation_catalog import build_expression_config
+    default_config = build_expression_config(records=records)
 
     for index, decision in enumerate(decisions):
         if decision.get("annotation_ready") is False or decision.get("decision") == "unresolved":
@@ -108,7 +112,7 @@ def validate_decisions(decisions, records=None, papers_dir=PAPERS_DIR):
                 continue
             config_key = (method, json.dumps(decision.get("expression_config"), sort_keys=True))
             if config_key not in regex_cache:
-                patterns = compile_regex_catalog(build_catalog(records, decision.get("expression_config")))
+                patterns = compile_regex_catalog(build_catalog(records))
                 by_span = defaultdict(list)
                 for match in find_regex_review_matches(papers_dir, patterns, method=method):
                     by_span[match_occurrence_key(match, Path(papers_dir))].append(match)
@@ -138,12 +142,9 @@ def validate_decisions(decisions, records=None, papers_dir=PAPERS_DIR):
             if search_key not in candidates_by_symbol:
                 if direct_classification:
                     from notation_catalog import annotation_candidates, build_catalog
-                    candidates_by_symbol[search_key] = annotation_candidates(build_catalog(
-                        records, decision.get("expression_config", default_config)))
+                    candidates_by_symbol[search_key] = annotation_candidates(build_catalog(records))
                 else:
-                    candidates_by_symbol[search_key] = (
-                        find_expression_candidates(symbol, decision["expression_config"], records)
-                        if "expression_config" in decision else find_generic_candidates(symbol, records))
+                    candidates_by_symbol[search_key] = find_generic_candidates(symbol, records)
             candidate = _select_candidate(decision, candidates_by_symbol[search_key])
             if candidate is None:
                 unverifiable.append((index, decision, "semantic candidate not found uniquely"))
@@ -160,9 +161,14 @@ def validate_decisions(decisions, records=None, papers_dir=PAPERS_DIR):
             if candidate_key not in occurrences_by_candidate:
                 from notation_catalog import build_expression_config
                 expression_config = build_expression_config(
-                    decision.get("expression_config", default_config), records)
+                    None, records)
+                regions = parse_papers(papers_dir, expression_config)
+                for region in regions:
+                    base = Path(papers_dir)
+                    relative = region.file.name if base.is_file() else region.file.relative_to(base)
+                    current_sources[_normalise_file(relative)] = region.source
                 matches = find_ast_occurrences(
-                    parse_papers(papers_dir, expression_config), classification,
+                    regions, classification,
                     expression_config, candidate)
                 occurrences_by_candidate[candidate_key] = {
                     match_occurrence_key(match, Path(papers_dir)): match
@@ -188,9 +194,20 @@ def validate_decisions(decisions, records=None, papers_dir=PAPERS_DIR):
                     unverifiable.append((index, decision, "replacement does not match validated semantic arguments"))
                     continue
             valid.append(item)
+            matched["validated_identity"] = {
+                "semantic_repository": candidate.get("repository") if method == "ast" else entry.get("repository"),
+                "semantic_module": candidate.get("module") if method == "ast" else entry.get("module"),
+            }
             valid_matches.append((index, decision, matched))
         else:
-            stale.append(item)
+            source = current_sources.get(_normalise_file(decision.get("file", "")))
+            start, end = decision.get("start"), decision.get("end")
+            if (source is not None and type(start) is int and type(end) is int
+                    and 0 <= start < end <= len(source) and decision.get("source_hash") ==
+                    hashlib.sha256(source[start:end].encode("utf-8")).hexdigest()):
+                unverifiable.append((index, decision, "source unchanged; current catalogue grammar cannot establish this scope"))
+            else:
+                stale.append(item)
 
     return {"valid": valid, "valid_matches": valid_matches,
             "stale": stale, "unverifiable": unverifiable}
@@ -198,7 +215,7 @@ def validate_decisions(decisions, records=None, papers_dir=PAPERS_DIR):
 
 def materialize_valid_decisions(validation):
     """Return independently usable copies of the validated current decisions."""
-    current = [dict(decision) for _, decision, _ in validation.get("valid_matches", [])
+    current = [dict(decision, **(match or {}).get("validated_identity", {})) for _, decision, match in validation.get("valid_matches", [])
                if decision.get("decision") == "accepted" and decision.get("semantic_suggestion")]
     if len({decision.get("method", "ast") for decision in current}) > 1:
         raise ValueError("Apply different matching methods in separate batches and output copies")
@@ -305,7 +322,9 @@ class PlannedReplacement:
         return self.decision.get("semantic_macro", "")
 
 
-def build_module_declaration(module_name, repository="arithmetics"):
+def build_module_declaration(module_name, repository):
+    if not repository or not module_name:
+        raise ValueError("Explicit catalogue repository and module provenance is required")
     return f"\\usemodule[smglom/{repository}]{{mod?{module_name}}}"
 
 
@@ -335,8 +354,9 @@ def prepare_output_folder(papers_dir=None, output_dir=None):
 
 
 def insert_required_modules(text, module_names):
-    specs = {item if isinstance(item, tuple) else ("arithmetics", item)
-             for item in module_names}
+    specs = set(module_names)
+    if any(not isinstance(item, tuple) or len(item) != 2 or not all(item) for item in specs):
+        raise ValueError("Module imports require explicit (repository, module) provenance")
     declarations = [build_module_declaration(module, repository)
                     for repository, module in sorted(specs)
                     if build_module_declaration(module, repository) not in text]
@@ -450,6 +470,8 @@ def _render_node(node):
                 or rendered.find(child.original, position + 1) != -1):
             raise ValueError(f"child source is ambiguous in parent template: {child.original!r}")
         child_rendered = _render_node(child)
+        if re.search(r"\\[A-Za-z]+$", child_rendered) and re.match(r"[A-Za-z]", rendered[position + len(child.original):]):
+            child_rendered += "{}"
         rendered = rendered[:position] + child_rendered + rendered[position + len(child.original):]
     return rendered
 
@@ -467,6 +489,8 @@ def render_application_plan(source, plan):
                            "detail": str(error), "decision_count": count(root)})
     result = source
     for start, end, replacement, _ in sorted(rendered, key=lambda item: item[0], reverse=True):
+        if re.search(r"\\[A-Za-z]+$", replacement) and re.match(r"[A-Za-z]", result[end:]):
+            replacement += "{}"
         result = result[:start] + replacement + result[end:]
     rendered_count = sum(count(root) for _, _, _, root in rendered)
     return result, rendered, failed, rendered_count
@@ -492,9 +516,7 @@ def apply_annotations(decisions, return_report=False, output_dir=None):
             report["failed_decisions"] += count
             report["failure_reasons"]["file_not_found"] += count
             continue
-        regex_source = any(item.get("method") in {"regex", "hybrid"} for item in grouped[relative_file])
-        source = (output_file.read_bytes().decode("utf-8") if regex_source
-                  else output_file.read_text(encoding="utf-8"))
+        source = output_file.read_bytes().decode("utf-8")
         plan = build_application_plan(source, grouped[relative_file], relative_file)
         transformed, roots, render_failures, rendered_count = render_application_plan(source, plan)
         successful = []
@@ -504,15 +526,12 @@ def apply_annotations(decisions, return_report=False, output_dir=None):
                 visit(child)
         for _, _, _, root in roots:
             visit(root)
-        modules = {(item.decision.get("semantic_repository", "arithmetics"),
+        modules = {(item.decision.get("semantic_repository"),
                     item.decision.get("semantic_module")) for item in successful
                    if item.decision.get("semantic_module")}
         final = insert_required_modules(transformed, modules)
         if final != source:
-            if regex_source:
-                output_file.write_bytes(final.encode("utf-8"))
-            else:
-                output_file.write_text(final, encoding="utf-8")
+            output_file.write_bytes(final.encode("utf-8"))
         report["successfully_written_files"] += 1
         report["unique_source_nodes"] += plan["unique_source_nodes"]
         report["same_span_conflicts"] += len(plan["same_span_conflicts"])
@@ -580,8 +599,7 @@ def main(argv=None):
     if args.check_conflicts:
         for relative_file, file_decisions in sorted(_group(current).items()):
             path = papers if papers.is_file() else papers / relative_file
-            source = (path.read_bytes().decode("utf-8") if any(d.get("method") in {"regex", "hybrid"} for d in file_decisions)
-                      else path.read_text(encoding="utf-8"))
+            source = path.read_bytes().decode("utf-8")
             plan = build_application_plan(source, file_decisions, relative_file)
             print(f"\n{relative_file}: unique nodes={plan['unique_source_nodes']}, "
                   f"nested={plan['nested_relationships']}, safe={len(plan['safe'])}")

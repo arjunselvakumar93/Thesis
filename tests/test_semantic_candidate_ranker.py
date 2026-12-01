@@ -15,6 +15,10 @@ def candidate(macro, module, source="SMGloM"):
             "classification": {"pattern_type": "binary_infix", "operator": "+"}}
 
 
+from ast_test_helpers import development_catalogue
+
+
+@development_catalogue
 class TestSemanticCandidateRanker(unittest.TestCase):
     def setUp(self):
         self.raw = [candidate("one", "module-one"), candidate("two", "module-two")]

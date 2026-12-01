@@ -227,23 +227,25 @@ def parse_symdef(
     Parse a complete \\symdef declaration.
     """
 
-    command_position = declaration.find(
-        r"\symdef",
-        start_position
-    )
+    command = re.search(r"\\sym(?:def|decl)(?![A-Za-z])", declaration[start_position:])
+    command_position = start_position + command.start() if command else -1
 
     if command_position == -1:
         return None
 
     current = (
         command_position
-        + len(r"\symdef")
+        + len(command.group())
     )
 
     current = skip_whitespace(
         declaration,
         current
     )
+
+    starred = current < len(declaration) and declaration[current] == "*"
+    if starred:
+        current = skip_whitespace(declaration, current + 1)
 
     macro, current = read_group(
         declaration,
@@ -277,10 +279,10 @@ def parse_symdef(
         current
     )
 
-    notation, current = read_group(
-        declaration,
-        current
-    )
+    if command.group() == r"\symdecl":
+        notation = ""
+    else:
+        notation, current = read_group(declaration, current)
 
     if notation is None:
         return None
@@ -290,10 +292,10 @@ def parse_symdef(
     )
 
     return {
-        "declaration_type": "symdef",
-        "macro": macro,
-        "name": options.get("name"),
-        "args": options.get("args"),
+        "declaration_type": command.group()[1:],
+        "macro": None if starred else macro,
+        "name": options.get("name", macro if starred else None),
+        "args": options.get("args", "0"),
         "options": options,
         "notation": notation,
         "placeholders":
@@ -431,15 +433,13 @@ def extract_declarations_from_text(
 
     while True:
 
-        position = text.find(
-            command,
-            search_position
-        )
+        found = re.search(re.escape(command) + r"(?![A-Za-z])", text[search_position:])
+        position = search_position + found.start() if found else -1
 
         if position == -1:
             break
 
-        if command == r"\symdef":
+        if command in {r"\symdef", r"\symdecl"}:
 
             parsed = parse_symdef(
                 text,
@@ -544,7 +544,7 @@ def scan_repository(
         )
 
         for record in (
-            symdefs + notations
+            symdefs + extract_declarations_from_text(text, r"\symdecl") + notations
         ):
 
             record[

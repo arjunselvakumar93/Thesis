@@ -297,6 +297,8 @@ def match_candidate(root, candidate, registry):
 
 
 def match_ast(root, classification, registry):
+    if classification.get("grammar_adapter"):
+        return match_classification(root, classification, registry)
     pattern = classification.get("pattern_type")
     visible = classification.get({"sequence": "separator", "binary_infix": "operator", "unary": "operator",
                                   "command": "command"}.get(pattern, ""))
@@ -356,23 +358,6 @@ def match_ast(root, classification, registry):
             if len(node.children) != 2:
                 continue
             children = node.children
-        elif pattern == "template":
-            grammar_interp = classification.get("grammar_interpretation", {})
-            node_kind = grammar_interp.get("node_kind")
-            if node_kind == "MultiPartApplication" and node.kind == "Command":
-                parts = grammar_interp.get("parts", [])
-                arguments_expected = sum(1 for p in parts if p.get("kind") == "argument")
-                if arguments_expected == len(node.children):
-                    first_part = parts[0] if parts else {}
-                    first_fixed_text = first_part.get("text", "")
-                    if first_fixed_text.startswith(r"\sqrt") and canonicalize_tex_notation(node.value) == canonicalize_tex_notation(r"\sqrt"):
-                        children = node.children
-                    else:
-                        continue
-                else:
-                    continue
-            else:
-                continue
         else:
             continue
         arguments = []

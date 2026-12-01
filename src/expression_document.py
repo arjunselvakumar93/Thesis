@@ -119,6 +119,28 @@ def _source_location(source, offset):
     return source.count("\n", 0, offset) + 1, offset - line_start + 1, original_line
 
 
+def find_source_expression_spans(papers_dir, query):
+    """Locate exact mathematical source text at lexical boundaries, without parsing."""
+    from notation_catalog import REGEX_LEXEME
+    base = Path(papers_dir)
+    paths = [base] if base.is_file() else sorted(base.rglob("*.tex"))
+    found = []
+    if not query:
+        return found
+    for path in paths:
+        source = path.read_bytes().decode("utf-8")
+        for region in extract_math_regions(source):
+            start, end = region["start"], region["start"] + len(region["text"])
+            tokens = list(REGEX_LEXEME.finditer(region["text"]))
+            starts, ends = {start + t.start() for t in tokens}, {start + t.end() for t in tokens}
+            position = source.find(query, start, end)
+            while position != -1:
+                if position in starts and position + len(query) in ends:
+                    found.append((path, position, position + len(query)))
+                position = source.find(query, position + 1, end)
+    return found
+
+
 def find_regex_occurrences(source, patterns, file=None):
     """Match flat compiled notation without parsing or reading balanced groups.
 
@@ -601,7 +623,7 @@ def parse_papers(papers_dir, configuration):
     target = Path(papers_dir)
     paths = [target] if target.is_file() else sorted(target.rglob("*.tex"))
     return [region for path in paths
-            for region in parse_math_regions(path.read_text(encoding="utf-8"), registry, path)]
+            for region in parse_math_regions(path.read_bytes().decode("utf-8"), registry, path)]
 
 
 def find_ast_occurrences(regions, classification, configuration, candidate=None):

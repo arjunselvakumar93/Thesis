@@ -13,6 +13,10 @@ from expression_parser import ExpressionParser
 from expression_parser import NotationRegistry
 
 
+from ast_test_helpers import development_catalogue
+
+
+@development_catalogue
 class TestUnicodeMath(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

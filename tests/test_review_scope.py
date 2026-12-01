@@ -34,6 +34,10 @@ def candidate(macro, name, pattern, visible, roles=()):
             "classification": rule, "evidence": [{"signal": "test_metadata"}]}
 
 
+from ast_test_helpers import development_catalogue
+
+
+@development_catalogue
 class TestReviewScope(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -174,6 +178,51 @@ class TestReviewScope(unittest.TestCase):
             self.assertEqual(decision["semantic_macro"], "testPlus")
             self.assertEqual(decision["semantic_suggestion"], r"\testPlus{x,y}")
             self.assertEqual(decision["end"] - decision["start"], len("x+y"))
+
+    def test_compact_preview_lists_locations_without_repeated_cards_or_writes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            paper = Path(directory, "paper.tex")
+            paper.write_text("$x+y$ $a+b$", encoding="utf-8")
+            regions = parse_papers(paper, self.config)
+            with patch.object(review_workflow, "scan_available_smglom", return_value=[]), \
+                 patch.object(review_workflow, "save_decisions") as save, \
+                 patch("builtins.input") as ask, redirect_stdout(io.StringIO()) as output:
+                count = review_workflow.run_generic_review("+", [self.plus], paper, self.config, regions,
+                                                           preview=True, compact=True)
+            self.assertEqual(count, 2)
+            save.assert_not_called()
+            ask.assert_not_called()
+            text = output.getvalue()
+            self.assertIn("Method: AST", text)
+            self.assertIn("Search: +", text)
+            self.assertIn("Found 2 review scope(s)", text)
+            self.assertIn("[1] 1:2 | x+y", text)
+            self.assertIn("[2] 1:8 | a+b", text)
+            self.assertNotIn("Original formula:", text)
+            self.assertEqual(text.count("paper.tex"), 1)
+            self.assertNotIn("Candidates: 1 | Ambiguous: False", text)
+            self.assertLess(len(text.splitlines()), 25)
+
+    def test_compact_interactive_waits_and_distinguishes_proposed_from_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            paper = Path(directory, "paper.tex")
+            paper.write_text("$x+y$ $a+b$", encoding="utf-8")
+            output = io.StringIO()
+            def choose(_):
+                self.assertIn("Review 1/2", output.getvalue())
+                self.assertNotIn("Review 2/2", output.getvalue())
+                return self.plus
+            with patch.object(review_workflow, "scan_available_smglom", return_value=[]), \
+                 patch.object(review_workflow, "choose_candidate", side_effect=[self.plus, None]), \
+                 patch.object(review_workflow, "ask_for_decision", side_effect=lambda: (choose([]) and "rejected")), \
+                 patch.object(review_workflow, "save_decisions", return_value=1) as save, redirect_stdout(output):
+                review_workflow.run_generic_review("+", [self.plus], paper, self.config,
+                                                  compact=True, range_selection=False)
+            self.assertEqual(save.call_args.args[0][0]["decision"], "rejected")
+            self.assertIn("Proposed annotation:", output.getvalue())
+            self.assertIn("Status: Awaiting human confirmation", output.getvalue())
+            self.assertIn("Status: Rejected", output.getvalue())
+            self.assertNotIn("Status: Accepted", output.getvalue())
 
     def test_cli_forwards_preview_ast_and_scope_order_without_tree_selection(self):
         with redirect_stdout(io.StringIO()), patch.object(sys, "argv", ["review_workflow.py", "--preview", "--show-ast",
@@ -404,6 +453,25 @@ class TestReviewScope(unittest.TestCase):
                 self.assertEqual(texts, expected)
                 self.assertTrue(all(text not in {"^", "_", "{n+1", "n+1}"}
                                     for text in texts))
+
+    def test_zero_argument_ast_target_is_reviewable_without_invented_arguments(self):
+        from notation_catalog import build_catalog, annotation_candidates
+        from smglom_notation_extractor import scan_available_smglom
+        entries = build_catalog(scan_available_smglom(quiet=True))
+        candidate = next(c for c in annotation_candidates(entries)
+                         if c["macro"] == "ComplexNumbers" and c["module"] == "complexnumbers")
+        with tempfile.TemporaryDirectory() as directory:
+            paper = Path(directory, "paper.tex")
+            source = r"$\mathbb{C}$"
+            paper.write_bytes(source.encode("utf-8"))
+            regions = parse_papers(paper, self.config)
+            matches = find_ast_occurrences(regions, candidate["classification"], self.config, candidate)
+            scopes = build_review_scopes(matches, (candidate,))
+            self.assertEqual(len(scopes), 1)
+            self.assertTrue(scopes[0].review_ready)
+            self.assertEqual(scopes[0].arguments, ())
+            self.assertEqual(scopes[0].matched_source, r"\mathbb{C}")
+            self.assertEqual(paper.read_bytes(), source.encode("utf-8"))
 
 
 if __name__ == "__main__":

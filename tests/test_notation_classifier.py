@@ -14,6 +14,10 @@ from notation_catalog import (
 )
 
 
+from ast_test_helpers import development_catalogue
+
+
+@development_catalogue
 class TestNotationClassifier(unittest.TestCase):
 
     def test_binary_infix_greater_than(self):

@@ -10,12 +10,17 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 import review_workflow
+from ast_test_helpers import fixture_candidates
 from expression_document import find_ast_occurrences, parse_papers
 from notation_catalog import build_expression_config
 from review_scope import build_review_scopes
 from smglom_notation_extractor import scan_available_smglom
 
 
+from ast_test_helpers import development_catalogue
+
+
+@development_catalogue
 class TestRawStarReview(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -39,7 +44,7 @@ class TestRawStarReview(unittest.TestCase):
         self.assertNotIn(r"\times", json.dumps(star))
 
     def test_synthetic_config_reviews_exact_outer_scope(self):
-        candidates = review_workflow.find_expression_candidates("*", self.config, self.records)
+        candidates = fixture_candidates("*", self.config, self.records)
         self.assertEqual({item["macro"] for item in candidates}, {"fooTimes"})
         candidate = candidates[0]
         matches = find_ast_occurrences(parse_papers(self.paper, self.config),
@@ -70,7 +75,7 @@ class TestRawStarReview(unittest.TestCase):
         self.assertEqual([scope.matched_source for scope in scopes], ["x+y", "x - y"])
 
     def test_preview_uses_synthetic_candidate_without_writing(self):
-        candidates = review_workflow.find_expression_candidates("*", self.config, self.records)
+        candidates = fixture_candidates("*", self.config, self.records)
         regions = parse_papers(self.paper, self.config)
         output = io.StringIO()
         with patch.object(review_workflow, "save_decisions") as save, redirect_stdout(output):
@@ -95,8 +100,8 @@ class TestRawStarReview(unittest.TestCase):
              redirect_stdout(output):
             review_workflow.main()
         text = output.getvalue()
-        self.assertIn("Structure:\nmultiplication", text)
-        self.assertIn("Annotation status:\nNot annotation-ready.", text)
+        self.assertIn("Unparsed math regions:", text)
+        self.assertNotIn("Status: Accepted", text)
         self.assertNotIn(r"\fooTimes", text)
 
 

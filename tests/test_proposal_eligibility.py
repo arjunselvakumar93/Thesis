@@ -13,6 +13,10 @@ from expression_parser import NotationRegistry
 from expression_annotation import proposal_eligibility, assess_proposal_candidates
 
 
+from ast_test_helpers import development_catalogue
+
+
+@development_catalogue
 class TestProposalEligibility(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

@@ -29,13 +29,17 @@ from apply_annotations import (
 
 
 
+from ast_test_helpers import development_catalogue
+
+
+@development_catalogue
 class TestModuleHandling(unittest.TestCase):
 
     def test_build_module_declaration(self):
 
-        result = build_module_declaration(
-            "arithmetics"
-        )
+        with self.assertRaises(TypeError):
+            build_module_declaration("arithmetics")
+        result = build_module_declaration("arithmetics", "arithmetics")
 
         self.assertEqual(
             result,
@@ -57,8 +61,8 @@ class TestModuleHandling(unittest.TestCase):
         result = insert_required_modules(
             original,
             [
-                "arithmetics",
-                "arithmetics"
+                ("arithmetics", "arithmetics"),
+                ("arithmetics", "arithmetics")
             ]
         )
 
@@ -76,6 +80,7 @@ class TestModuleHandling(unittest.TestCase):
 
 
 
+@development_catalogue
 class TestDecisionPersistence(unittest.TestCase):
 
     def setUp(self):

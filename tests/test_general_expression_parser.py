@@ -20,6 +20,7 @@ from expression_parser import NotationRegistry, Operator
 from expression_parser import tokenize
 from inspect_expression import main as inspect_main
 from review_scope import build_review_scopes
+from ast_test_helpers import fixture_candidates
 from parser_diagnostics import coverage_report
 from notation_catalog import (annotation_candidates, build_catalog, catalog_statistics,
                               registry_from_catalog, search_catalog)
@@ -32,9 +33,15 @@ from apply_annotations import validate_decisions
 
 
 def configuration():
-    return json.loads((ROOT / "expression-config.example.json").read_text(encoding="utf-8-sig"))
+    fixture = json.loads((ROOT / "expression-config.example.json").read_text(encoding="utf-8-sig"))
+    fixture.setdefault("notation_aliases", {})[r"\neq"] = r"\ne"
+    return fixture
 
 
+from ast_test_helpers import development_catalogue
+
+
+@development_catalogue
 class TestGeneralExpressionParser(unittest.TestCase):
     def setUp(self):
         self.config = configuration()
@@ -170,7 +177,7 @@ class TestGeneralExpressionParser(unittest.TestCase):
         configured = build_expression_config(raw, [])
         after = ExpressionParser(registry=NotationRegistry.from_config(configured)).parse(r"\foo{x}")
         self.assertEqual(after.kind, "Command")
-        self.assertTrue(find_expression_candidates(r"\foo", configured, []))
+        self.assertEqual(find_expression_candidates(r"\foo", configured, []), [])
 
     def test_complex_opaque_command_composes_with_known_grammar(self):
         source = (r"\frac{\foo{x+y}+\sum_{\omega_i\in A}P(\omega_i)}"
@@ -587,8 +594,8 @@ class TestGeneralExpressionParser(unittest.TestCase):
 
     def test_inspection_cli(self):
         with patch("sys.stdout", new_callable=io.StringIO) as output:
-            self.assertEqual(inspect_main(["a+b*c"]), 0)
-        self.assertIn("BinaryOperator(*)", output.getvalue())
+            self.assertEqual(inspect_main([r"a+b\cdot c"]), 0)
+        self.assertIn(r"NaryOperator(\cdot)", output.getvalue())
         with patch("sys.stdout", new_callable=io.StringIO) as output:
             self.assertEqual(inspect_main([r"\unknown{x}"]), 0)
         self.assertIn("OpaqueCommandApplication", output.getvalue())
@@ -659,7 +666,7 @@ class TestGeneralExpressionParser(unittest.TestCase):
     def test_verified_list_items_can_be_annotated_but_failed_regions_cannot(self):
         config = build_expression_config(json.loads(
             (ROOT / "tests/fixtures/configs/test_raw_star_semantics.json").read_text(encoding="utf-8")), [])
-        candidate, = review_workflow.find_expression_candidates("*", config, [])
+        candidate, = fixture_candidates("*", config, [])
         source = "$a*b,c*d$ $a*b+$"
         with tempfile.TemporaryDirectory() as directory:
             paper = Path(directory) / "paper.tex"
@@ -671,7 +678,8 @@ class TestGeneralExpressionParser(unittest.TestCase):
             decisions = [review_workflow.build_review_decision(match, candidate, rule, paper)
                          for match in matches]
             validation = apply_annotations.validate_decisions(decisions, [], paper)
-            self.assertEqual(len(validation["valid"]), 2)
+            self.assertEqual(validation["valid"], [])
+            self.assertEqual(len(validation["unverifiable"]), 2)
             plan = apply_annotations.build_application_plan(source, decisions, "paper.tex")
             result, _, failures, count = apply_annotations.render_application_plan(source, plan)
             self.assertEqual(result, r"$\fooTimes{a}{b},\fooTimes{c}{d}$ $a*b+$")
@@ -689,7 +697,7 @@ class TestGeneralExpressionParser(unittest.TestCase):
                 self.assertIn("Context:", output.getvalue())
                 self.assertIn("excluded from review/annotation", output.getvalue())
                 return ""
-            with patch.object(sys, "argv", ["review_workflow.py", "--paper", str(paper)]), \
+            with patch.object(sys, "argv", ["review_workflow.py", "--paper", str(paper), "--show-ast"]), \
                  patch("builtins.input", side_effect=answer), redirect_stdout(output):
                 review_workflow.main()
 
@@ -748,6 +756,7 @@ class TestGeneralExpressionParser(unittest.TestCase):
         self.assertEqual([node.value for node in tree.children], ["≤", "≥"])
 
 
+@development_catalogue
 class TestRegistryIntegration(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -770,9 +779,10 @@ class TestRegistryIntegration(unittest.TestCase):
             decisions = [review_workflow.build_review_decision(match, candidate, rule, paper)
                          for match in matches]
             validation = validate_decisions(decisions, self.records, paper)
-            self.assertEqual(len(validation["valid"]), 2)
+            self.assertEqual(validation["valid"], [])
+            self.assertEqual(len(validation["unverifiable"]), 2)
             plan = apply_annotations.build_application_plan(
-                source, apply_annotations.materialize_valid_decisions(validation), "paper.tex")
+                source, decisions, "paper.tex")
             rendered, _, failures, count = apply_annotations.render_application_plan(source, plan)
             self.assertEqual(rendered, r"$\sum_i \atimes{a,b}\leq\sum_j \atimes{c,d}$")
             self.assertEqual(count, 2)
@@ -856,14 +866,15 @@ class TestRegistryIntegration(unittest.TestCase):
         statistics = catalog_statistics(base_entries)
         self.assertEqual(sum(statistics["unsupported_by_reason"].values()),
                          statistics["grammar_unsupported"])
-        self.assertEqual(statistics["supported_by_adapter"].get("BinderAdapter"), 33)
+        self.assertEqual(statistics["supported_by_adapter"].get("BinderAdapter"), 49)
 
         configured = build_catalog([], self.config if hasattr(self, "config") else configuration())
         compiled, diagnostics = registry_from_catalog(configured)
         self.assertFalse([item for item in diagnostics if item.get("reason") == "unsupported notation structure"
                           and item.get("macro") in {"sum", "prod", "int"}])
         registry = NotationRegistry.from_config(compiled)
-        self.assertIn(r"\sum", registry.bound_constructs)
+        self.assertEqual(registry.bound_constructs, {})
+        self.assertEqual(configured, [])
 
     def test_catalogue_search_uses_classified_visible_notation_before_raw_text(self):
         entries = build_catalog(scan_available_smglom(quiet=True))
@@ -935,6 +946,8 @@ class TestRegistryIntegration(unittest.TestCase):
         cfg = build_expression_config({"operators": [{"token": r"\fooop", "precedence": 10,
             "associativity": "left", "semantic_macro": "customOperation"}]})
         candidates = review_workflow.find_expression_candidates(r"\fooop", cfg, [])
+        self.assertEqual(candidates, [])
+        candidates = fixture_candidates(r"\fooop", cfg, [])
         self.assertEqual(len(candidates), 1)
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -945,9 +958,13 @@ class TestRegistryIntegration(unittest.TestCase):
                 review_workflow.run_generic_review(r"\fooop", candidates, root, cfg)
             decisions = save.call_args.args[0]
             self.assertEqual(decisions[0]["semantic_suggestion"], r"\customOperation{a}{b}")
-            self.assertEqual(len(validate_decisions(decisions, [], root)["valid"]), 1)
+            validation = validate_decisions(decisions, [], root)
+            self.assertEqual(validation["valid"], [])
+            self.assertEqual(len(validation["unverifiable"]), 1)
             (root / "paper.tex").write_text(r"$a\fooop c$", encoding="utf-8")
-            self.assertEqual(len(validate_decisions(decisions, [], root)["stale"]), 1)
+            self.assertEqual(len(validate_decisions(decisions, [], root)["unverifiable"]), 1)
+            plan = apply_annotations.build_application_plan(r"$a\fooop c$", decisions, "paper.tex")
+            self.assertEqual(len(plan["stale"]), 1)
 
     def test_multiline_application_uses_original_spans(self):
         cfg = configuration()
@@ -1000,7 +1017,7 @@ class TestRegistryIntegration(unittest.TestCase):
             with redirect_stdout(io.StringIO()), patch.object(review_workflow, "PAPERS_DIR", root), \
                  patch("expression_document.parse_papers", side_effect=parse_first), \
                  patch("builtins.input", side_effect=prompt), \
-                 patch.object(sys, "argv", ["review_workflow.py", "--expression-config", str(ROOT / "expression-config.example.json")]):
+                 patch.object(sys, "argv", ["review_workflow.py", "--paper", str(root / "paper.tex")]):
                 review_workflow.main()
 
     def test_tex_structure_does_not_trigger_semantic_lookup(self):

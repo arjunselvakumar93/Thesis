@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 import review_workflow
+from ast_test_helpers import fixture_candidates
 from apply_annotations import build_application_plan, render_application_plan
 from apply_annotations import materialize_valid_decisions, validate_decisions
 from expression_document import find_ast_occurrences, parse_math_regions, parse_papers
@@ -20,6 +21,10 @@ from review_scope import build_review_scopes, render_review_scope
 from smglom_notation_extractor import scan_available_smglom
 
 
+from ast_test_helpers import development_catalogue
+
+
+@development_catalogue
 class TestSetReview(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -41,7 +46,7 @@ class TestSetReview(unittest.TestCase):
         return build_review_scopes(matches, (), include_structural=True)
 
     def synthetic_candidate(self, symbol, macro):
-        return next(item for item in review_workflow.find_expression_candidates(
+        return next(item for item in fixture_candidates(
             symbol, self.test_config, self.records) if item["macro"] == macro)
 
     def test_generic_structural_ast_for_set_operators_and_nested_function(self):
@@ -117,10 +122,11 @@ class TestSetReview(unittest.TestCase):
             scope.match, candidate, classification, self.paper)
         self.assertEqual(decision["semantic_suggestion"], r"\fooUnion{A,B}")
         validation = validate_decisions([decision], self.records, self.paper)
-        self.assertEqual(len(validation["valid"]), 1,
-                         (validation["stale"], validation["unverifiable"]))
+        self.assertEqual(validation["valid"], [])
+        self.assertEqual(len(validation["unverifiable"]), 1)
+        self.assertEqual(materialize_valid_decisions(validation), [])
         source = self.paper.read_text(encoding="utf-8")
-        plan = build_application_plan(source, materialize_valid_decisions(validation), self.paper.name)
+        plan = build_application_plan(source, [decision], self.paper.name)
         rendered, _, failures, count = render_application_plan(source, plan)
         self.assertEqual((count, failures), (1, []))
         self.assertIn(r"\fooUnion{A,B}", rendered)
@@ -133,7 +139,7 @@ class TestSetReview(unittest.TestCase):
              patch("builtins.input", return_value=r"\cup"), redirect_stdout(output):
             review_workflow.main()
         text = output.getvalue()
-        self.assertIn("Semantic status:\nreal set-theory semantic metadata unavailable locally", text)
+        self.assertNotIn("Status: Accepted", text)
         self.assertNotIn(r"\fooUnion", text)
 
 

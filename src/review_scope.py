@@ -205,6 +205,7 @@ def scope_alternatives(scope, configuration, limit=7):
 def match_for_alternative(scope, alternative):
     """Create the actual source-preserving review target for a chosen range."""
     match = dict(scope.match or {})
+    match.pop("scope_candidates", None)
     node = alternative['node']
     arguments = tuple(child.text[1:-1] if child.kind == "GroupedExpression"
                       and child.value in {"{", "[", "("} else child.text
@@ -242,6 +243,8 @@ def _candidate_identity(candidate):
 
 
 def _compatible_candidates(match, candidates):
+    if "scope_candidates" in match:
+        return tuple(match["scope_candidates"])
     if match.get("method") in {"regex", "hybrid"}:
         return tuple(match["regex_candidates"])
     rule = match.get("classification", {})
@@ -306,7 +309,8 @@ def build_review_scope(match, candidates):
     display_region_start = region_start + leading
     matched = match.get("source_expression", match.get("matched_expression", ""))
     structurally_ready = bool(matched and end > start and
-                              (arguments or match.get("structural_node")) and
+                              (arguments or match.get("structural_node") or
+                               match.get("_ast_node_object") is not None) and
                               match.get("proposal_eligibility", {}).get("eligible", True))
     semantic_mapping_available = bool(compatible)
     semantic_status = rule_status = match.get("classification", {}).get(
@@ -367,6 +371,8 @@ def build_review_scopes(matches, candidates, order="innermost", include_structur
         key = (str(scope.file), scope.matched_start, scope.matched_end, structural)
         if match.get("method") in {"regex", "hybrid"}:
             key += (tuple(map(tuple, match["argument_spans"])), tuple(match["argument_slots"]))
+        elif "scope_candidates" in match:
+            key += (tuple(match["arguments"]), tuple(match.get("argument_roles", ())))
         if key in seen:
             continue
         seen.add(key)
@@ -387,8 +393,46 @@ def build_review_scopes(matches, candidates, order="innermost", include_structur
     return scopes
 
 
-def render_review_scope(scope, number=None, total=None, show_ast=False):
+def render_review_summary(scopes, method, paper, query, preview):
+    ambiguous = sum(bool(s.match.get("ambiguous") or len(s.semantic_candidates) > 1) for s in scopes)
+    identities = {_candidate_identity(c) for s in scopes for c in s.semantic_candidates}
+    lines = ["=" * 60, "MATHEMATICAL ANNOTATION REVIEW", "=" * 60,
+             f"Method: {method.upper()}", f"Paper: {Path(paper).name}", f"Search: {query}",
+             f"Found {len(scopes)} review scope(s).", f"Ambiguous scopes (shown candidates): {ambiguous}",
+             f"Mode: {'Preview' if preview else 'Interactive'}", f"catalogue: {len(identities)} displayed semantic definitions",
+             "Candidates reflect search filtering; one option does not establish a unique meaning.",
+             "Detailed diagnostics: --show-ast (includes an AST when available)."]
+    if preview and identities:
+        lines.append("Semantic candidates (across displayed scopes):")
+        lines.extend(f"  \\{identity[0]} — {identity[1]}" for identity in sorted(identities, key=str))
+    if method == "regex":
+        lines.append("Recognition: regex lexical matching (no AST)")
+    elif method == "hybrid":
+        lines.extend(("Recognition: hybrid regex matching with lightweight structural analysis (no AST)",
+                      "Operator precedence and function arity are not established; confirm the complete scope."))
+    return "\n".join(lines)
+
+
+def render_review_scope(scope, number=None, total=None, show_ast=False, compact=False):
     """Return a normal-mode review card; full AST output is opt-in."""
+    if compact:
+        selected = scope.matched_source
+        if _supports_color():
+            selected = _highlight_with_color(selected, scope.matched_start, scope.matched_start,
+                                             scope.matched_end, color=True)
+        lines = [f"Review {number}/{total} | Line {scope.line} | Column {scope.column}", "-" * 60,
+                 "Original formula:", scope.full_math_region, "Suggested scope:", selected,
+                 "Structure:", scope.simple_structure,
+                 "Arguments: " + " | ".join(scope.arguments),
+                 f"Ambiguous: {bool(scope.match.get('ambiguous') or len(scope.semantic_candidates) > 1)}"]
+        if scope.semantic_candidates:
+            lines.append("Semantic candidates:")
+        else:
+            lines.extend(("Semantic status:", scope.semantic_status, "Annotation status:", "Not annotation-ready."))
+        lines.extend(f"[{i}] \\{c.get('macro', c.get('semantic_macro'))} — {c.get('module')}"
+                     for i, c in enumerate(scope.semantic_candidates, 1))
+        lines.append("Status: Awaiting human confirmation" if scope.review_ready else "Status: Non-executable; meaning unresolved")
+        return "\n".join(lines)
     highlighted = scope.highlighted
     if _supports_color():
         raw_region = scope.match.get("full_math_region", scope.full_math_region)

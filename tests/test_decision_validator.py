@@ -12,37 +12,42 @@ import apply_annotations as decision_validator
 import validate_decisions
 
 
+from ast_test_helpers import development_catalogue
+
+
+@development_catalogue
 class TestDecisionValidator(unittest.TestCase):
     def test_replacement_is_revalidated_against_current_candidate_and_arguments(self):
         import review_workflow
         from expression_document import parse_papers, find_ast_occurrences
         from notation_catalog import build_expression_config
-        root = Path(__file__).resolve().parents[1]
-        config = build_expression_config(json.loads(
-            (root / "tests/fixtures/configs/test_raw_star_semantics.json").read_text(encoding="utf-8")), [])
-        candidate, = review_workflow.find_expression_candidates("*", config, [])
+        from smglom_notation_extractor import scan_available_smglom
+        records = scan_available_smglom(quiet=True)
+        config = build_expression_config(records=records)
+        candidate = next(c for c in review_workflow.find_generic_candidates(r"\frac", records)
+                         if c["macro"] == "adivide")
         with tempfile.TemporaryDirectory() as directory:
             paper = Path(directory) / "paper.tex"
-            original = "$a*b$"
+            original = r"$\frac{a}{b}$"
             paper.write_text(original, encoding="utf-8")
             rule = dict(candidate["classification"], expression_config=config)
             match, = find_ast_occurrences(parse_papers(paper, config), rule, config, candidate)
             accepted = review_workflow.build_review_decision(match, candidate, rule, paper)
-            self.assertEqual(len(decision_validator.validate_decisions([accepted], [], paper)["valid"]), 1)
+            self.assertEqual(len(decision_validator.validate_decisions([accepted], records, paper)["valid"]), 1)
             for status in ("rejected", "skipped", None):
                 with self.subTest(status=status):
                     unaccepted = dict(accepted, decision=status)
-                    report = decision_validator.validate_decisions([unaccepted], [], paper)
+                    report = decision_validator.validate_decisions([unaccepted], records, paper)
                     self.assertEqual(decision_validator.materialize_valid_decisions(report), [])
-            for replacement in (r"\fooTimes{changed}{b}", r"\unlistedMacro{a}{b}", None):
+            for replacement in (r"\adivide{changed}{b}", r"\unlistedMacro{a}{b}", None):
                 with self.subTest(replacement=replacement):
                     altered = dict(accepted, semantic_suggestion=replacement)
-                    report = decision_validator.validate_decisions([altered], [], paper)
+                    report = decision_validator.validate_decisions([altered], records, paper)
                     self.assertFalse(report["valid"])
                     self.assertEqual(decision_validator.materialize_valid_decisions(report), [])
                     self.assertIn("replacement does not match", report["unverifiable"][0][2])
             missing = dict(accepted, semantic_macro="unlistedMacro")
-            report = decision_validator.validate_decisions([missing], [], paper)
+            report = decision_validator.validate_decisions([missing], records, paper)
             self.assertFalse(report["valid"])
             self.assertIn("semantic candidate not found", report["unverifiable"][0][2])
             self.assertEqual(paper.read_text(encoding="utf-8"), original)

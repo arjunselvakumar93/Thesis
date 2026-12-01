@@ -403,7 +403,7 @@ def production_review_readiness(documents, records):
             grouped[decision["file"]].append(decision)
         for relative, file_decisions in grouped.items():
             source_file = target if target.is_file() else target / relative
-            source = source_file.read_text(encoding="utf-8")
+            source = source_file.read_bytes().decode("utf-8")
             plan = build_application_plan(source, file_decisions, relative)
             safe_ids.update(item.decision_id for item in plan["safe"])
             _, _, failures, _ = render_application_plan(source, plan)
@@ -521,7 +521,7 @@ def _candidate_miss_diagnostic(row, catalog):
         categories.extend(["A", "K"])
         stage = "repository/catalogue availability"
         reason = "No local catalogue record has any gold semantic macro."
-        resolution = "Install the repository that supplies the gold semantics."
+        resolution = "Obtain an authoritative declaration and provenance; a development label alone does not establish a semantic definition."
     elif explicit_semantic:
         categories.append("H")
         stage = "candidate generation for an already-semantic AST node"
@@ -530,12 +530,11 @@ def _candidate_miss_diagnostic(row, catalog):
         resolution = ("Treat the source as already annotated; presentation-notation proposal "
                       "generation should not wrap the semantic command again.")
     elif ast.get("value") not in visible_forms:
-        categories.extend(["E", "J"])
+        categories.append("J")
         stage = "visible-notation matching"
         reason = (f"AST notation {ast.get('value')!r} is absent from the catalogue spellings "
                   f"{visible_forms!r}; no semantic equivalence is configured.")
-        resolution = ("Add an explicit user semantic mapping only after confirming that the "
-                      "paper spelling is semantically equivalent to the catalogue notation.")
+        resolution = "Require an authoritative notation variant or equivalence declaration; do not introduce a manual mathematical mapping."
     else:
         categories.append("G")
         stage = "AST candidate matching"
@@ -809,13 +808,46 @@ def evaluate_corpus(manifest_path):
                                  gap["full_expression"]))
         if proof:
             gap["production_path_proof"] = proof
+    # Historical configured recognition and current executable readiness are
+    # different measurements. Preserve both without presenting configured
+    # proposals as catalogue-runtime successes.
+    coverage_audit["summary"]["configured_readiness"] = {
+        key: coverage_audit["summary"][key] for key in (
+            "annotation_ready_regions", "automatically_ready_regions",
+            "human_selection_required_regions", "review_ready_regions", "waterfall")}
+    coverage_audit["summary"]["configured_readiness"]["waterfall"] = [
+        dict(row) for row in coverage_audit["summary"]["waterfall"]]
+    runtime_automatic = sum(case["automatic_ready"] and case["review_ready"]
+                            for case in readiness_proof["cases"])
+    coverage_audit["summary"]["annotation_ready_regions"] = runtime_automatic
+    coverage_audit["summary"]["automatically_ready_regions"] = runtime_automatic
+    coverage_audit["summary"]["human_selection_required_regions"] = readiness_proof["review_ready"] - runtime_automatic
+    coverage_audit["summary"]["runtime_unverifiable_regions"] = readiness_proof["supported_checked"] - readiness_proof["review_ready"]
     coverage_audit["summary"]["review_ready_regions"] = readiness_proof["review_ready"]
+    for metric, denominator in (("raw_annotation_ready_coverage_percent", "total_math_regions"),
+                                ("eligible_annotation_coverage_percent", "annotation_eligible_regions"),
+                                ("supported_annotation_coverage_percent", "supported_annotation_eligible_regions")):
+        count = coverage_audit["summary"][denominator]
+        coverage_audit["summary"][metric] = round(100 * runtime_automatic / count, 1) if count else None
+    for row in coverage_audit["summary"]["waterfall"]:
+        if row["stage"] == "review_ready":
+            row.update(regions=readiness_proof["review_ready"],
+                       excluded=readiness_proof["supported_checked"] - readiness_proof["review_ready"])
+        elif row["stage"] == "automatically_ready":
+            row.update(regions=runtime_automatic,
+                       human_selection_required=readiness_proof["review_ready"] - runtime_automatic)
     coverage_audit["summary"]["supported_review_coverage_percent"] = round(
         100 * readiness_proof["review_ready"] /
         coverage_audit["summary"]["supported_annotation_eligible_regions"], 1)
     proof_by_document = {item["document"]: item for item in readiness_proof["per_document"]}
     for item in coverage_audit["summary"]["per_document"]:
+        item["configured_readiness"] = {key: item[key] for key in (
+            "review_ready", "automatic_ready", "human_selection_required", "annotation_ready")}
         item["review_ready"] = proof_by_document[item["document"]]["review_ready"]
+        item["automatic_ready"] = sum(case["automatic_ready"] and case["review_ready"]
+                                      for case in readiness_proof["cases"] if case["document"] == item["document"])
+        item["annotation_ready"] = item["automatic_ready"]
+        item["human_selection_required"] = item["review_ready"] - item["automatic_ready"]
     coverage_by_document = {item["document"]: item
                             for item in coverage_audit["summary"]["per_document"]}
     for document in per_document:

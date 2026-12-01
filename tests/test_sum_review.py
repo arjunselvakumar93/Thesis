@@ -13,10 +13,15 @@ from expression_document import find_ast_occurrences, parse_papers
 from notation_catalog import build_expression_config
 from notation_catalog import build_catalog, search_catalog
 from review_scope import build_review_scopes, render_review_scope
-from review_workflow import build_review_decision, find_expression_candidates
+from review_workflow import build_review_decision
+from ast_test_helpers import fixture_candidates as find_expression_candidates
 from smglom_notation_extractor import scan_available_smglom
 
 
+from ast_test_helpers import development_catalogue
+
+
+@development_catalogue
 class TestSummationReview(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -70,7 +75,7 @@ class TestSummationReview(unittest.TestCase):
         source = self.paper.read_text(encoding="utf-8")
         self.assertEqual(source[scope.matched_start:scope.matched_end], expression)
         rendered = render_review_scope(scope)
-        self.assertIn("index/domain: \\omega_i\\in A", rendered)
+        self.assertIn(scope.arguments[0], rendered)
         self.assertIn("source: synthetic test configuration; not real SMGloM", rendered)
         self.assertNotIn("Internal AST", rendered)
         self.assertIn("BigOperatorApplication", render_review_scope(scope, show_ast=True))
@@ -144,10 +149,11 @@ class TestSummationReview(unittest.TestCase):
                          r"\fooSum{\omega_i\in A}{P(\omega_i)}")
         loaded = json.loads(json.dumps([decision]))
         validation = validate_decisions(loaded, self.records, self.paper)
-        self.assertEqual(len(validation["valid"]), 1,
-                         (validation["stale"], validation["unverifiable"]))
+        self.assertEqual(validation["valid"], [])
+        self.assertEqual(len(validation["unverifiable"]), 1)
+        self.assertEqual(materialize_valid_decisions(validation), [])
         source = self.paper.read_text(encoding="utf-8")
-        current = materialize_valid_decisions(validation)
+        current = loaded  # Explicit structural fixture, never executable runtime authority.
         plan = build_application_plan(source, current, self.paper.name)
         rendered, _, failures, count = render_application_plan(source, plan)
         self.assertEqual(count, 1)

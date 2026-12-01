@@ -6,8 +6,7 @@ from pathlib import Path
 import unittest
 
 from evaluate_workflow import EVALUATION_DIR, evaluate
-from notation_catalog import build_expression_config
-from notation_catalog import build_catalog, catalog_statistics, search_catalog
+from notation_catalog import build_catalog, catalog_statistics
 from smglom_dependencies import dependency_report
 from smglom_notation_extractor import scan_available_smglom
 
@@ -29,18 +28,6 @@ def collect_status():
     previous = (json.loads(SUMMARY_FILE.read_text(encoding="utf-8"))
                 if SUMMARY_FILE.exists() else {})
     application = previous.get("application", evaluation["application"])
-    integral_config_path = ROOT / "integral-config.example.json"
-    configured_integral = False
-    if integral_config_path.exists():
-        raw = json.loads(integral_config_path.read_text(encoding="utf-8-sig"))
-        configured = build_expression_config(raw, records)
-        configured_integral = any(
-            spec.get("semantic_macro")
-            for spec in configured.get("bound_constructs", {}).values()
-            if spec.get("node_kind") == "BoundExpression"
-        )
-    real_integrals = [entry for entry in search_catalog(catalogue, "integral")
-                      if entry.get("source") == "SMGloM"]
     return {
         "tests": {"discovered": _test_count()},
         "repositories": {
@@ -60,12 +47,9 @@ def collect_status():
         },
         "decisions": evaluation["review"],
         "application": application,
-        "integral": {
-            "structural_support": True,
-            "configured_semantic_support": configured_integral,
-            "real_smglom_semantic_records": len(real_integrals),
-            "real_smglom_semantics_available": bool(real_integrals),
-        },
+        "capabilities": {"catalogue_entries": len(catalogue),
+                         "annotation_ready": stats["annotation_ready_entries"],
+                         "missing_or_unsupported": stats["grammar_unsupported"]},
     }
 
 
@@ -102,11 +86,9 @@ def display_status(status):
     print(f"Rendered: {application.get('successfully_rendered_decisions', application.get('applied', 0))}")
     print(f"Failures: {application.get('failed', 0)}")
     print("Original sources unchanged: " + ("yes" if application.get("original_sources_unchanged") else "no"))
-    print("\nIntegral\n--------")
-    print("Structural support: yes")
-    print("Configured semantic support: " + ("yes" if status["integral"]["configured_semantic_support"] else "no"))
-    available = status["integral"]["real_smglom_semantics_available"]
-    print("Real SMGloM integral semantics: " + ("available" if available else "unavailable locally"))
+    print("\nCapabilities\n------------")
+    for key, value in status["capabilities"].items():
+        print(f"{key}: {value}")
     ranking = paper.get("semantic_ranking")
     if ranking:
         print("\nSemantic ranking\n----------------")

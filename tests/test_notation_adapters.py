@@ -11,13 +11,17 @@ from notation_catalog import template_parts
 from expression_annotation import match_ast
 from expression_parser import ExpressionParser
 from expression_parser import NotationRegistry
-from notation_catalog import (adapter_examples, annotation_candidates, build_catalog,
+from notation_catalog import (build_expression_config, adapter_examples, annotation_candidates, build_catalog,
                               catalog_statistics, adapter_summary)
 from ast_test_helpers import scan_rule as find_notation_occurrences
 from review_workflow import generate_classified_suggestion
 from smglom_notation_extractor import scan_available_smglom
 
 
+from ast_test_helpers import development_catalogue
+
+
+@development_catalogue
 class TestGenericNotationAdapters(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -108,9 +112,9 @@ class TestGenericNotationAdapters(unittest.TestCase):
                         <= {entry["macro"] for entry in constants})
         self.assertEqual(len(self.by_adapter("SequencePatternAdapter")), 2)
         binders = self.by_adapter("BinderAdapter")
-        self.assertEqual(len(binders), 33)
+        self.assertEqual(len(binders), 49)
         self.assertEqual(sum(entry["classification"].get("annotation_ready", False)
-                             for entry in binders), 13)
+                             for entry in binders), 29)
         self.assertTrue(all(entry["classification"].get("annotation_blocker")
                             == "missing_argument_mapping"
                             for entry in binders
@@ -128,17 +132,21 @@ class TestGenericNotationAdapters(unittest.TestCase):
         self.assertEqual({entry["classification"].get("grammar_adapter") for entry in selected},
                          {"BinderAdapter"})
         self.assertTrue(all(entry["classification"]["grammar_supported"] for entry in selected))
-        self.assertTrue(all(entry["classification"]["annotation_ready"] for entry in selected))
-        self.assertEqual({item["macro"] for item in annotation_candidates(selected)},
-                         {"argminover", "SumOver"})
+        baseline = {e["macro"]: e["classification"] for e in build_catalog(self.records)
+                    if e["macro"] in {"argminover", "SumOver"}}
+        self.assertTrue(all(e["classification"] == baseline[e["macro"]] for e in selected))
+        self.assertEqual({item["macro"] for item in annotation_candidates(selected)}, {"argminover"})
+        self.assertTrue(all("body" not in e["classification"]["binder_spec"]["roles"] for e in selected))
 
     def test_incomplete_binder_override_stays_unsupported(self):
         configuration = {"grammar_adapters": [{"semantic_macro": "SumOver",
             "grammar_kind": "binder", "roles": {"body": 3}}]}
         entry = next(item for item in build_catalog(self.records, configuration)
                      if item["macro"] == "SumOver")
-        self.assertFalse(entry["classification"]["grammar_supported"])
-        self.assertIn("bound_variable", entry["classification"]["unsupported_reason"])
+        baseline = next(e for e in build_catalog(self.records) if e["macro"] == "SumOver")
+        self.assertEqual(entry["classification"], baseline["classification"])
+        self.assertFalse(entry["classification"]["annotation_ready"])
+        self.assertEqual(entry["classification"]["annotation_blocker"], "missing_argument_mapping")
 
     def test_catalogue_exposes_status_and_representative_examples(self):
         statistics = catalog_statistics(self.entries)
@@ -285,6 +293,119 @@ class TestGenericNotationAdapters(unittest.TestCase):
             # Should NOT match because it's \frac, not \sqrt
             self.assertFalse(matches,
                            r"\frac{a}{b} should NOT match aroot (nth-root) pattern")
+
+    def test_symdecl_binding_sequences_resolve_without_invented_roles(self):
+        import tempfile
+        from smglom_notation_extractor import scan_repository
+        from notation_catalog import compile_regex_catalog
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory)
+            (source / "declarations.tex").write_bytes(
+                br"\begin{smodule}{fresh}\symdecl{freshSymbol}[args=Bi]"
+                br"\notation{freshSymbol}{\freshHead{#1}{#2}}\end{smodule}")
+            records = scan_repository("fixture-repository", source)
+            definition = next(r for r in records if r["declaration_type"] == "symdecl")
+            self.assertEqual(definition["args"], "Bi")
+            entries = build_catalog(records)
+            entry = next(e for e in entries if e["notation"])
+            self.assertEqual((entry["repository"], entry["module"], entry["macro"]),
+                             ("fixture-repository", "fresh", "freshSymbol"))
+            self.assertEqual(entry["classification"]["binder_spec"],
+                             {"roles": {"argument1": 1, "argument2": 2}, "binding_slots": [1]})
+            self.assertEqual(compile_regex_catalog([entry])[0]["status"], "annotation-capable")
+            config = build_expression_config(records=records)
+            self.assertEqual(config["commands"][r"\freshSymbol"]["argument_types"],
+                             ["sequence", "expression"])
+            self.assertEqual(build_catalog(records, {"operators": [{"token": "@", "semantic_macro": "invented"}]}), entries)
+
+    def test_generic_prefix_templates_share_spacing_and_source_boundaries(self):
+        import tempfile
+        from smglom_notation_extractor import scan_repository
+        from expression_annotation import match_candidate
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory)
+            (source / "declarations.tex").write_bytes(
+                br"\begin{smodule}{fresh}"
+                br"\symdef{first}[args=1,prec=70]{\maincomp{\mathrm{first}}\;#1}"
+                br"\symdef{second}[args=1,prec=90]{\operatorname{second}\:#1}"
+                br"\end{smodule}")
+            records = scan_repository("fixture-repository", source)
+            entries = build_catalog(records)
+            parser = ExpressionParser(registry=NotationRegistry.from_config(build_expression_config(records=records)))
+            for macro, text in (("first", r"\mathrm{first}\;u"),
+                                ("second", r"\operatorname{second}\:v")):
+                with self.subTest(macro=macro):
+                    tree = parser.parse(text)
+                    candidate = next(c for c in annotation_candidates(entries) if c["macro"] == macro)
+                    matches = match_candidate(tree, candidate, parser.registry)
+                    self.assertEqual(len(matches), 1)
+                    self.assertEqual(matches[0]["arguments"], [text[-1]])
+                    self.assertEqual(text[matches[0]["start"]:matches[0]["end"]], text)
+                    self.assertEqual(tree.text, text)
+
+    def test_documented_defaults_do_not_invent_binary_association(self):
+        import tempfile
+        from smglom_notation_extractor import scan_repository
+        from expression_parser import ParseError
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory)
+            (source / "declarations.tex").write_bytes(
+                br"\begin{smodule}{fresh}"
+                br"\symdef{operation}[args=2]{#1\mathbin{\maincomp{@}}#2}"
+                br"\symdef{constant}{\maincomp{Q}}\end{smodule}")
+            records = scan_repository("fixture-repository", source)
+            entries = build_catalog(records)
+            operation = next(e for e in entries if e["macro"] == "operation")
+            constant = next(e for e in entries if e["macro"] == "constant")
+            self.assertEqual(operation["precedence"], "0")
+            self.assertEqual(operation["precedence_source"], "documented sTeX default")
+            self.assertEqual(constant["args"], "0")
+            self.assertEqual(constant["precedence"], r"\neginfprec")
+            parser = ExpressionParser(registry=NotationRegistry.from_config(build_expression_config(records=records)))
+            tree = parser.parse("a@b")
+            self.assertEqual([c.text for c in tree.children], ["a", "b"])
+            self.assertEqual(tree.text, "a@b")
+            with self.assertRaises(ParseError):
+                parser.parse("a@b@c")
+
+    def test_conflicting_command_signatures_remain_unresolved(self):
+        import tempfile
+        from smglom_notation_extractor import scan_repository
+        from expression_parser import ParseError
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory)
+            (source / "declarations.tex").write_bytes(
+                br"\begin{smodule}{first}\symdef{shared}[args=1]{\head{#1}}\end{smodule}"
+                br"\begin{smodule}{second}\symdef{shared}[args=2]{\head{#1}{#2}}\end{smodule}")
+            records = scan_repository("fixture-repository", source)
+            config = build_expression_config(records=records)
+            self.assertNotIn(r"\shared", config["commands"])
+            self.assertNotIn(r"\head", config["commands"])
+            parser = ExpressionParser(registry=NotationRegistry.from_config(config))
+            for expression in (r"\shared{x}", r"\head{x}{y}"):
+                with self.subTest(expression=expression), self.assertRaises(ParseError) as caught:
+                    parser.parse(expression)
+                self.assertEqual(caught.exception.category, "ambiguous_command_signature")
+
+    def test_incomplete_or_invalid_signature_never_authorizes_ast_annotation(self):
+        import tempfile
+        from smglom_notation_extractor import scan_repository
+        from notation_catalog import compile_regex_catalog
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory)
+            (source / "declarations.tex").write_bytes(
+                br"\begin{smodule}{fresh}"
+                br"\symdef{declaredTwo}[args=2]{\head{#1}}"
+                br"\symdef{invalid}[args=10]{\other{#1}}\end{smodule}")
+            entries = build_catalog(scan_repository("fixture-repository", source))
+            self.assertEqual(len(entries), 2)
+            self.assertTrue(all(e["resolved"] for e in entries))
+            self.assertEqual(annotation_candidates(entries), [])
+            patterns = compile_regex_catalog(entries)
+            self.assertTrue(all(p["status"] == "recognition-only" for p in patterns))
+            reasons = {e["entry"]["macro"]: e["reasons"] for e in patterns}
+            self.assertIn("missing_semantic_arguments", reasons["declaredTwo"])
+            self.assertIn("unknown_argument_signature", reasons["invalid"])
 
 
 if __name__ == "__main__":

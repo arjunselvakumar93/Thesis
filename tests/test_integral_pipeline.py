@@ -9,14 +9,20 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from apply_annotations import build_application_plan, render_application_plan
 from expression_annotation import match_ast
-from notation_catalog import build_expression_config, configured_annotation_candidates
+from notation_catalog import build_expression_config
+from ast_test_helpers import fixture_candidates as configured_annotation_candidates
 from expression_parser import ExpressionParser, ParseError
 from expression_parser import NotationRegistry
 from expression_document import parse_math_regions, find_structural_occurrences
 from review_scope import build_review_scopes, scope_alternatives
-from review_workflow import find_expression_candidates, generate_classified_suggestion
+from review_workflow import generate_classified_suggestion
+from ast_test_helpers import fixture_candidates as find_expression_candidates
 
 
+from ast_test_helpers import development_catalogue
+
+
+@development_catalogue
 class IntegralTestCase(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -26,6 +32,7 @@ class IntegralTestCase(unittest.TestCase):
         cls.parser = ExpressionParser(registry=cls.registry)
 
 
+@development_catalogue
 class TestIntegralStructure(IntegralTestCase):
     def test_integral_fixture_regions_all_parse(self):
         fixture = ROOT / "tests" / "fixtures" / "integral_expressions.tex"
@@ -98,6 +105,7 @@ class TestIntegralStructure(IntegralTestCase):
                                     for item in alternatives))
 
 
+@development_catalogue
 class TestIntegralDifferentials(IntegralTestCase):
     def test_configured_differential_spellings(self):
         sources = (r"\int_0^1 f(x)dx", r"\int_0^1 f(x)\,dx",
@@ -127,6 +135,7 @@ class TestIntegralDifferentials(IntegralTestCase):
                 self.parser.parse(source)
 
 
+@development_catalogue
 class TestIntegralSemanticMatching(IntegralTestCase):
     def test_configured_candidate_matches_ast_roles_in_declared_order(self):
         candidate = configured_annotation_candidates(r"\int", self.config)[0]
@@ -152,6 +161,7 @@ class TestIntegralSemanticMatching(IntegralTestCase):
                          r"\fooIntegral{0}{1}{f(x)}{x}")
 
 
+@development_catalogue
 class TestIntegralApplication(IntegralTestCase):
     def test_integral_and_fraction_compose_through_generic_span_tree(self):
         source = r"\int_0^1 \frac{x}{2}\,dx"

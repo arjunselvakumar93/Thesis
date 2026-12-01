@@ -21,6 +21,10 @@ from smglom_dependencies import (
 from smglom_notation_extractor import discover_repositories, scan_available_smglom
 
 
+from ast_test_helpers import development_catalogue
+
+
+@development_catalogue
 class TestSmglomDependencies(unittest.TestCase):
     @staticmethod
     def _write_repository(root, name, macro="sampleop"):
@@ -152,17 +156,24 @@ class TestSmglomDependencies(unittest.TestCase):
             catalogue = build_catalog(records, metadata)
             entry = next(item for item in catalogue if item["macro"] == "syntheticIntegral")
             self.assertEqual(entry["source"], "SMGloM")
-            self.assertEqual(entry["classification"]["pattern_type"], "bound_construct")
-            raw = json.loads((ROOT / "integral-config.example.json").read_text(encoding="utf-8"))
-            raw["bound_constructs"].pop(r"\int")
-            config, diagnostics = registry_from_catalog(catalogue, base=raw)
-            self.assertNotIn(r"\int", [item.get("visible") for item in diagnostics])
-            config = build_expression_config(config, records)
+            self.assertEqual(catalogue, build_catalog(records))
+            config = build_expression_config(records=records)
+            self.assertEqual(config["bound_constructs"], {})
+            from notation_catalog import compile_regex_catalog
+            from expression_document import find_regex_occurrences, find_hybrid_occurrences, parse_math_regions
+            expression = r"\int_{0}^{1} u\,d x"
+            source_text = "$" + expression + "$"
             registry = NotationRegistry.from_config(config)
-            tree = ExpressionParser(registry=registry).parse(r"\int_0^1 f(x)\,dx")
-            self.assertEqual((tree.kind, tree.value), ("BoundExpression", r"\int"))
-            matches = match_ast(tree, entry["classification"], registry)
-            self.assertEqual(matches[0]["arguments"], ["0", "1", "f(x)", "x"])
+            self.assertTrue(parse_math_regions(source_text, registry)[0].error)
+            patterns = compile_regex_catalog(catalogue)
+            for matcher in (find_regex_occurrences, find_hybrid_occurrences):
+                matches = matcher(source_text, patterns)
+                targets = [m for m in matches if m["start"] == 1 and m["end"] == len(source_text)-1]
+                self.assertEqual(len(targets), 1)
+                self.assertEqual(targets[0]["arguments"], ["0", "1", "u", "x"])
+                for argument, (start, end) in zip(targets[0]["arguments"], targets[0]["argument_spans"]):
+                    self.assertEqual(source_text[start:end], argument)
+
 
 
 if __name__ == "__main__":

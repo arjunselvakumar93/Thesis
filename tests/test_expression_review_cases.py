@@ -11,6 +11,10 @@ from notation_catalog import build_expression_config
 from expression_parser import NotationRegistry
 
 
+from ast_test_helpers import development_catalogue
+
+
+@development_catalogue
 class TestExpressionReviewCases(unittest.TestCase):
     def test_all_expression_review_regions_preserve_source(self):
         raw = json.loads((ROOT / "expression-config.example.json").read_text(encoding="utf-8"))

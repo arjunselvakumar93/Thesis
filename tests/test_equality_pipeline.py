@@ -16,6 +16,10 @@ from ast_test_helpers import scan_rule as find_notation_occurrences
 from smglom_notation_extractor import SMGLOM_REPOSITORIES, scan_repository
 
 
+from ast_test_helpers import development_catalogue
+
+
+@development_catalogue
 class TestEqualityPipeline(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

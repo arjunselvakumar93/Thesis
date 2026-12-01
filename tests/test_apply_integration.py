@@ -10,6 +10,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import apply_annotations
 
 
+from ast_test_helpers import development_catalogue
+
+
+@development_catalogue
 class TestApplyIntegration(unittest.TestCase):
     def test_arithmetic_suggestions_apply_only_to_copied_paper(self):
         replacements = (
@@ -34,7 +38,7 @@ class TestApplyIntegration(unittest.TestCase):
             output = root / "output" / "annotated_papers"
             papers.mkdir()
             source = papers / "paper.tex"
-            source.write_text(original, encoding="utf-8")
+            source.write_bytes(original.encode("utf-8"))
             decisions = []
             for line, (expression, suggestion, module, repository) in enumerate(
                 replacements, start=2

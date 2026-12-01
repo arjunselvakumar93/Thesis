@@ -12,12 +12,17 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 import review_workflow
+from ast_test_helpers import fixture_candidates
 import apply_annotations
 from expression_document import find_structural_occurrences, parse_papers
 from notation_catalog import build_expression_config
 from review_scope import build_review_scopes, render_review_scope
 
 
+from ast_test_helpers import development_catalogue
+
+
+@development_catalogue
 class TestStructuralReviewFallback(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -96,7 +101,7 @@ class TestStructuralReviewFallback(unittest.TestCase):
         test_config_path = ROOT / "tests" / "fixtures" / "configs/test_raw_star_semantics.json"
         test_config = build_expression_config(json.loads(test_config_path.read_text(encoding="utf-8")), [])
         candidates = review_workflow.find_expression_candidates("*", test_config, [])
-        self.assertEqual({candidate["macro"] for candidate in candidates}, {"fooTimes"})
+        self.assertEqual(candidates, [])
 
     def test_existing_semantic_review_keeps_priority(self):
         candidate = {"macro": "realCandidate", "classification": {
@@ -111,6 +116,7 @@ class TestStructuralReviewFallback(unittest.TestCase):
         structural.assert_not_called()
 
 
+@development_catalogue
 class TestUnresolvedMeaningWorkflow(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
@@ -232,7 +238,8 @@ class TestUnresolvedMeaningWorkflow(unittest.TestCase):
         # This supplies no invented SMGloM catalogue record.
         config = json.loads((ROOT / "tests/fixtures/configs/test_raw_star_semantics.json").read_text(encoding="utf-8"))
         config = build_expression_config(config, [])
-        candidates = review_workflow.find_expression_candidates("*", config, [])
+        self.assertEqual(review_workflow.find_expression_candidates("*", config, []), [])
+        candidates = fixture_candidates("*", config, [])
         with redirect_stdout(io.StringIO()), patch("builtins.input", side_effect=["1", "a"]):
             self.assertEqual(review_workflow.run_generic_review(
                 "*", candidates, self.papers, config), 1)
@@ -240,14 +247,17 @@ class TestUnresolvedMeaningWorkflow(unittest.TestCase):
         self.assertEqual(accepted["decision"], "accepted")
         self.assertIn("synthetic test configuration", accepted["configuration_source"])
         validation = apply_annotations.validate_decisions(self.stored(), [], self.papers)
-        self.assertEqual(len(validation["valid"]), 1)
+        self.assertEqual(validation["valid"], [])
+        self.assertEqual(len(validation["unverifiable"]), 1)
         apply_annotations.prepare_output_folder()
         current = apply_annotations.materialize_valid_decisions(validation)
-        self.assertEqual(apply_annotations.apply_annotations(current), 1)
-        self.assertEqual((self.output / "paper.tex").read_text(encoding="utf-8"), r"$\fooTimes{a}{b}$")
+        self.assertEqual(apply_annotations.apply_annotations(current), 0)
+        self.assertEqual((self.output / "paper.tex").read_text(encoding="utf-8"), original)
         self.assertEqual(self.paper.read_text(encoding="utf-8"), original)
         self.paper.write_text("$a*c$", encoding="utf-8")
-        self.assertEqual(len(apply_annotations.validate_decisions(self.stored(), [], self.papers)["stale"]), 1)
+        self.assertEqual(len(apply_annotations.validate_decisions(self.stored(), [], self.papers)["unverifiable"]), 1)
+        plan = apply_annotations.build_application_plan("$a*c$", [accepted], "paper.tex")
+        self.assertEqual(len(plan["stale"]), 1)
 
 
 if __name__ == "__main__":
